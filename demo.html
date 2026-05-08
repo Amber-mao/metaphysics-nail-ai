@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>今日命盘解析 · Demo</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    html, body {
+      min-height: 100vh;
+      background: linear-gradient(180deg, #0f172a 0%, #111827 100%);
+      background-attachment: fixed;
+      color: #e5e7eb;
+      font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse 60% 50% at 20% 0%, rgba(99,102,241,0.18), transparent 60%),
+        radial-gradient(ellipse 50% 40% at 90% 30%, rgba(168,82,106,0.12), transparent 60%),
+        radial-gradient(ellipse 70% 50% at 50% 100%, rgba(56,189,248,0.08), transparent 60%);
+      z-index: 0;
+    }
+
+    .app {
+      position: relative;
+      z-index: 1;
+      max-width: 420px;
+      margin: 0 auto;
+      padding: 28px 16px 60px;
+    }
+
+    .header { text-align: center; margin-bottom: 24px; padding: 0 4px; }
+    .header h1 {
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: 4px;
+      background: linear-gradient(135deg, #e0e7ff, #c4b5fd);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 8px;
+    }
+    .header p {
+      font-size: 13px;
+      color: #94a3b8;
+      letter-spacing: 1px;
+      line-height: 1.6;
+    }
+    .demo-badge {
+      display: inline-block;
+      margin-top: 8px;
+      padding: 3px 10px;
+      font-size: 10px;
+      letter-spacing: 2px;
+      color: #fcd34d;
+      background: rgba(252,211,77,0.12);
+      border: 1px solid rgba(252,211,77,0.3);
+      border-radius: 100px;
+    }
+
+    .glass {
+      background: rgba(30,41,59,0.5);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 16px;
+      backdrop-filter: blur(20px) saturate(140%);
+      -webkit-backdrop-filter: blur(20px) saturate(140%);
+      box-shadow: 0 8px 32px rgba(0,0,0,0.3), inset 0 1px 0 rgba(255,255,255,0.05);
+    }
+
+    .input-card {
+      padding: 20px;
+      margin-bottom: 16px;
+    }
+
+    .field { margin-bottom: 18px; }
+    .field:last-child { margin-bottom: 0; }
+
+    .label {
+      display: block;
+      font-size: 12px;
+      color: #94a3b8;
+      letter-spacing: 2px;
+      margin-bottom: 10px;
+    }
+
+    .input {
+      width: 100%;
+      background: rgba(15,23,42,0.6);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 12px;
+      padding: 14px 16px;
+      color: #e5e7eb;
+      font-size: 15px;
+      font-family: inherit;
+      outline: none;
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .input:focus {
+      border-color: rgba(139,92,246,0.6);
+      background: rgba(15,23,42,0.8);
+    }
+
+    .focus-group {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .focus-btn {
+      padding: 12px 4px;
+      background: rgba(15,23,42,0.6);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 100px;
+      color: #94a3b8;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+      font-family: inherit;
+    }
+    .focus-btn:active { transform: scale(0.95); }
+    .focus-btn.selected {
+      background: linear-gradient(135deg, #6366f1, #8b5cf6);
+      border-color: transparent;
+      color: #fff;
+      font-weight: 600;
+      box-shadow:
+        0 4px 16px rgba(139,92,246,0.45),
+        0 0 24px rgba(139,92,246,0.3),
+        inset 0 1px 0 rgba(255,255,255,0.2);
+    }
+
+    .btn-primary {
+      width: 100%;
+      padding: 16px;
+      margin-top: 8px;
+      background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 50%, #ec4899 100%);
+      background-size: 200% 200%;
+      animation: gradientShift 6s ease infinite;
+      border: none;
+      border-radius: 14px;
+      color: #fff;
+      font-size: 16px;
+      font-weight: 600;
+      letter-spacing: 4px;
+      cursor: pointer;
+      font-family: inherit;
+      transition: transform 0.15s;
+      box-shadow:
+        0 8px 24px rgba(139,92,246,0.4),
+        0 0 40px rgba(139,92,246,0.2),
+        inset 0 1px 0 rgba(255,255,255,0.2);
+    }
+    .btn-primary:active { transform: scale(0.97); }
+
+    @keyframes gradientShift {
+      0%, 100% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+    }
+
+    #result { margin-top: 20px; }
+
+    .card {
+      padding: 18px 18px;
+      margin-bottom: 12px;
+      animation: cardIn 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .card:nth-child(1) { animation-delay: 0.05s; }
+    .card:nth-child(2) { animation-delay: 0.12s; }
+    .card:nth-child(3) { animation-delay: 0.19s; }
+    .card:nth-child(4) { animation-delay: 0.26s; }
+    .card:nth-child(5) { animation-delay: 0.33s; }
+
+    @keyframes cardIn {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .card-title {
+      font-size: 11px;
+      letter-spacing: 3px;
+      font-weight: 600;
+      margin-bottom: 10px;
+      text-transform: uppercase;
+    }
+
+    .card-body {
+      font-size: 14px;
+      line-height: 1.75;
+      color: #e5e7eb;
+      white-space: pre-wrap;
+    }
+
+    .card-summary {
+      padding: 22px 20px;
+      background: linear-gradient(135deg, rgba(99,102,241,0.18), rgba(236,72,153,0.12));
+      border: 1px solid rgba(139,92,246,0.3);
+      border-radius: 18px;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.3), 0 0 60px rgba(139,92,246,0.12);
+    }
+    .card-summary .card-title { color: #c4b5fd; }
+    .card-summary .card-body {
+      font-size: 18px;
+      font-weight: 600;
+      line-height: 1.6;
+      color: #f3f4f6;
+    }
+
+    .card-fortune {
+      background: linear-gradient(135deg, rgba(59,130,246,0.16), rgba(139,92,246,0.14));
+      border: 1px solid rgba(96,165,250,0.3);
+    }
+    .card-fortune .card-title { color: #93c5fd; }
+
+    .card-advice {
+      background: linear-gradient(135deg, rgba(34,197,94,0.14), rgba(20,184,166,0.1));
+      border: 1px solid rgba(74,222,128,0.3);
+    }
+    .card-advice .card-title { color: #86efac; }
+
+    .card-risk {
+      background: linear-gradient(135deg, rgba(239,68,68,0.14), rgba(236,72,153,0.1));
+      border: 1px solid rgba(248,113,113,0.35);
+    }
+    .card-risk .card-title { color: #fca5a5; }
+    .card-risk .card-body { color: #fecaca; }
+
+    .card-nail {
+      padding: 22px 20px;
+      background: linear-gradient(135deg, rgba(232,200,152,0.15), rgba(168,82,106,0.12));
+      border: 1px solid rgba(232,200,152,0.3);
+      border-radius: 18px;
+    }
+    .card-nail .card-title { color: #fcd34d; }
+
+    .nail-color-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 16px;
+      padding: 12px 14px;
+      background: rgba(0,0,0,0.25);
+      border-radius: 12px;
+    }
+
+    .swatch {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      box-shadow:
+        0 4px 16px rgba(0,0,0,0.4),
+        inset 0 2px 4px rgba(255,255,255,0.3),
+        inset 0 -2px 4px rgba(0,0,0,0.2);
+      border: 2px solid rgba(255,255,255,0.15);
+      position: relative;
+    }
+    .swatch::after {
+      content: '';
+      position: absolute;
+      top: 8px;
+      left: 12px;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.5);
+      filter: blur(2px);
+    }
+
+    .swatch-info { flex: 1; }
+    .swatch-info .lbl {
+      font-size: 11px;
+      color: #94a3b8;
+      letter-spacing: 2px;
+      margin-bottom: 4px;
+    }
+    .swatch-info .val {
+      font-size: 16px;
+      font-weight: 600;
+      color: #f3f4f6;
+    }
+
+    .nail-row { margin-bottom: 14px; }
+    .nail-row:last-child { margin-bottom: 0; }
+
+    .nail-row .lbl {
+      font-size: 11px;
+      color: #94a3b8;
+      letter-spacing: 2px;
+      margin-bottom: 8px;
+    }
+
+    .style-pill {
+      display: inline-block;
+      padding: 8px 16px;
+      background: linear-gradient(135deg, rgba(232,200,152,0.25), rgba(168,82,106,0.2));
+      border: 1px solid rgba(232,200,152,0.4);
+      border-radius: 100px;
+      font-size: 14px;
+      font-weight: 500;
+      color: #fde68a;
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .chip {
+      padding: 6px 12px;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 100px;
+      font-size: 12px;
+      color: #e5e7eb;
+    }
+  </style>
+</head>
+<body>
+
+<div class="app">
+  <header class="header">
+    <h1>今日命盘解析</h1>
+    <p>输入生日，获取你的运势与美甲建议</p>
+    <span class="demo-badge">DEMO 预览</span>
+  </header>
+
+  <section class="glass input-card">
+    <div class="field">
+      <label class="label" for="birthday">出生日期</label>
+      <input id="birthday" class="input" placeholder="YYYY-MM-DD HH:mm" value="1996-06-18 14:30" />
+    </div>
+
+    <div class="field">
+      <span class="label">关注方向</span>
+      <div class="focus-group" id="focusGroup">
+        <button class="focus-btn selected" data-focus="career" type="button">事业运</button>
+        <button class="focus-btn" data-focus="love" type="button">感情运</button>
+        <button class="focus-btn" data-focus="wealth" type="button">财运</button>
+      </div>
+    </div>
+
+    <button id="analyzeBtn" class="btn-primary" type="button">开始解析</button>
+  </section>
+
+  <div id="result"></div>
+</div>
+
+<script>
+  (function () {
+    'use strict'
+
+    const MOCK = {
+      summary: '今日命盘：火势旺盛，适合行动',
+      fortune: '整体运势上升',
+      risk: '注意情绪冲动',
+      advice: '适合做决策',
+      nail: {
+        color: '#ff4d6d',
+        style: '轻奢风',
+        elements: ['火', '金', '花'],
+      },
+    }
+
+    const focusGroup = document.getElementById('focusGroup')
+    const btn = document.getElementById('analyzeBtn')
+    const resultEl = document.getElementById('result')
+
+    let currentFocus = 'career'
+
+    focusGroup.addEventListener('click', e => {
+      const target = e.target.closest('.focus-btn')
+      if (!target) return
+      focusGroup.querySelectorAll('.focus-btn').forEach(b => b.classList.remove('selected'))
+      target.classList.add('selected')
+      currentFocus = target.dataset.focus
+    })
+
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;')
+    }
+
+    function render(r) {
+      const nail = r.nail || {}
+      const elements = Array.isArray(nail.elements) ? nail.elements : []
+
+      resultEl.innerHTML = `
+        <div class="card card-summary">
+          <div class="card-title">SUMMARY</div>
+          <div class="card-body">${escapeHtml(r.summary)}</div>
+        </div>
+
+        <div class="card glass card-fortune">
+          <div class="card-title">运势</div>
+          <div class="card-body">${escapeHtml(r.fortune)}</div>
+        </div>
+
+        <div class="card glass card-advice">
+          <div class="card-title">建议</div>
+          <div class="card-body">${escapeHtml(r.advice)}</div>
+        </div>
+
+        <div class="card glass card-risk">
+          <div class="card-title">风险提示</div>
+          <div class="card-body">${escapeHtml(r.risk)}</div>
+        </div>
+
+        <div class="card card-nail">
+          <div class="card-title">美甲建议</div>
+          <div class="nail-color-row">
+            <div class="swatch" style="background: ${escapeHtml(nail.color || '#6366f1')}"></div>
+            <div class="swatch-info">
+              <div class="lbl">主色</div>
+              <div class="val">${escapeHtml(nail.color || '')}</div>
+            </div>
+          </div>
+          <div class="nail-row">
+            <div class="lbl">风格</div>
+            <span class="style-pill">${escapeHtml(nail.style || '')}</span>
+          </div>
+          <div class="nail-row">
+            <div class="lbl">元素</div>
+            <div class="chips">
+              ${elements.map(el => `<span class="chip">${escapeHtml(el)}</span>`).join('')}
+            </div>
+          </div>
+        </div>
+      `
+    }
+
+    btn.addEventListener('click', () => render(MOCK))
+
+    // 打开页面即展示
+    render(MOCK)
+  })()
+</script>
+
+</body>
+</html>

@@ -1,0 +1,15 @@
+{
+  "name": "mystic-system",
+  "version": "1.0.0",
+  "description": "玄学交互系统",
+  "main": "server.js",
+  "type": "module",
+  "scripts": {
+    "start": "node --env-file=.env server.js",
+    "demo": "USE_MOCK_BAZI=true node --env-file=.env server.js"
+  },
+  "dependencies": {
+    "express": "^4.18.2",
+    "lunar-javascript": "^1.7.7"
+  }
+}

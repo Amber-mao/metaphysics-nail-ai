@@ -1,0 +1,973 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Somalinga · 五行美甲 · 小红书宣传页</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&family=Noto+Serif+SC:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg-void: #050410;
+    --bg-deep: #0a0818;
+    --bg-mid: #14102a;
+    --ink: #ede8f5;
+    --ink-soft: #9890b0;
+    --ink-mute: #5a5470;
+    --silver: #d8d4e8;
+    --silver-glow: #f0ecff;
+    --amber: #c9a97a;
+    --amber-glow: #e8c898;
+    --amber-deep: #a88858;
+    --violet: #6855a8;
+    --rose: #a8526a;
+    --aqua: #4a8aa8;
+    --font-display: 'Cormorant Garamond', 'Noto Serif SC', serif;
+    --font-serif: 'Noto Serif SC', serif;
+    --font-sans: 'Inter', -apple-system, sans-serif;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+  html, body {
+    background: var(--bg-void);
+    color: var(--ink);
+    font-family: var(--font-serif);
+    overflow-x: hidden;
+  }
+
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 60% 40% at 25% 8%, rgba(104, 85, 168, 0.18), transparent 60%),
+      radial-gradient(ellipse 50% 40% at 85% 35%, rgba(168, 82, 106, 0.12), transparent 60%),
+      radial-gradient(ellipse 70% 50% at 50% 90%, rgba(74, 138, 168, 0.08), transparent 60%),
+      var(--bg-void);
+    z-index: -2;
+  }
+
+  body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      radial-gradient(1px 1px at 17% 13%, rgba(240,236,255,0.8), transparent),
+      radial-gradient(0.5px 0.5px at 67% 23%, rgba(240,236,255,0.5), transparent),
+      radial-gradient(1px 1px at 89% 47%, rgba(232,200,152,0.6), transparent),
+      radial-gradient(0.5px 0.5px at 12% 67%, rgba(240,236,255,0.4), transparent),
+      radial-gradient(1.5px 1.5px at 45% 85%, rgba(240,236,255,0.5), transparent),
+      radial-gradient(1px 1px at 78% 73%, rgba(232,200,152,0.4), transparent),
+      radial-gradient(0.5px 0.5px at 34% 33%, rgba(240,236,255,0.6), transparent);
+    background-size: 100% 100%;
+    z-index: -1;
+    pointer-events: none;
+  }
+
+  .wrap {
+    max-width: 420px;
+    margin: 0 auto;
+    padding: 0 20px;
+  }
+
+  /* ============ 通用：每页卡片，长比例适合小红书单图 ============ */
+  .slide {
+    min-height: 740px;          /* 接近 4:5 / 3:4 比例 */
+    padding: 56px 28px;
+    margin: 32px 0;
+    border-radius: 32px;
+    background: linear-gradient(180deg, rgba(20,16,42,0.7), rgba(10,8,24,0.85));
+    border: 1px solid rgba(232,200,152,0.18);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    box-shadow: 0 12px 40px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.05);
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .slide::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 25%;
+    right: 25%;
+    height: 1px;
+    background: linear-gradient(to right, transparent, rgba(232,200,152,0.6), transparent);
+  }
+
+  .slide-glow {
+    position: absolute;
+    width: 280px;
+    height: 280px;
+    border-radius: 50%;
+    pointer-events: none;
+  }
+  .slide-glow.tl { background: radial-gradient(circle, rgba(232,200,152,0.18), transparent 70%); top: -100px; left: -100px; }
+  .slide-glow.br { background: radial-gradient(circle, rgba(168,82,106,0.18), transparent 70%); bottom: -100px; right: -100px; }
+  .slide-glow.tr { background: radial-gradient(circle, rgba(104,85,168,0.18), transparent 70%); top: -80px; right: -100px; }
+
+  .page-num {
+    position: absolute;
+    top: 22px;
+    right: 28px;
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: 12px;
+    color: var(--amber);
+    letter-spacing: 3px;
+    opacity: 0.6;
+    z-index: 2;
+  }
+
+  /* ============ Slide 1 - 封面 ============ */
+  .cover {
+    text-align: center;
+    align-items: center;
+  }
+
+  .cover-orb {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, var(--silver-glow), var(--silver) 40%, var(--amber) 80%);
+    box-shadow:
+      0 0 60px rgba(232,200,152,0.5),
+      0 0 32px rgba(240,236,255,0.4),
+      inset -8px -10px 24px rgba(120,90,50,0.35);
+    margin: 0 auto 32px;
+    position: relative;
+  }
+  .cover-orb::after {
+    content: '';
+    position: absolute;
+    inset: 22px;
+    border: 1.5px solid rgba(255,255,255,0.5);
+    border-radius: 50%;
+  }
+
+  .cover-en {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: 17px;
+    color: var(--amber);
+    letter-spacing: 5px;
+    margin-bottom: 14px;
+    opacity: 0.85;
+  }
+
+  .cover-title {
+    font-family: var(--font-serif);
+    font-size: 40px;
+    font-weight: 600;
+    color: var(--ink);
+    letter-spacing: 8px;
+    line-height: 1.3;
+    margin-bottom: 10px;
+    text-shadow: 0 0 24px rgba(232,200,152,0.3);
+  }
+
+  .cover-sub {
+    font-family: var(--font-serif);
+    font-size: 18px;
+    color: var(--silver);
+    letter-spacing: 4px;
+    margin-bottom: 36px;
+  }
+
+  .cover-line {
+    width: 60px;
+    height: 1px;
+    background: linear-gradient(to right, transparent, var(--amber), transparent);
+    margin: 0 auto 28px;
+  }
+
+  .cover-tagline {
+    font-family: var(--font-serif);
+    font-size: 16px;
+    color: var(--ink-soft);
+    line-height: 2;
+    letter-spacing: 2px;
+  }
+
+  .cover-tagline strong {
+    color: var(--amber-glow);
+    font-weight: 500;
+  }
+
+  .cover-foot {
+    margin-top: 40px;
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: 14px;
+    color: var(--amber);
+    letter-spacing: 3px;
+    opacity: 0.7;
+  }
+
+  /* ============ Slide 2 - 价值主张 ============ */
+  .value {
+    text-align: center;
+  }
+
+  .value-tag {
+    display: inline-block;
+    padding: 6px 16px;
+    background: rgba(232,200,152,0.08);
+    border: 1px solid rgba(232,200,152,0.3);
+    border-radius: 100px;
+    font-family: var(--font-sans);
+    font-size: 11px;
+    color: var(--amber-glow);
+    letter-spacing: 4px;
+    margin-bottom: 28px;
+    align-self: center;
+  }
+
+  .value-question {
+    font-family: var(--font-serif);
+    font-size: 26px;
+    font-weight: 500;
+    line-height: 1.7;
+    color: var(--ink);
+    letter-spacing: 3px;
+    margin-bottom: 36px;
+  }
+
+  .value-question .hl {
+    color: var(--amber-glow);
+    text-shadow: 0 0 16px rgba(232,200,152,0.4);
+  }
+
+  .value-divider {
+    width: 80px;
+    height: 1px;
+    background: linear-gradient(to right, transparent, var(--amber), transparent);
+    margin: 0 auto 28px;
+  }
+
+  .value-answer {
+    font-family: var(--font-serif);
+    font-size: 18px;
+    line-height: 2;
+    color: var(--silver);
+    letter-spacing: 2.5px;
+    margin-bottom: 32px;
+  }
+
+  .value-credit {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: 14px;
+    color: var(--amber);
+    letter-spacing: 2px;
+    opacity: 0.75;
+    line-height: 1.8;
+  }
+
+  /* ============ Slide 3 - 三步流程 ============ */
+  .steps {
+    align-items: stretch;
+  }
+
+  .steps-header {
+    text-align: center;
+    margin-bottom: 40px;
+  }
+
+  .steps-en {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: 13px;
+    color: var(--amber);
+    letter-spacing: 4px;
+    margin-bottom: 8px;
+  }
+
+  .steps-title {
+    font-family: var(--font-serif);
+    font-size: 26px;
+    font-weight: 500;
+    color: var(--ink);
+    letter-spacing: 4px;
+  }
+
+  .step-item {
+    display: grid;
+    grid-template-columns: 56px 1fr;
+    gap: 20px;
+    margin-bottom: 28px;
+    align-items: flex-start;
+  }
+
+  .step-num {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, rgba(232,200,152,0.2), rgba(168,82,106,0.1));
+    border: 1px solid rgba(232,200,152,0.4);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: 22px;
+    font-weight: 600;
+    color: var(--amber-glow);
+    box-shadow: 0 0 20px rgba(232,200,152,0.2), inset 0 1px 0 rgba(255,255,255,0.1);
+    flex-shrink: 0;
+  }
+
+  .step-body {
+    padding-top: 6px;
+  }
+
+  .step-name {
+    font-family: var(--font-serif);
+    font-size: 16px;
+    font-weight: 500;
+    color: var(--ink);
+    letter-spacing: 2px;
+    margin-bottom: 6px;
+  }
+
+  .step-desc {
+    font-family: var(--font-serif);
+    font-size: 13px;
+    line-height: 1.8;
+    color: var(--ink-soft);
+    letter-spacing: 1px;
+  }
+
+  /* ============ Slide 4 - 示例配方 ============ */
+  .sample {
+    background: linear-gradient(180deg, rgba(40,28,72,0.7), rgba(15,10,32,0.85));
+  }
+
+  .sample-label {
+    text-align: center;
+    font-family: var(--font-sans);
+    font-size: 11px;
+    color: var(--amber);
+    letter-spacing: 4px;
+    margin-bottom: 20px;
+  }
+
+  .sample-card {
+    background:
+      linear-gradient(135deg, rgba(232,200,152,0.06), rgba(168,82,106,0.05)),
+      rgba(20,16,42,0.6);
+    border: 1px solid rgba(232,200,152,0.3);
+    border-radius: 24px;
+    padding: 28px 22px;
+    margin-bottom: 24px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .sample-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 25%;
+    right: 25%;
+    height: 1px;
+    background: linear-gradient(to right, transparent, rgba(232,200,152,0.5), transparent);
+  }
+
+  .sample-no {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: 11px;
+    color: var(--amber);
+    letter-spacing: 3px;
+    margin-bottom: 8px;
+    text-align: center;
+  }
+
+  .sample-title {
+    font-family: var(--font-serif);
+    font-size: 22px;
+    font-weight: 600;
+    color: var(--ink);
+    letter-spacing: 3px;
+    text-align: center;
+    margin-bottom: 6px;
+    text-shadow: 0 0 16px rgba(232,200,152,0.25);
+  }
+
+  .sample-en {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: 12px;
+    color: var(--amber);
+    letter-spacing: 1.5px;
+    text-align: center;
+    margin-bottom: 16px;
+  }
+
+  .sample-keywords {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    justify-content: center;
+    margin-bottom: 18px;
+  }
+
+  .kw {
+    padding: 4px 12px;
+    background: rgba(232,200,152,0.1);
+    border: 1px solid rgba(232,200,152,0.3);
+    border-radius: 100px;
+    font-family: var(--font-serif);
+    font-size: 11px;
+    color: var(--amber-glow);
+    letter-spacing: 1px;
+  }
+
+  .sample-recipe {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+
+  .recipe-cell {
+    background: rgba(255,255,255,0.025);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 10px;
+    padding: 10px 12px;
+  }
+
+  .recipe-k {
+    font-family: var(--font-sans);
+    font-size: 9px;
+    color: var(--ink-mute);
+    letter-spacing: 2px;
+    margin-bottom: 3px;
+  }
+
+  .recipe-v {
+    font-family: var(--font-serif);
+    font-size: 12px;
+    color: var(--ink);
+  }
+
+  .sample-foot {
+    text-align: center;
+    margin-top: 18px;
+    font-family: var(--font-serif);
+    font-size: 12px;
+    color: var(--ink-soft);
+    line-height: 1.8;
+    letter-spacing: 1px;
+  }
+
+  /* ============ Slide 5 - 谁会爱这个 ============ */
+  .audience {
+    text-align: left;
+  }
+
+  .audience-title-wrap {
+    text-align: center;
+    margin-bottom: 36px;
+  }
+
+  .audience-en {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: 13px;
+    color: var(--amber);
+    letter-spacing: 3px;
+    margin-bottom: 8px;
+  }
+
+  .audience-title {
+    font-family: var(--font-serif);
+    font-size: 24px;
+    font-weight: 500;
+    color: var(--ink);
+    letter-spacing: 3px;
+  }
+
+  .audience-list {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  .au-item {
+    display: grid;
+    grid-template-columns: 32px 1fr;
+    gap: 14px;
+    align-items: flex-start;
+    padding: 16px 18px;
+    background: rgba(255,255,255,0.025);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 16px;
+  }
+
+  .au-icon {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, rgba(232,200,152,0.2), rgba(168,82,106,0.08));
+    border: 1px solid rgba(232,200,152,0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    color: var(--amber-glow);
+  }
+
+  .au-text {
+    font-family: var(--font-serif);
+    font-size: 14px;
+    color: var(--ink);
+    line-height: 1.7;
+    letter-spacing: 1px;
+    padding-top: 6px;
+  }
+
+  .au-text .em {
+    color: var(--amber-glow);
+  }
+
+  /* ============ Slide 6 - CTA 大字访问 ============ */
+  .cta {
+    text-align: center;
+    background: linear-gradient(180deg, rgba(40,28,72,0.85), rgba(10,8,24,0.95));
+    border: 1px solid rgba(232,200,152,0.4);
+  }
+
+  .cta-pre {
+    font-family: var(--font-serif);
+    font-size: 14px;
+    color: var(--ink-soft);
+    letter-spacing: 4px;
+    margin-bottom: 12px;
+  }
+
+  .cta-question {
+    font-family: var(--font-serif);
+    font-size: 22px;
+    font-weight: 500;
+    color: var(--ink);
+    letter-spacing: 4px;
+    line-height: 1.6;
+    margin-bottom: 36px;
+  }
+
+  .cta-domain {
+    font-family: var(--font-display);
+    font-size: 38px;
+    font-weight: 500;
+    color: var(--amber-glow);
+    letter-spacing: 2px;
+    margin-bottom: 18px;
+    text-shadow: 0 0 28px rgba(232,200,152,0.5);
+    word-break: break-all;
+    line-height: 1.3;
+  }
+
+  .cta-domain-sub {
+    font-family: var(--font-sans);
+    font-size: 12px;
+    color: var(--amber);
+    letter-spacing: 3px;
+    margin-bottom: 36px;
+    opacity: 0.8;
+  }
+
+  .cta-features {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 30px;
+  }
+
+  .cta-feat {
+    padding: 14px 12px;
+    background: rgba(232,200,152,0.06);
+    border: 1px solid rgba(232,200,152,0.2);
+    border-radius: 14px;
+  }
+
+  .cta-feat-num {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: 22px;
+    font-weight: 600;
+    color: var(--amber-glow);
+    margin-bottom: 4px;
+  }
+
+  .cta-feat-text {
+    font-family: var(--font-serif);
+    font-size: 11px;
+    color: var(--ink-soft);
+    letter-spacing: 1px;
+    line-height: 1.4;
+  }
+
+  .cta-instructions {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    text-align: left;
+    background: rgba(255,255,255,0.025);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 14px;
+    padding: 14px 16px;
+    margin-top: 12px;
+  }
+
+  .cta-step {
+    font-family: var(--font-serif);
+    font-size: 12px;
+    color: var(--ink-soft);
+    letter-spacing: 1px;
+    line-height: 1.5;
+  }
+
+  .cta-step .num {
+    color: var(--amber);
+    font-weight: 600;
+    margin-right: 4px;
+  }
+
+  /* ============ Slide 7 - 结尾签名 ============ */
+  .signature {
+    text-align: center;
+    align-items: center;
+    min-height: 600px;
+  }
+
+  .sig-orb {
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, var(--silver-glow), var(--amber) 70%);
+    box-shadow: 0 0 40px rgba(232,200,152,0.4), inset -4px -6px 12px rgba(120,90,50,0.3);
+    margin: 0 auto 24px;
+    position: relative;
+  }
+  .sig-orb::after {
+    content: '';
+    position: absolute;
+    inset: 14px;
+    border: 1px solid rgba(255,255,255,0.5);
+    border-radius: 50%;
+  }
+
+  .sig-zh {
+    font-family: var(--font-serif);
+    font-size: 18px;
+    font-weight: 500;
+    color: var(--ink);
+    letter-spacing: 4px;
+    line-height: 2;
+    margin-bottom: 16px;
+  }
+
+  .sig-en {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: 14px;
+    color: var(--amber);
+    letter-spacing: 2px;
+    margin-bottom: 32px;
+    line-height: 1.8;
+    opacity: 0.85;
+  }
+
+  .sig-line {
+    width: 50px;
+    height: 1px;
+    background: linear-gradient(to right, transparent, var(--amber), transparent);
+    margin: 0 auto 24px;
+  }
+
+  .sig-foot {
+    font-family: var(--font-serif);
+    font-size: 12px;
+    color: var(--ink-mute);
+    letter-spacing: 3px;
+    line-height: 2;
+  }
+
+  /* 顶部小提示，截图前可以选择性隐藏 */
+  .hint-bar {
+    position: sticky;
+    top: 0;
+    background: rgba(10,8,24,0.95);
+    border-bottom: 1px solid rgba(232,200,152,0.2);
+    padding: 10px 20px;
+    text-align: center;
+    font-family: var(--font-sans);
+    font-size: 11px;
+    color: var(--amber-glow);
+    letter-spacing: 2px;
+    backdrop-filter: blur(20px);
+    z-index: 10;
+  }
+
+  .hint-bar .close {
+    cursor: pointer;
+    color: var(--ink-mute);
+    margin-left: 8px;
+    font-size: 14px;
+  }
+
+  .hint-bar.hidden { display: none; }
+
+  @media (max-width: 380px) {
+    .cover-title { font-size: 34px; letter-spacing: 6px; }
+    .cta-domain { font-size: 32px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="hint-bar" id="hintBar">
+  📸 每张卡片单独截图，凑成 6-7 图小红书笔记
+  <span class="close" onclick="document.getElementById('hintBar').classList.add('hidden')">✕</span>
+</div>
+
+<div class="wrap">
+
+  <!-- ====== Slide 1 · 封面 ====== -->
+  <div class="slide cover">
+    <div class="slide-glow tl"></div>
+    <div class="slide-glow br"></div>
+    <div class="page-num">01 / 07</div>
+
+    <div class="cover-orb"></div>
+    <div class="cover-en">SOMALINGA</div>
+    <div class="cover-title">五行美甲</div>
+    <div class="cover-sub">命定独一 · 月光配方</div>
+
+    <div class="cover-line"></div>
+
+    <div class="cover-tagline">
+      用<strong>八字 + 五行</strong>给你算<br>
+      一份只属于你的<strong>美甲方案</strong>
+    </div>
+
+    <div class="cover-foot">A Mystical Nail Ritual</div>
+  </div>
+
+  <!-- ====== Slide 2 · 价值主张 ====== -->
+  <div class="slide value">
+    <div class="slide-glow tr"></div>
+    <div class="page-num">02 / 07</div>
+
+    <span class="value-tag">FOR REAL</span>
+
+    <div class="value-question">
+      还在凭<span class="hl">心情</span>选美甲？<br>
+      不如让<span class="hl">命格</span>替你选。
+    </div>
+
+    <div class="value-divider"></div>
+
+    <div class="value-answer">
+      你的日主、五行强弱、本月流年——<br>
+      都决定了哪种颜色和材质<br>
+      最能调和你的能量场。
+    </div>
+
+    <div class="value-credit">
+      Color × 命理学 × Aesthetics<br>
+      五行调频，从指尖开始。
+    </div>
+  </div>
+
+  <!-- ====== Slide 3 · 三步流程 ====== -->
+  <div class="slide steps">
+    <div class="slide-glow br"></div>
+    <div class="page-num">03 / 07</div>
+
+    <div class="steps-header">
+      <div class="steps-en">HOW IT WORKS</div>
+      <div class="steps-title">三步算出你的命定主题</div>
+    </div>
+
+    <div class="step-item">
+      <div class="step-num">1</div>
+      <div class="step-body">
+        <div class="step-name">填写生辰</div>
+        <div class="step-desc">公历日期 + 时间 + 出生城市，30 秒搞定。无需注册，不存任何隐私。</div>
+      </div>
+    </div>
+
+    <div class="step-item">
+      <div class="step-num">2</div>
+      <div class="step-body">
+        <div class="step-name">看你的命盘</div>
+        <div class="step-desc">真实排盘，给你出年月日时四柱、日主、五行能量分布、当前流月。</div>
+      </div>
+    </div>
+
+    <div class="step-item">
+      <div class="step-num">3</div>
+      <div class="step-body">
+        <div class="step-name">收下美甲方案</div>
+        <div class="step-desc">主色、辅色、材质、点缀全部说清楚。还有当月能量提案 + 最佳佩戴日。</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ====== Slide 4 · 示例配方 ====== -->
+  <div class="slide sample">
+    <div class="slide-glow tl"></div>
+    <div class="page-num">04 / 07</div>
+
+    <div class="sample-label">A SAMPLE READING</div>
+
+    <div class="sample-card">
+      <div class="sample-no">No.0618 · 上海 · 财富方向</div>
+      <div class="sample-title">金水调频 · 财富美甲</div>
+      <div class="sample-en">Wealth · Mirror Chrome × Aurora Shimmer</div>
+
+      <div class="sample-keywords">
+        <span class="kw">#银白</span>
+        <span class="kw">#香槟金</span>
+        <span class="kw">#镜面铬粉</span>
+        <span class="kw">#月相</span>
+        <span class="kw">#蓝紫偏光</span>
+      </div>
+
+      <div class="sample-recipe">
+        <div class="recipe-cell">
+          <div class="recipe-k">主色</div>
+          <div class="recipe-v">银白 · 香槟金</div>
+        </div>
+        <div class="recipe-cell">
+          <div class="recipe-k">辅色</div>
+          <div class="recipe-v">冰透蓝 · 蓝紫</div>
+        </div>
+        <div class="recipe-cell">
+          <div class="recipe-k">材质</div>
+          <div class="recipe-v">铬粉 + 偏光</div>
+        </div>
+        <div class="recipe-cell">
+          <div class="recipe-k">点缀</div>
+          <div class="recipe-v">月相 · 金属线</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="sample-foot">
+      每个人算出来都不一样。<br>
+      有人是金水调频，有人是水润情缘<br>
+      有人是火耀名望，有人是土厚载物——<br>
+      <strong style="color:var(--amber-glow);">完全跟着你的命格走。</strong>
+    </div>
+  </div>
+
+  <!-- ====== Slide 5 · 适合谁 ====== -->
+  <div class="slide audience">
+    <div class="slide-glow tr"></div>
+    <div class="page-num">05 / 07</div>
+
+    <div class="audience-title-wrap">
+      <div class="audience-en">WHO IT'S FOR</div>
+      <div class="audience-title">这个站适合给谁玩</div>
+    </div>
+
+    <div class="audience-list">
+      <div class="au-item">
+        <div class="au-icon">✦</div>
+        <div class="au-text">每次做美甲都<span class="em">选色障碍</span>的女孩</div>
+      </div>
+      <div class="au-item">
+        <div class="au-icon">☾</div>
+        <div class="au-text">相信<span class="em">玄学和能量</span>但又想要点新鲜玩法的人</div>
+      </div>
+      <div class="au-item">
+        <div class="au-icon">✿</div>
+        <div class="au-text">想给<span class="em">下次美甲找个仪式感</span>的姐妹</div>
+      </div>
+      <div class="au-item">
+        <div class="au-icon">⌘</div>
+        <div class="au-text">本身就是<span class="em">美甲师</span>想给客人加值的同行</div>
+      </div>
+      <div class="au-item">
+        <div class="au-icon">♡</div>
+        <div class="au-text">想送闺蜜一份<span class="em">不花钱也走心的小礼物</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ====== Slide 6 · CTA 域名 ====== -->
+  <div class="slide cta">
+    <div class="slide-glow tl"></div>
+    <div class="slide-glow br"></div>
+    <div class="page-num">06 / 07</div>
+
+    <div class="cta-pre">现在打开</div>
+    <div class="cta-question">免费算一份<br>属于你的命定美甲</div>
+
+    <div class="cta-domain">xxsomalinga<br>.top</div>
+    <div class="cta-domain-sub">SOMALINGA · TOP</div>
+
+    <div class="cta-features">
+      <div class="cta-feat">
+        <div class="cta-feat-num">¥0</div>
+        <div class="cta-feat-text">完全免费<br>不卖会员</div>
+      </div>
+      <div class="cta-feat">
+        <div class="cta-feat-num">30s</div>
+        <div class="cta-feat-text">填生辰<br>立刻出结果</div>
+      </div>
+      <div class="cta-feat">
+        <div class="cta-feat-num">📱</div>
+        <div class="cta-feat-text">手机直接打开<br>不用下载 App</div>
+      </div>
+      <div class="cta-feat">
+        <div class="cta-feat-num">📷</div>
+        <div class="cta-feat-text">命运卡可保存<br>分享小红书</div>
+      </div>
+    </div>
+
+    <div class="cta-instructions">
+      <div class="cta-step"><span class="num">①</span>浏览器输入 xxsomalinga.top</div>
+      <div class="cta-step"><span class="num">②</span>填生辰 · 选你想增强的方向</div>
+      <div class="cta-step"><span class="num">③</span>看你的专属美甲 + 保存命运卡</div>
+    </div>
+  </div>
+
+  <!-- ====== Slide 7 · 签名结尾 ====== -->
+  <div class="slide signature">
+    <div class="slide-glow tr"></div>
+    <div class="page-num">07 / 07</div>
+
+    <div class="sig-orb"></div>
+
+    <div class="sig-zh">
+      指尖是身体最远的地方<br>
+      也是离月光最近的地方
+    </div>
+
+    <div class="sig-en">
+      Where the body ends<br>
+      and the moonlight begins.
+    </div>
+
+    <div class="sig-line"></div>
+
+    <div class="sig-foot">
+      SOMALINGA<br>
+      · 五行美甲推演 ·<br>
+      xxsomalinga.top
+    </div>
+  </div>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,750 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>五行灵感美甲生成器</title>
+  <script src="https://unpkg.com/lunar-javascript@1.7.7/lunar.js"></script>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      position: relative;
+      min-height: 100vh;
+      overflow-x: hidden;
+      color: #2a2522;
+      background: linear-gradient(160deg, #f6ecf6 0%, #eef3f8 50%, #f8efe6 100%);
+      font-family: Inter, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', Arial, sans-serif;
+    }
+
+    body::before, body::after {
+      content: '';
+      position: fixed;
+      width: 360px;
+      height: 360px;
+      border-radius: 50%;
+      filter: blur(80px);
+      z-index: 0;
+      pointer-events: none;
+    }
+    body::before { top: -80px; left: -120px; background: rgba(91,140,196,0.45); }
+    body::after  { bottom: -100px; right: -120px; background: rgba(214,104,91,0.4); }
+
+    body > * { position: relative; z-index: 1; }
+
+    .intro-band {
+      display: grid;
+      grid-template-columns: minmax(0,1fr) 200px;
+      gap: 24px;
+      align-items: end;
+      padding: 36px 20px 28px;
+    }
+
+    .eyebrow { margin: 0 0 8px; color: #7a4b3a; font-size: 12px; font-weight: 700; }
+
+    h1, h2, h3, p { margin-top: 0; }
+    h1 { max-width: 360px; margin-bottom: 12px; font-size: 34px; line-height: 1.08; }
+    .intro-text { max-width: 420px; margin-bottom: 0; color: #5c514b; font-size: 15px; line-height: 1.7; }
+
+    .studio-signal {
+      display: grid;
+      grid-template-columns: repeat(3,1fr);
+      gap: 10px;
+      align-items: center;
+      justify-items: center;
+      min-height: 168px;
+    }
+    .studio-signal .energy-ball:nth-child(4) { grid-column: 1/2; }
+    .studio-signal .energy-ball:nth-child(5) { grid-column: 2/3; }
+
+    .energy-ball {
+      --tx: 0px; --ty: 0px;
+      position: relative;
+      display: grid;
+      width: 56px; height: 56px;
+      place-items: center;
+      border-radius: 50%;
+      background:
+        radial-gradient(circle at 35% 30%, rgba(255,255,255,0.85), transparent 50%),
+        radial-gradient(circle at 50% 60%, var(--ball-color), rgba(255,255,255,0.1) 80%);
+      box-shadow: 0 8px 24px rgba(0,0,0,0.12), inset 0 -4px 12px rgba(0,0,0,0.1);
+      color: #fff; font-size: 18px; font-weight: 800;
+      text-shadow: 0 1px 3px rgba(0,0,0,0.3);
+      cursor: pointer;
+      transform: translate(var(--tx), var(--ty)) scale(1);
+      transition: transform 0.28s cubic-bezier(0.23,1,0.32,1), box-shadow 0.3s;
+      user-select: none;
+    }
+    .energy-ball:hover {
+      transform: translate(var(--tx), var(--ty)) scale(1.2);
+      box-shadow: 0 0 0 3px rgba(255,255,255,0.75), 0 10px 36px var(--ball-color), inset 0 -4px 12px rgba(0,0,0,0.1);
+    }
+    .energy-ball.glow {
+      transform: translate(var(--tx), var(--ty)) scale(1.15);
+      box-shadow: 0 0 0 2px rgba(255,255,255,0.6), 0 8px 30px var(--ball-color), inset 0 -4px 12px rgba(0,0,0,0.1);
+      animation: pulse 2s ease-in-out infinite;
+    }
+    .energy-ball.glow:hover { transform: translate(var(--tx), var(--ty)) scale(1.28); }
+
+    @keyframes pulse {
+      0%,100% { box-shadow: 0 0 0 2px rgba(255,255,255,0.6), 0 8px 30px var(--ball-color); }
+      50%      { box-shadow: 0 0 0 4px rgba(255,255,255,0.5), 0 12px 44px var(--ball-color); }
+    }
+    @keyframes burst {
+      0%   { transform: translate(var(--tx),var(--ty)) scale(1); }
+      20%  { transform: translate(var(--tx),var(--ty)) scale(1.45); box-shadow: 0 0 0 8px rgba(255,255,255,0.35), 0 16px 50px var(--ball-color); }
+      50%  { transform: translate(var(--tx),var(--ty)) scale(0.88); }
+      70%  { transform: translate(var(--tx),var(--ty)) scale(1.1); }
+      100% { transform: translate(var(--tx),var(--ty)) scale(1); }
+    }
+    .energy-ball.burst { animation: burst 0.65s cubic-bezier(0.23,1,0.32,1) forwards; }
+
+    .workbench {
+      display: grid;
+      grid-template-columns: minmax(0,0.95fr) minmax(0,1.05fr);
+      gap: 16px;
+      max-width: 1080px; margin: 0 auto; padding: 18px;
+    }
+
+    .panel {
+      border: 1px solid rgba(255,255,255,0.5);
+      border-radius: 20px;
+      background: rgba(255,255,255,0.45);
+      backdrop-filter: blur(24px) saturate(140%);
+      -webkit-backdrop-filter: blur(24px) saturate(140%);
+      box-shadow: 0 18px 50px rgba(64,46,35,0.08), inset 0 1px 0 rgba(255,255,255,0.6);
+      padding: 18px;
+    }
+
+    .section-heading { display: flex; gap: 10px; align-items: center; margin-bottom: 18px; }
+    .section-heading .num {
+      display: grid; width: 30px; height: 30px; place-items: center;
+      border: 1px solid rgba(42,37,34,0.18); border-radius: 50%;
+      color: #7a4b3a; font-size: 12px; font-weight: 800;
+    }
+    .section-heading h2 { margin-bottom: 0; font-size: 18px; }
+
+    label, .field-group { display: grid; gap: 8px; margin-bottom: 14px; }
+    label span, .field-title { color: #4f453f; font-size: 13px; font-weight: 700; }
+
+    input, select {
+      width: 100%; min-height: 44px;
+      border: 1px solid rgba(255,255,255,0.6); border-radius: 12px;
+      background: rgba(255,255,255,0.55); backdrop-filter: blur(8px);
+      color: #2a2522; font: inherit; padding: 10px 12px; transition: all 0.2s;
+    }
+    input:focus, select:focus {
+      outline: none; border-color: rgba(91,140,196,0.6);
+      background: rgba(255,255,255,0.8);
+      box-shadow: 0 0 0 3px rgba(91,140,196,0.15);
+    }
+    small { color: #7f7168; font-size: 12px; line-height: 1.5; }
+
+    .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+
+    .chip-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 8px; }
+    .chip, .primary-action { border: 0; border-radius: 8px; cursor: pointer; font: inherit; }
+    .chip {
+      min-height: 40px; border-radius: 20px;
+      background: rgba(255,255,255,0.55); border: 1px solid rgba(255,255,255,0.6);
+      color: #4f453f; font-weight: 700; transition: all 0.25s;
+    }
+    .chip.active {
+      background: linear-gradient(135deg, #5b8cc4, #8a6fb8);
+      color: #fff; border-color: transparent;
+      box-shadow: 0 6px 20px rgba(91,140,196,0.4);
+    }
+    .primary-action {
+      width: 100%; min-height: 48px; border-radius: 14px;
+      background: linear-gradient(135deg, #d6685b, #b16554);
+      color: #fff; font-weight: 800;
+      box-shadow: 0 8px 24px rgba(214,104,91,0.35);
+      transition: transform 0.15s, box-shadow 0.2s;
+    }
+    .primary-action:hover { transform: translateY(-1px); box-shadow: 0 12px 30px rgba(214,104,91,0.45); }
+    .primary-action:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
+    .primary-action.secondary {
+      margin-top: 16px;
+      background: linear-gradient(135deg, #5b8cc4, #8a6fb8);
+      box-shadow: 0 8px 24px rgba(91,140,196,0.35);
+    }
+
+    .error-message { color: #a33b32; font-weight: 700; }
+
+    .empty-state {
+      display: grid; min-height: 360px; place-items: center;
+      color: #7f7168; text-align: center;
+    }
+
+    .bazi-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 8px; margin-bottom: 12px; }
+    .bazi-grid div, .insight-card {
+      border-radius: 14px; background: rgba(255,255,255,0.55);
+      border: 1px solid rgba(255,255,255,0.6); padding: 12px;
+    }
+    .bazi-grid span, .insight-card p, .insight-card span {
+      display: block; color: #78695f; font-size: 12px;
+    }
+    .bazi-grid strong, .insight-card strong { display: block; margin-top: 6px; font-size: 22px; }
+    .insight-card { margin-bottom: 16px; }
+
+    .score-list { display: grid; gap: 9px; margin-bottom: 18px; }
+    .score-row { display: grid; grid-template-columns: 28px 1fr 26px; gap: 10px; align-items: center; font-size: 13px; }
+    .meter { height: 8px; overflow: hidden; border-radius: 99px; background: rgba(255,255,255,0.5); border: 1px solid rgba(255,255,255,0.5); }
+    .meter i {
+      display: block; height: 100%; border-radius: inherit;
+      background: linear-gradient(90deg, #5b8cc4, #d6685b);
+      box-shadow: 0 0 8px rgba(91,140,196,0.4);
+    }
+
+    .recommendation { border-top: 1px solid rgba(77,61,51,0.12); padding-top: 16px; }
+    .recommendation h3 { margin-bottom: 8px; font-size: 22px; }
+    .recommendation p { color: #5c514b; line-height: 1.7; }
+
+    .tag-section { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 10px; }
+    .tag-section span { width: 42px; color: #78695f; font-size: 12px; font-weight: 800; }
+    .tag-section em {
+      border-radius: 999px; background: rgba(91,140,196,0.15);
+      border: 1px solid rgba(91,140,196,0.25); color: #3a6ca0;
+      font-size: 12px; font-style: normal; font-weight: 800; padding: 7px 12px;
+    }
+
+    .output-band {
+      max-width: 1080px; margin: 0 auto 18px; padding: 18px;
+      border: 1px solid rgba(255,255,255,0.5); border-radius: 20px;
+      background: rgba(255,255,255,0.45); backdrop-filter: blur(24px) saturate(140%);
+      -webkit-backdrop-filter: blur(24px) saturate(140%);
+      box-shadow: 0 18px 50px rgba(64,46,35,0.08), inset 0 1px 0 rgba(255,255,255,0.6);
+      display: none;
+    }
+    .output-band.visible { display: block; }
+
+    .generating-state { display: flex; flex-direction: column; gap: 16px; align-items: center; padding: 40px 20px; color: #5c514b; text-align: center; }
+    .spinner {
+      width: 80px; height: 80px; border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, rgba(255,255,255,0.9), transparent 50%),
+                  radial-gradient(circle at 50% 60%, #5b8cc4, #d6685b 70%);
+      box-shadow: 0 0 40px rgba(91,140,196,0.5);
+      animation: ball-pulse 1.4s ease-in-out infinite;
+    }
+    @keyframes ball-pulse {
+      0%,100% { transform: scale(0.92); box-shadow: 0 0 30px rgba(91,140,196,0.4); }
+      50%     { transform: scale(1.08); box-shadow: 0 0 60px rgba(214,104,91,0.6); }
+    }
+
+    .image-result-card { display: grid; grid-template-columns: 320px 1fr; gap: 24px; align-items: start; }
+    .nail-image { width: 100%; border-radius: 12px; box-shadow: 0 16px 40px rgba(64,46,35,0.15); display: block; }
+    .image-meta { padding-top: 8px; }
+    .compact em { background: rgba(214,104,91,0.15); border-color: rgba(214,104,91,0.25); color: #b16554; }
+
+    .prompt-box {
+      margin-top: 16px; border-radius: 14px;
+      background: rgba(255,255,255,0.5); border: 1px solid rgba(255,255,255,0.6); padding: 14px;
+    }
+    .prompt-box summary { cursor: pointer; font-weight: 800; }
+    .prompt-box p { margin: 12px 0 0; color: #5c514b; font-size: 13px; line-height: 1.7; }
+
+    footer { max-width: 1080px; margin: 0 auto; padding: 4px 18px 28px; color: #7f7168; font-size: 12px; line-height: 1.6; }
+
+    @media (max-width: 760px) {
+      .intro-band { grid-template-columns: 1fr; padding-top: 28px; }
+      h1 { font-size: 28px; }
+      .studio-signal {
+        grid-template-columns: repeat(5,1fr);
+        min-height: auto;
+        padding: 12px 0 4px;
+      }
+      .studio-signal .energy-ball:nth-child(4),
+      .studio-signal .energy-ball:nth-child(5) { grid-column: auto; }
+      .energy-ball { width: 52px; height: 52px; font-size: 17px; }
+      .workbench { padding: 12px; gap: 12px; }
+      .workbench, .image-result-card { grid-template-columns: 1fr; }
+      .field-row, .chip-grid { grid-template-columns: 1fr 1fr; }
+      .bazi-grid { grid-template-columns: repeat(2,1fr); }
+      /* 防止 iOS 聚焦时自动缩放页面 */
+      input, select { font-size: 16px; }
+      .primary-action { min-height: 52px; font-size: 16px; }
+      .empty-state { min-height: 120px; }
+    }
+
+    /* 刘海屏 / 底部安全区 */
+    @supports (padding-bottom: env(safe-area-inset-bottom)) {
+      footer { padding-bottom: calc(16px + env(safe-area-inset-bottom)); }
+    }
+
+    /* Android 微信 backdrop-filter 降级：给卡片加实底 */
+    @supports not (backdrop-filter: blur(1px)) {
+      .panel, .output-band { background: rgba(248,244,240,0.95); }
+    }
+  </style>
+</head>
+<body>
+
+  <section class="intro-band">
+    <div class="intro-copy">
+      <p class="eyebrow">上海玄学美甲定制</p>
+      <h1>五行灵感美甲生成器</h1>
+      <p class="intro-text">输入生日与想增强的方向，生成当月适合你的色系、元素、材质和专属美甲参考图。</p>
+    </div>
+    <div id="studioSignal" class="studio-signal" aria-label="五行能量"></div>
+  </section>
+
+  <section class="workbench">
+    <form class="panel input-panel" id="mainForm">
+      <div class="section-heading"><span class="num">01</span><h2>填写信息</h2></div>
+
+      <label>
+        <span>出生日期</span>
+        <input id="birthDate" type="date" value="1996-06-18" required>
+      </label>
+
+      <label>
+        <span>出生时间</span>
+        <input id="birthTime" type="time" value="14:30">
+        <small>不知道具体时辰时，可先选择中午 12:00 做娱乐参考。</small>
+      </label>
+
+      <label>
+        <span>出生城市</span>
+        <input id="birthCity" type="text" placeholder="上海" value="上海">
+      </label>
+
+      <div class="field-group">
+        <span class="field-title">想增强的方向</span>
+        <div class="chip-grid" id="focusChips"></div>
+      </div>
+
+      <div class="field-row">
+        <label>
+          <span>甲型</span>
+          <select id="nailShape">
+            <option>杏仁甲</option><option>方圆甲</option><option>短圆甲</option><option>芭蕾甲</option>
+          </select>
+        </label>
+        <label>
+          <span>装饰强度</span>
+          <select id="accentLevel">
+            <option>低调通勤</option><option selected>精致点缀</option><option>拍照出片</option>
+          </select>
+        </label>
+      </div>
+
+      <label>
+        <span>偏好质感</span>
+        <select id="finish">
+          <option>水光透亮封层</option><option>猫眼流光效果</option><option>雾面磨砂封层</option><option>金属镜面点缀</option>
+        </select>
+      </label>
+
+      <p id="formError" class="error-message" style="display:none"></p>
+      <button class="primary-action" type="submit">生成五行美甲建议</button>
+    </form>
+
+    <section class="panel result-panel">
+      <div class="section-heading"><span class="num">02</span><h2>专属建议</h2></div>
+      <div id="resultContent">
+        <div class="empty-state"><p>填写信息后，这里会显示日主、五行分布和当月美甲方向。</p></div>
+      </div>
+    </section>
+  </section>
+
+  <section class="output-band" id="outputBand">
+    <div class="section-heading"><span class="num">03</span><h2>美甲参考图</h2></div>
+    <div id="outputContent"></div>
+  </section>
+
+  <footer>本工具结果仅用于美学设计与娱乐参考，不作为财富、感情或健康承诺。</footer>
+
+<script>
+// ── 数据 ────────────────────────────────────────────────────
+
+const FIVE_ELEMENTS = [
+  { key: 'metal', label: '金', color: '#d6b878' },
+  { key: 'wood',  label: '木', color: '#7fb481' },
+  { key: 'water', label: '水', color: '#5b8cc4' },
+  { key: 'fire',  label: '火', color: '#d6685b' },
+  { key: 'earth', label: '土', color: '#b18a5c' },
+]
+
+const FOCUS_OPTIONS = [
+  { value: 'wealth',       label: '财富' },
+  { value: 'love',         label: '爱情' },
+  { value: 'health',       label: '健康' },
+  { value: 'career',       label: '事业' },
+  { value: 'relationship', label: '人缘' },
+  { value: 'balance',      label: '情绪稳定' },
+]
+
+const STEM_ELEMENT = {
+  甲:'wood', 乙:'wood', 丙:'fire', 丁:'fire',
+  戊:'earth', 己:'earth', 庚:'metal', 辛:'metal',
+  壬:'water', 癸:'water',
+}
+
+const BRANCH_ELEMENTS = {
+  子:['water'], 丑:['earth','water','metal'], 寅:['wood','fire','earth'],
+  卯:['wood'],  辰:['earth','wood','water'],  巳:['fire','metal','earth'],
+  午:['fire','earth'], 未:['earth','fire','wood'], 申:['metal','water','earth'],
+  酉:['metal'], 戌:['earth','metal','fire'], 亥:['water','wood'],
+}
+
+const ELEMENT_LABEL = { wood:'木', fire:'火', earth:'土', metal:'金', water:'水' }
+
+const ELEMENT_STYLE = {
+  wood:  { colors:['青绿','松石绿','清透豆沙','嫩芽黄'],  motifs:['枝叶线条','新月藤蔓','竹影','细法式边'], materials:['果冻色胶','细闪封层','贝壳碎片'] },
+  fire:  { colors:['朱砂红','暖橘','玫瑰金','蜜桃粉'],   motifs:['火焰弧线','太阳光芒','爱心微钻','猫眼光带'], materials:['猫眼胶','极细金箔','小颗锆石'] },
+  earth: { colors:['奶茶棕','陶土色','燕麦灰','暖裸粉'],  motifs:['矿石纹','陶瓷晕染','山丘弧线','低饱和渐变'], materials:['磨砂封层','微颗粒闪粉','天然石纹贴片'] },
+  metal: { colors:['银白','香槟金','冷灰','珍珠白'],     motifs:['金属细线','镜面法式','星芒点缀','几何留白'], materials:['铬粉','金属线贴','珍珠饰品'] },
+  water: { colors:['深海蓝','冰透蓝','黑茶色','月光银'], motifs:['水波纹','月相','雾面渐变','流动曲线'], materials:['水光封层','蓝紫偏光粉','透色晕染胶'] },
+}
+
+const FOCUS_LABEL = {
+  wealth:'财富', love:'爱情', health:'健康',
+  career:'事业', relationship:'人缘', balance:'情绪稳定',
+}
+
+const FOCUS_ELEMENT = {
+  wealth:['metal','water'], love:['fire','wood'], health:['earth','wood'],
+  career:['water','metal'], relationship:['fire','earth'], balance:['water','earth'],
+}
+
+// ── 状态 ────────────────────────────────────────────────────
+
+let currentFocus = 'wealth'
+let reading = null
+let ballOffsets = FIVE_ELEMENTS.map(() => ({ x: 0, y: 0 }))
+let activeBall = null
+
+// ── 五行算法 ────────────────────────────────────────────────
+
+function parseBirthDate(value) {
+  const [year, month, day] = value.split('-').map(Number)
+  if (!year || !month || !day) throw new Error('请先填写完整的出生日期')
+  return { year, month, day }
+}
+
+function parseBirthTime(value) {
+  if (!value) return { hour: 12, minute: 0 }
+  const [hour, minute] = value.split(':').map(Number)
+  return { hour: hour || 0, minute: minute || 0 }
+}
+
+function scoreElements(pillars) {
+  const scores = { wood:0, fire:0, earth:0, metal:0, water:0 }
+  for (const pillar of pillars) {
+    const stem = pillar.slice(0,1)
+    const branch = pillar.slice(1,2)
+    const stemEl = STEM_ELEMENT[stem]
+    if (stemEl) scores[stemEl] += 2
+    for (const branchEl of (BRANCH_ELEMENTS[branch] || [])) scores[branchEl] += 1
+  }
+  return scores
+}
+
+function chooseNeededElements(scores, focus) {
+  const lowest = Object.entries(scores).sort((a,b) => a[1]-b[1]).map(([k]) => k)
+  const result = []
+  for (const el of [...(FOCUS_ELEMENT[focus]||[]), ...lowest]) {
+    if (!result.includes(el)) result.push(el)
+    if (result.length >= 2) break
+  }
+  return result
+}
+
+function uniqueList(items) {
+  return Array.from(new Set(items.filter(Boolean)))
+}
+
+function buildRecommendation(dayMaster, dayElement, neededElements, input) {
+  const primaryEl = neededElements[0] || dayElement
+  const secondaryEl = neededElements[1] || 'earth'
+  const primary = ELEMENT_STYLE[primaryEl]
+  const secondary = ELEMENT_STYLE[secondaryEl]
+  const focus = FOCUS_LABEL[input.focus]
+  const pLabel = ELEMENT_LABEL[primaryEl]
+  const sLabel = ELEMENT_LABEL[secondaryEl]
+  const avoid = { wood:'过重金属铬粉', fire:'大面积冷黑灰', earth:'过多荧光跳色', metal:'杂乱高饱和撞色', water:'厚重不透气的深色满钻' }
+
+  return {
+    title: `${pLabel}${sLabel}调频 · ${focus}美甲`,
+    summary: `你的日主为${dayMaster}${ELEMENT_LABEL[dayElement]}，本次设计以${pLabel}为主、${sLabel}为辅，用颜色、线条和材质做轻量增强。`,
+    colors:    uniqueList([...primary.colors.slice(0,3),   ...secondary.colors.slice(0,2)]),
+    motifs:    uniqueList([...primary.motifs.slice(0,2),   ...secondary.motifs.slice(0,2)]),
+    materials: uniqueList([...primary.materials.slice(0,2),...secondary.materials.slice(0,2), input.finish]),
+    avoid:     uniqueList(neededElements.map(e => avoid[e])),
+    ritualCopy: `适合想提升${focus}主题的客人。整体不要做得太满，保留透感和呼吸感，更适合日常通勤与到店拍照。`,
+  }
+}
+
+function buildImagePrompt(rec, input, dayMaster, dayElement, currentMonthPillar) {
+  return [
+    'Create a high-end manicure reference image for a Shanghai boutique nail salon.',
+    `Client theme: BaZi day master ${dayMaster}, day element ${ELEMENT_LABEL[dayElement]}, current month pillar ${currentMonthPillar}.`,
+    `Focus area: ${FOCUS_LABEL[input.focus]}.`,
+    `Nail shape: ${input.nailShape}. Finish: ${input.finish}. Accent level: ${input.accentLevel}.`,
+    `Recommended colors: ${rec.colors.join(', ')}.`,
+    `Design motifs: ${rec.motifs.join(', ')}.`,
+    `Materials and effects: ${rec.materials.join(', ')}.`,
+    'Realistic elegant hands, clean salon lighting, premium wearable nail art, no text, no logos, no distorted fingers.',
+  ].join(' ')
+}
+
+function calculateBaziReading(input) {
+  const { year, month, day } = parseBirthDate(input.birthDate)
+  const { hour, minute } = parseBirthTime(input.birthTime)
+
+  const eightChar = Solar.fromYmdHms(year, month, day, hour, minute, 0).getLunar().getEightChar()
+  const currentEightChar = Solar.fromDate(new Date()).getLunar().getEightChar()
+
+  const pillars = {
+    year:  eightChar.getYear(),
+    month: eightChar.getMonth(),
+    day:   eightChar.getDay(),
+    time:  eightChar.getTime(),
+  }
+  const currentMonthPillar = currentEightChar.getMonth()
+  const scores = scoreElements([...Object.values(pillars), currentEightChar.getYear(), currentMonthPillar])
+  const dayMaster = pillars.day.slice(0,1)
+  const dayElement = STEM_ELEMENT[dayMaster] || 'earth'
+  const neededElements = chooseNeededElements(scores, input.focus)
+  const recommendation = buildRecommendation(dayMaster, dayElement, neededElements, input)
+  const imagePrompt = buildImagePrompt(recommendation, input, dayMaster, dayElement, currentMonthPillar)
+
+  return { pillars, dayMaster, dayElement, scores, currentMonthPillar, neededElements, recommendation, imagePrompt }
+}
+
+// ── 渲染 ────────────────────────────────────────────────────
+
+function renderBalls() {
+  const container = document.getElementById('studioSignal')
+  container.innerHTML = ''
+  FIVE_ELEMENTS.forEach((el, i) => {
+    const div = document.createElement('div')
+    const isGlow = reading && reading.neededElements.includes(el.key)
+    div.className = 'energy-ball' + (isGlow ? ' glow' : '') + (activeBall === el.key ? ' burst' : '')
+    div.style.setProperty('--ball-color', el.color)
+    div.style.setProperty('--tx', ballOffsets[i].x + 'px')
+    div.style.setProperty('--ty', ballOffsets[i].y + 'px')
+    div.innerHTML = `<span>${el.label}</span>`
+    div.addEventListener('click', () => handleBallClick(el.key))
+    container.appendChild(div)
+  })
+}
+
+function renderFocusChips() {
+  const grid = document.getElementById('focusChips')
+  grid.innerHTML = ''
+  FOCUS_OPTIONS.forEach(opt => {
+    const btn = document.createElement('button')
+    btn.type = 'button'
+    btn.className = 'chip' + (currentFocus === opt.value ? ' active' : '')
+    btn.textContent = opt.label
+    btn.addEventListener('click', () => { currentFocus = opt.value; renderFocusChips() })
+    grid.appendChild(btn)
+  })
+}
+
+function tags(items) {
+  return items.map(item => `<em>${item}</em>`).join('')
+}
+
+function renderResults() {
+  const el = document.getElementById('resultContent')
+  if (!reading) {
+    el.innerHTML = '<div class="empty-state"><p>填写信息后，这里会显示日主、五行分布和当月美甲方向。</p></div>'
+    return
+  }
+  const r = reading
+  const scoreRows = Object.entries(r.scores).map(([key, val]) => `
+    <div class="score-row">
+      <span>${ELEMENT_LABEL[key]}</span>
+      <div class="meter"><i style="width:${Math.min(val*12,100)}%"></i></div>
+      <b>${val}</b>
+    </div>`).join('')
+
+  el.innerHTML = `
+    <div class="bazi-grid">
+      <div><span>年柱</span><strong>${r.pillars.year}</strong></div>
+      <div><span>月柱</span><strong>${r.pillars.month}</strong></div>
+      <div><span>日柱</span><strong>${r.pillars.day}</strong></div>
+      <div><span>时柱</span><strong>${r.pillars.time}</strong></div>
+    </div>
+    <div class="insight-card">
+      <p>日主</p>
+      <strong>${r.dayMaster}${ELEMENT_LABEL[r.dayElement]}</strong>
+      <span>当前流月：${r.currentMonthPillar}</span>
+    </div>
+    <div class="score-list">${scoreRows}</div>
+    <article class="recommendation">
+      <p class="eyebrow">推荐主题</p>
+      <h3>${r.recommendation.title}</h3>
+      <p>${r.recommendation.summary}</p>
+      <div class="tag-section"><span>色系</span>${tags(r.recommendation.colors)}</div>
+      <div class="tag-section"><span>图案</span>${tags(r.recommendation.motifs)}</div>
+      <div class="tag-section"><span>材质</span>${tags(r.recommendation.materials)}</div>
+    </article>
+    <button class="primary-action secondary" id="genImgBtn" type="button">生成我的专属美甲图</button>
+  `
+  document.getElementById('genImgBtn').addEventListener('click', generateImage)
+  renderBalls()
+}
+
+function renderOutputBand(state) {
+  const band = document.getElementById('outputBand')
+  const content = document.getElementById('outputContent')
+
+  if (state === 'hidden') {
+    band.classList.remove('visible')
+    return
+  }
+  band.classList.add('visible')
+
+  if (state === 'loading') {
+    content.innerHTML = `
+      <div class="generating-state">
+        <div class="spinner"></div>
+        <p>AI 正在根据你的五行命盘生成专属美甲参考图，约需 20 秒…</p>
+      </div>`
+  } else if (state === 'done') {
+    // imageUrl passed as extra arg
+  }
+}
+
+// ── 交互 ────────────────────────────────────────────────────
+
+function applyMagneticPull(clientX, clientY) {
+  const container = document.getElementById('studioSignal')
+  const rect = container.getBoundingClientRect()
+  const cx = clientX - rect.left
+  const cy = clientY - rect.top
+  const balls = container.querySelectorAll('.energy-ball')
+  let changed = false
+  balls.forEach((ball, i) => {
+    const br = ball.getBoundingClientRect()
+    const bx = br.left + br.width/2 - rect.left
+    const by = br.top + br.height/2 - rect.top
+    const dx = cx - bx, dy = cy - by
+    const dist = Math.sqrt(dx*dx + dy*dy)
+    const maxDist = 110, maxPull = 14
+    let nx = 0, ny = 0
+    if (dist < maxDist && dist > 0) {
+      const factor = (1 - dist/maxDist) * maxPull
+      nx = (dx/dist)*factor; ny = (dy/dist)*factor
+    }
+    if (Math.abs(nx - ballOffsets[i].x) > 0.1 || Math.abs(ny - ballOffsets[i].y) > 0.1) {
+      ballOffsets[i] = { x: nx, y: ny }
+      changed = true
+    }
+  })
+  if (changed) {
+    balls.forEach((ball, i) => {
+      ball.style.setProperty('--tx', ballOffsets[i].x + 'px')
+      ball.style.setProperty('--ty', ballOffsets[i].y + 'px')
+    })
+  }
+}
+
+function handleMouseMove(e) { applyMagneticPull(e.clientX, e.clientY) }
+
+function handleTouchMove(e) {
+  if (e.touches.length === 0) return
+  applyMagneticPull(e.touches[0].clientX, e.touches[0].clientY)
+}
+
+function handleMouseLeave() {
+  const balls = document.querySelectorAll('.energy-ball')
+  ballOffsets = FIVE_ELEMENTS.map(() => ({ x:0, y:0 }))
+  balls.forEach(ball => {
+    ball.style.setProperty('--tx', '0px')
+    ball.style.setProperty('--ty', '0px')
+  })
+}
+
+function handleBallClick(key) {
+  activeBall = key
+  renderBalls()
+  setTimeout(() => {
+    if (activeBall === key) { activeBall = null; renderBalls() }
+  }, 700)
+}
+
+function generateImage() {
+  if (!reading) return
+  renderOutputBand('loading')
+  fetch('/api/generate-nail-image', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ imagePrompt: reading.imagePrompt }),
+  })
+    .then(res => res.json().then(data => ({ ok: res.ok, data })))
+    .then(({ ok, data }) => {
+      const content = document.getElementById('outputContent')
+      if (!ok) {
+        content.innerHTML = `<p class="error-message">${data.error || '生成失败，请稍后重试'}</p>`
+      } else {
+        content.innerHTML = `
+          <div class="image-result-card">
+            <img src="${data.image}" alt="专属美甲参考图" class="nail-image">
+            <div class="image-meta">
+              <h3>${reading.recommendation.title}</h3>
+              <p>${reading.recommendation.ritualCopy}</p>
+              <div class="tag-section compact">
+                ${reading.neededElements.map(k => `<em>${ELEMENT_LABEL[k]}元素</em>`).join('')}
+              </div>
+            </div>
+          </div>
+          <details class="prompt-box">
+            <summary>查看发送给 AI 的美甲设计描述</summary>
+            <p>${reading.imagePrompt}</p>
+          </details>`
+      }
+    })
+    .catch(() => {
+      document.getElementById('outputContent').innerHTML = '<p class="error-message">网络错误，请检查连接后重试</p>'
+    })
+}
+
+// ── 表单提交 ────────────────────────────────────────────────
+
+document.getElementById('mainForm').addEventListener('submit', e => {
+  e.preventDefault()
+  const errEl = document.getElementById('formError')
+  errEl.style.display = 'none'
+  renderOutputBand('hidden')
+  try {
+    reading = calculateBaziReading({
+      birthDate:   document.getElementById('birthDate').value,
+      birthTime:   document.getElementById('birthTime').value,
+      birthCity:   document.getElementById('birthCity').value,
+      focus:       currentFocus,
+      nailShape:   document.getElementById('nailShape').value,
+      finish:      document.getElementById('finish').value,
+      accentLevel: document.getElementById('accentLevel').value,
+    })
+    renderResults()
+    if (window.innerWidth <= 760) {
+      setTimeout(() => {
+        document.querySelector('.result-panel').scrollIntoView({ behavior: 'smooth', block: 'start' })
+      }, 100)
+    }
+  } catch (err) {
+    reading = null
+    renderResults()
+    errEl.textContent = err instanceof Error ? err.message : '生成失败，请检查输入信息'
+    errEl.style.display = 'block'
+  }
+})
+
+// ── 初始化 ────────────────────────────────────────────────────
+
+const studioSignal = document.getElementById('studioSignal')
+studioSignal.addEventListener('mousemove', handleMouseMove)
+studioSignal.addEventListener('mouseleave', handleMouseLeave)
+studioSignal.addEventListener('touchmove', handleTouchMove, { passive: true })
+studioSignal.addEventListener('touchend', handleMouseLeave)
+
+renderFocusChips()
+renderBalls()
+</script>
+</body>
+</html>

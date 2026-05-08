@@ -1,0 +1,15 @@
+.env
+.env.local
+node_modules/
+*.log
+.DS_Store
+
+# Vercel
+.vercel
+
+# Tencent Cloud EdgeOne
+.edgeone/
+.tef_dist/
+
+# 部署产物
+*.zip

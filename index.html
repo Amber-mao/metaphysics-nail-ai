@@ -1,0 +1,5168 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>五行美甲 · Somalinga</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&family=Noto+Serif+SC:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<script>
+  // lunar-javascript 主备 CDN
+  (function loadLunar() {
+    var sources = [
+      'https://cdn.jsdelivr.net/npm/lunar-javascript@1.8.6/lunar.js',
+      'https://cdnjs.cloudflare.com/ajax/libs/lunar-javascript/1.6.3/lunar.min.js',
+      'https://unpkg.com/lunar-javascript@1.8.6/lunar.js'
+    ];
+    var idx = 0;
+    function tryLoad() {
+      if (idx >= sources.length) {
+        console.error('所有 CDN 都加载失败');
+        return;
+      }
+      var s = document.createElement('script');
+      s.src = sources[idx];
+      s.onerror = function() {
+        idx++;
+        tryLoad();
+      };
+      document.head.appendChild(s);
+    }
+    tryLoad();
+  })();
+</script>
+<script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+<style>
+  :root {
+    /* 午夜色板 */
+    --bg-void: #050410;
+    --bg-deep: #0a0818;
+    --bg-mid: #14102a;
+    --ink: #ede8f5;
+    --ink-soft: #9890b0;
+    --ink-mute: #5a5470;
+    --ink-faint: #2e2a45;
+
+    /* 月光银 + 暖琥珀 */
+    --silver: #d8d4e8;
+    --silver-glow: #f0ecff;
+    --amber: #c9a97a;
+    --amber-glow: #e8c898;
+    --amber-deep: #a88858;
+
+    /* 强调色 */
+    --violet: #6855a8;
+    --violet-glow: #8a72c8;
+    --rose: #a8526a;
+    --aqua: #4a8aa8;
+
+    --card: rgba(255, 255, 255, 0.025);
+    --card-border: rgba(255, 255, 255, 0.06);
+
+    --font-display: 'Cormorant Garamond', 'Noto Serif SC', serif;
+    --font-serif: 'Noto Serif SC', serif;
+    --font-sans: 'Inter', -apple-system, sans-serif;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+  html, body {
+    background: var(--bg-void);
+    color: var(--ink);
+    font-family: var(--font-serif);
+    overflow-x: hidden;
+    min-height: 100vh;
+  }
+
+  /* 深空底层 - 比上一版更黑更深 */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 60% 40% at 25% 8%, rgba(104, 85, 168, 0.18), transparent 60%),
+      radial-gradient(ellipse 50% 40% at 85% 35%, rgba(168, 82, 106, 0.12), transparent 60%),
+      radial-gradient(ellipse 70% 50% at 50% 90%, rgba(74, 138, 168, 0.08), transparent 60%),
+      var(--bg-void);
+    z-index: -2;
+  }
+
+  /* 星点 + 银砂质感 */
+  body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      radial-gradient(1px 1px at 17% 13%, rgba(240,236,255,0.8), transparent),
+      radial-gradient(0.5px 0.5px at 67% 23%, rgba(240,236,255,0.5), transparent),
+      radial-gradient(1px 1px at 89% 47%, rgba(232,200,152,0.6), transparent),
+      radial-gradient(0.5px 0.5px at 12% 67%, rgba(240,236,255,0.4), transparent),
+      radial-gradient(1.5px 1.5px at 45% 85%, rgba(240,236,255,0.5), transparent),
+      radial-gradient(1px 1px at 78% 73%, rgba(232,200,152,0.4), transparent),
+      radial-gradient(0.5px 0.5px at 34% 33%, rgba(240,236,255,0.6), transparent),
+      radial-gradient(1px 1px at 92% 12%, rgba(240,236,255,0.5), transparent),
+      radial-gradient(0.5px 0.5px at 8% 92%, rgba(232,200,152,0.4), transparent);
+    background-size: 100% 100%;
+    z-index: -1;
+    animation: twinkle 8s ease-in-out infinite;
+    pointer-events: none;
+  }
+
+  @keyframes twinkle {
+    0%, 100% { opacity: 0.5; }
+    50% { opacity: 1; }
+  }
+
+  .app {
+    max-width: 420px;
+    margin: 0 auto;
+    padding: 24px 20px 120px;
+    position: relative;
+  }
+
+  /* 顶部品牌 */
+  .brand {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 4px 28px;
+    animation: fadeDown 0.8s ease;
+  }
+
+  @keyframes fadeDown {
+    from { opacity: 0; transform: translateY(-12px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .brand-mark {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .brand-glyph {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background:
+      radial-gradient(circle at 35% 35%, var(--silver-glow), var(--silver) 35%, var(--amber) 75%, transparent 90%);
+    box-shadow:
+      0 0 24px rgba(232,200,152,0.5),
+      0 0 12px rgba(240,236,255,0.4),
+      inset 0 0 10px rgba(255,255,255,0.4);
+    position: relative;
+    animation: orbBreath 5s ease-in-out infinite;
+  }
+
+  @keyframes orbBreath {
+    0%, 100% { box-shadow: 0 0 24px rgba(232,200,152,0.5), 0 0 12px rgba(240,236,255,0.4), inset 0 0 10px rgba(255,255,255,0.4); }
+    50% { box-shadow: 0 0 36px rgba(232,200,152,0.7), 0 0 18px rgba(240,236,255,0.6), inset 0 0 12px rgba(255,255,255,0.6); }
+  }
+
+  .brand-glyph::after {
+    content: '';
+    position: absolute;
+    inset: 7px;
+    border: 1px solid rgba(255,255,255,0.5);
+    border-radius: 50%;
+  }
+
+  .brand-name {
+    font-family: var(--font-display);
+    font-size: 19px;
+    font-weight: 500;
+    letter-spacing: 2px;
+    color: var(--ink);
+  }
+
+  .brand-name span {
+    color: var(--amber);
+    font-style: italic;
+  }
+
+  .brand-step {
+    font-family: var(--font-sans);
+    font-size: 11px;
+    color: var(--ink-mute);
+    letter-spacing: 2px;
+  }
+
+  /* 步骤指示 */
+  .stepper {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 0 4px 24px;
+    animation: fadeDown 0.8s 0.1s ease both;
+  }
+
+  .step-dot {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--font-sans);
+    font-size: 12px;
+    color: var(--ink-mute);
+    transition: all 0.3s;
+  }
+
+  .step-dot .num {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    border: 1px solid var(--ink-faint);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    transition: all 0.3s;
+  }
+
+  .step-dot.active {
+    color: var(--amber-glow);
+  }
+
+  .step-dot.active .num {
+    border-color: var(--amber);
+    background: rgba(201,169,122,0.15);
+    color: var(--amber-glow);
+    box-shadow: 0 0 14px rgba(201,169,122,0.5);
+  }
+
+  .step-line {
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(to right, var(--ink-faint), transparent);
+  }
+
+  /* 标题 */
+  .page-title {
+    margin-bottom: 28px;
+    padding: 0 4px;
+    animation: fadeDown 0.8s 0.2s ease both;
+  }
+
+  .title-zh {
+    font-family: var(--font-serif);
+    font-size: 28px;
+    font-weight: 500;
+    letter-spacing: 4px;
+    color: var(--ink);
+    margin-bottom: 6px;
+  }
+
+  .title-en {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: 14px;
+    color: var(--amber);
+    letter-spacing: 2px;
+    opacity: 0.75;
+  }
+
+  /* 卡片 */
+  .card {
+    background: var(--card);
+    border: 1px solid var(--card-border);
+    border-radius: 24px;
+    padding: 24px 20px;
+    backdrop-filter: blur(24px) saturate(110%);
+    -webkit-backdrop-filter: blur(24px) saturate(110%);
+    margin-bottom: 16px;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.3), inset 0 1px 0 rgba(255,255,255,0.05);
+  }
+
+  .card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 20%;
+    right: 20%;
+    height: 1px;
+    background: linear-gradient(to right, transparent, rgba(232,200,152,0.5), transparent);
+  }
+
+  .field {
+    margin-bottom: 22px;
+    animation: fieldIn 0.6s ease both;
+  }
+
+  .field:nth-child(1) { animation-delay: 0.3s; }
+  .field:nth-child(2) { animation-delay: 0.36s; }
+  .field:nth-child(3) { animation-delay: 0.42s; }
+  .field:nth-child(4) { animation-delay: 0.48s; }
+  .field:nth-child(5) { animation-delay: 0.54s; }
+  .field:nth-child(6) { animation-delay: 0.6s; }
+
+  @keyframes fieldIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .field:last-child { margin-bottom: 0; }
+
+  .field-label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    color: var(--ink-soft);
+    margin-bottom: 10px;
+    letter-spacing: 1px;
+  }
+
+  .field-label::before {
+    content: '';
+    width: 4px;
+    height: 4px;
+    background: var(--amber);
+    border-radius: 50%;
+    box-shadow: 0 0 6px var(--amber);
+  }
+
+  .input, .select {
+    width: 100%;
+    background: rgba(255,255,255,0.025);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 14px;
+    padding: 14px 16px;
+    color: var(--ink);
+    font-family: var(--font-serif);
+    font-size: 15px;
+    transition: all 0.3s;
+    outline: none;
+  }
+
+  .input:focus, .select:focus {
+    border-color: rgba(232,200,152,0.5);
+    background: rgba(232,200,152,0.04);
+    box-shadow: 0 0 0 3px rgba(232,200,152,0.1);
+  }
+
+  .input[type="date"], .input[type="time"] {
+    color-scheme: dark;
+  }
+
+  /* 触发按钮 - 看起来和 input 一致 */
+  .picker-trigger {
+    width: 100%;
+    background: rgba(255,255,255,0.025);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 14px;
+    padding: 14px 16px;
+    color: var(--ink);
+    font-family: var(--font-serif);
+    font-size: 15px;
+    text-align: left;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    transition: all 0.3s;
+    outline: none;
+  }
+
+  .picker-trigger:active {
+    transform: scale(0.99);
+    border-color: rgba(232,200,152,0.3);
+    background: rgba(232,200,152,0.04);
+  }
+
+  .pt-value { letter-spacing: 1px; }
+
+  .pt-icon {
+    color: var(--ink-mute);
+    font-size: 12px;
+    transition: transform 0.3s;
+  }
+
+  /* === Picker 弹层 === */
+  .picker-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.6);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    z-index: 100;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s;
+  }
+
+  .picker-overlay.open {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .picker-sheet {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    max-width: 420px;
+    margin: 0 auto;
+    background: linear-gradient(180deg, rgba(20,16,42,0.95), rgba(10,8,24,0.98));
+    border-top: 1px solid rgba(232,200,152,0.2);
+    border-radius: 28px 28px 0 0;
+    z-index: 101;
+    transform: translateY(100%);
+    transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    backdrop-filter: blur(30px);
+    -webkit-backdrop-filter: blur(30px);
+    box-shadow: 0 -8px 40px rgba(0,0,0,0.5);
+    padding-bottom: env(safe-area-inset-bottom, 0);
+  }
+
+  .picker-sheet.open { transform: translateY(0); }
+
+  .picker-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px 20px 12px;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+  }
+
+  .picker-title {
+    font-family: var(--font-serif);
+    font-size: 15px;
+    color: var(--ink);
+    letter-spacing: 2px;
+  }
+
+  .picker-btn {
+    background: none;
+    border: none;
+    font-family: var(--font-serif);
+    font-size: 14px;
+    color: var(--ink-mute);
+    cursor: pointer;
+    padding: 4px 8px;
+    transition: color 0.2s;
+  }
+
+  .picker-btn.confirm {
+    color: var(--amber-glow);
+    font-weight: 500;
+  }
+
+  .picker-btn:active { opacity: 0.6; }
+
+  /* 滚轮容器 */
+  .wheels {
+    display: flex;
+    padding: 0 20px;
+    position: relative;
+    height: 220px;
+    overflow: hidden;
+  }
+
+  /* 中央高亮带 */
+  .wheels::before {
+    content: '';
+    position: absolute;
+    left: 12px;
+    right: 12px;
+    top: 50%;
+    height: 40px;
+    transform: translateY(-50%);
+    background: linear-gradient(135deg, rgba(232,200,152,0.08), rgba(168,82,106,0.05));
+    border-top: 1px solid rgba(232,200,152,0.25);
+    border-bottom: 1px solid rgba(232,200,152,0.25);
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  /* 上下渐隐遮罩 */
+  .wheels::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(to bottom,
+        rgba(20,16,42,0.95) 0%,
+        rgba(20,16,42,0.6) 18%,
+        transparent 35%,
+        transparent 65%,
+        rgba(20,16,42,0.6) 82%,
+        rgba(20,16,42,0.95) 100%
+      );
+    pointer-events: none;
+    z-index: 2;
+  }
+
+  .wheel {
+    flex: 1;
+    height: 100%;
+    overflow-y: scroll;
+    scroll-snap-type: y mandatory;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    -webkit-overflow-scrolling: touch;
+    text-align: center;
+    position: relative;
+  }
+
+  .wheel::-webkit-scrollbar { display: none; }
+
+  .wheel-padding {
+    height: 90px; /* (220 - 40) / 2 */
+  }
+
+  .wheel-item {
+    height: 40px;
+    line-height: 40px;
+    scroll-snap-align: center;
+    font-family: var(--font-serif);
+    font-size: 18px;
+    color: var(--ink-mute);
+    transition: color 0.2s, font-size 0.2s, font-weight 0.2s;
+    user-select: none;
+  }
+
+  .wheel-item.active {
+    color: var(--amber-glow);
+    font-size: 20px;
+    font-weight: 600;
+    text-shadow: 0 0 12px rgba(232,200,152,0.4);
+  }
+
+  .wheel-unit {
+    width: 28px;
+    line-height: 220px;
+    text-align: center;
+    font-family: var(--font-serif);
+    font-size: 14px;
+    color: var(--ink-mute);
+    position: relative;
+    z-index: 3;
+  }
+
+  .picker-spacer { height: 24px; }
+
+  /* === 城市选择器 === */
+  .city-sheet {
+    height: 78vh;
+  }
+
+  .city-search {
+    margin: 12px 20px 16px;
+    position: relative;
+  }
+
+  .city-search input {
+    width: 100%;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 12px;
+    padding: 12px 14px 12px 38px;
+    color: var(--ink);
+    font-family: var(--font-serif);
+    font-size: 14px;
+    outline: none;
+    transition: all 0.3s;
+  }
+
+  .city-search input:focus {
+    border-color: rgba(232,200,152,0.4);
+    background: rgba(232,200,152,0.04);
+  }
+
+  .city-search::before {
+    content: '⌕';
+    position: absolute;
+    left: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--ink-mute);
+    font-size: 16px;
+  }
+
+  .city-section {
+    padding: 0 20px 8px;
+  }
+
+  .city-section-label {
+    font-family: var(--font-sans);
+    font-size: 11px;
+    color: var(--ink-mute);
+    letter-spacing: 3px;
+    margin-bottom: 10px;
+    padding: 0 4px;
+  }
+
+  .city-hot {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+
+  .city-hot-chip {
+    padding: 7px 14px;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 100px;
+    font-family: var(--font-serif);
+    font-size: 13px;
+    color: var(--ink-soft);
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .city-hot-chip:active {
+    background: rgba(232,200,152,0.15);
+    border-color: rgba(232,200,152,0.4);
+    color: var(--amber-glow);
+  }
+
+  .city-list {
+    flex: 1;
+    overflow-y: auto;
+    padding: 0 20px 20px;
+    max-height: calc(78vh - 230px);
+  }
+
+  .city-list::-webkit-scrollbar { width: 0; }
+
+  .city-letter-group {
+    margin-bottom: 4px;
+  }
+
+  .city-letter {
+    font-family: var(--font-serif);
+    font-size: 13px;
+    color: var(--amber);
+    letter-spacing: 2px;
+    padding: 10px 4px 6px;
+    font-weight: 500;
+  }
+
+  .city-item {
+    padding: 12px 4px;
+    font-family: var(--font-serif);
+    font-size: 15px;
+    color: var(--ink);
+    cursor: pointer;
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+    transition: color 0.2s;
+  }
+
+  .city-item:active {
+    color: var(--amber-glow);
+  }
+
+  .city-empty {
+    text-align: center;
+    padding: 40px 20px;
+    color: var(--ink-mute);
+    font-family: var(--font-serif);
+    font-size: 14px;
+  }
+
+  .field-hint {
+    font-size: 11px;
+    color: var(--ink-mute);
+    margin-top: 6px;
+    font-style: italic;
+    line-height: 1.5;
+  }
+
+  /* 选项 chip */
+  .chip-group {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+  }
+
+  .chip {
+    padding: 10px 4px;
+    background: rgba(255,255,255,0.025);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 100px;
+    color: var(--ink-soft);
+    font-family: var(--font-serif);
+    font-size: 13px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    user-select: none;
+  }
+
+  .chip:active { transform: scale(0.94); }
+
+  .chip.selected {
+    background: linear-gradient(135deg, rgba(168,82,106,0.4), rgba(104,85,168,0.4));
+    border-color: rgba(138,114,200,0.5);
+    color: var(--ink);
+    box-shadow:
+      0 0 24px rgba(138,114,200,0.4),
+      inset 0 1px 0 rgba(255,255,255,0.15);
+    transform: scale(1.04);
+  }
+
+  .row-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  /* 主按钮 - 月光发光款 */
+  .btn-primary {
+    width: 100%;
+    padding: 18px;
+    border: none;
+    border-radius: 100px;
+    font-family: var(--font-serif);
+    font-size: 16px;
+    font-weight: 500;
+    letter-spacing: 4px;
+    color: #fff;
+    cursor: pointer;
+    position: relative;
+    background: linear-gradient(135deg, #a8526a 0%, #6855a8 50%, #4a8aa8 100%);
+    background-size: 200% 200%;
+    animation: gradientShift 6s ease infinite;
+    box-shadow:
+      0 0 40px rgba(168,82,106,0.5),
+      0 0 80px rgba(104,85,168,0.3),
+      0 8px 32px rgba(0,0,0,0.5),
+      inset 0 1px 0 rgba(255,255,255,0.25),
+      inset 0 -1px 0 rgba(0,0,0,0.3);
+    margin-top: 24px;
+    overflow: hidden;
+    transition: transform 0.2s;
+  }
+
+  .btn-primary:active {
+    transform: scale(0.98);
+  }
+
+  .btn-primary::before {
+    content: '';
+    position: absolute;
+    inset: -2px;
+    background: linear-gradient(135deg, #c87898, #8a72c8, #6aa8c8, #c87898);
+    background-size: 300% 300%;
+    border-radius: 100px;
+    z-index: -1;
+    animation: gradientShift 4s ease infinite;
+    filter: blur(10px);
+    opacity: 0.7;
+  }
+
+  .btn-primary::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+    animation: shine 3s ease infinite;
+  }
+
+  @keyframes gradientShift {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+  }
+
+  @keyframes shine {
+    0% { left: -100%; }
+    50%, 100% { left: 100%; }
+  }
+
+  /* === 第二屏 === */
+
+  .screen { display: none; }
+  .screen.active { display: block; }
+  .screen.fade-in { animation: screenIn 0.6s ease; }
+
+  @keyframes screenIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  /* 四柱 */
+  .pillars {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+
+  .pillar {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(232,200,152,0.15);
+    border-radius: 16px;
+    padding: 14px 8px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  .pillar.in {
+    animation: pillarIn 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+
+  .pillar:nth-child(1).in { animation-delay: 0.1s; }
+  .pillar:nth-child(2).in { animation-delay: 0.2s; }
+  .pillar:nth-child(3).in { animation-delay: 0.3s; }
+  .pillar:nth-child(4).in { animation-delay: 0.4s; }
+
+  @keyframes pillarIn {
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .pillar::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 60%;
+    background: radial-gradient(ellipse at top, rgba(232,200,152,0.15), transparent);
+  }
+
+  .pillar-label {
+    font-family: var(--font-sans);
+    font-size: 10px;
+    color: var(--ink-mute);
+    letter-spacing: 2px;
+    margin-bottom: 6px;
+    position: relative;
+  }
+
+  .pillar-value {
+    font-family: var(--font-serif);
+    font-size: 20px;
+    font-weight: 500;
+    color: var(--ink);
+    letter-spacing: 2px;
+    position: relative;
+    display: inline-block;
+  }
+
+  .pillar-value .char {
+    display: inline-block;
+    opacity: 0;
+    filter: blur(4px);
+    animation: charIn 0.5s ease forwards;
+  }
+
+  .pillar-value .char:nth-child(1) { animation-delay: 0.5s; }
+  .pillar-value .char:nth-child(2) { animation-delay: 0.6s; }
+  .pillar:nth-child(2) .pillar-value .char:nth-child(1) { animation-delay: 0.6s; }
+  .pillar:nth-child(2) .pillar-value .char:nth-child(2) { animation-delay: 0.7s; }
+  .pillar:nth-child(3) .pillar-value .char:nth-child(1) { animation-delay: 0.7s; }
+  .pillar:nth-child(3) .pillar-value .char:nth-child(2) { animation-delay: 0.8s; }
+  .pillar:nth-child(4) .pillar-value .char:nth-child(1) { animation-delay: 0.8s; }
+  .pillar:nth-child(4) .pillar-value .char:nth-child(2) { animation-delay: 0.9s; }
+
+  @keyframes charIn {
+    to { opacity: 1; filter: blur(0); }
+  }
+
+  /* 日主 */
+  .day-master {
+    text-align: center;
+    padding: 24px;
+    background: linear-gradient(180deg, rgba(232,200,152,0.1), rgba(232,200,152,0.02));
+    border: 1px solid rgba(232,200,152,0.25);
+    border-radius: 20px;
+    margin-bottom: 16px;
+    position: relative;
+    opacity: 0;
+    transform: translateY(20px);
+    animation: dmCardIn 0.8s 0.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+
+  @keyframes dmCardIn {
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .day-master::after {
+    content: '';
+    position: absolute;
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(232,200,152,0.35), transparent 70%);
+    top: -30px;
+    left: 50%;
+    transform: translateX(-50%);
+    pointer-events: none;
+    animation: glowPulse 4s ease-in-out infinite;
+  }
+
+  @keyframes glowPulse {
+    0%, 100% { opacity: 0.7; transform: translateX(-50%) scale(1); }
+    50% { opacity: 1; transform: translateX(-50%) scale(1.15); }
+  }
+
+  .dm-label {
+    font-family: var(--font-sans);
+    font-size: 11px;
+    color: var(--amber-glow);
+    letter-spacing: 4px;
+    margin-bottom: 8px;
+    position: relative;
+  }
+
+  .dm-char {
+    font-family: var(--font-serif);
+    font-size: 46px;
+    font-weight: 600;
+    background: linear-gradient(180deg, var(--amber-glow), var(--amber));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    letter-spacing: 8px;
+    margin-bottom: 6px;
+    position: relative;
+    display: inline-block;
+    animation: dmFloat 3.5s ease-in-out infinite;
+    filter: drop-shadow(0 0 12px rgba(232,200,152,0.4));
+  }
+
+  @keyframes dmFloat {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-3px); }
+  }
+
+  .dm-flow {
+    font-family: var(--font-serif);
+    font-size: 12px;
+    color: var(--ink-soft);
+    position: relative;
+  }
+
+  /* 五行图谱 */
+  .wuxing-section { margin-top: 4px; }
+
+  .wuxing-item {
+    display: grid;
+    grid-template-columns: 24px 1fr 30px;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 14px;
+    opacity: 0;
+    transform: translateX(-12px);
+  }
+
+  .wuxing-item.in {
+    animation: wxIn 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+
+  .wuxing-item:nth-child(1).in { animation-delay: 0.7s; }
+  .wuxing-item:nth-child(2).in { animation-delay: 0.8s; }
+  .wuxing-item:nth-child(3).in { animation-delay: 0.9s; }
+  .wuxing-item:nth-child(4).in { animation-delay: 1.0s; }
+  .wuxing-item:nth-child(5).in { animation-delay: 1.1s; }
+
+  @keyframes wxIn {
+    to { opacity: 1; transform: translateX(0); }
+  }
+
+  .wuxing-item:last-child { margin-bottom: 0; }
+
+  .wx-name {
+    font-family: var(--font-serif);
+    font-size: 15px;
+    font-weight: 500;
+    text-align: center;
+  }
+
+  .wx-name.wood { color: #7dc99a; }
+  .wx-name.fire { color: #e89070; }
+  .wx-name.earth { color: #d4a574; }
+  .wx-name.metal { color: #c9c4d4; }
+  .wx-name.water { color: #7da8d4; }
+
+  .wx-bar {
+    height: 6px;
+    background: rgba(255,255,255,0.05);
+    border-radius: 100px;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .wx-fill {
+    height: 100%;
+    border-radius: 100px;
+    position: relative;
+    width: 0;
+    transition: width 1.4s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .wx-fill::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.5), transparent);
+    animation: barShine 2.5s ease infinite;
+    animation-delay: 1.5s;
+  }
+
+  @keyframes barShine {
+    0% { transform: translateX(-100%); }
+    100% { transform: translateX(200%); }
+  }
+
+  .wx-fill.wood { background: linear-gradient(90deg, #4a8a6a, #7dc99a); box-shadow: 0 0 12px rgba(125,201,154,0.5); }
+  .wx-fill.fire { background: linear-gradient(90deg, #b35a40, #e89070); box-shadow: 0 0 12px rgba(232,144,112,0.6); }
+  .wx-fill.earth { background: linear-gradient(90deg, #a47540, #d4a574); box-shadow: 0 0 12px rgba(212,165,116,0.5); }
+  .wx-fill.metal { background: linear-gradient(90deg, #8a86a0, #c9c4d4); box-shadow: 0 0 12px rgba(201,196,212,0.5); }
+  .wx-fill.water { background: linear-gradient(90deg, #4a78a4, #7da8d4); box-shadow: 0 0 12px rgba(125,168,212,0.5); }
+
+  .wx-num {
+    font-family: var(--font-display);
+    font-size: 18px;
+    font-weight: 500;
+    color: var(--ink-soft);
+    text-align: right;
+  }
+
+  /* 推荐主题 */
+  .theme-card {
+    margin-top: 16px;
+    padding: 24px 20px;
+    background: linear-gradient(135deg, rgba(168,82,106,0.12), rgba(104,85,168,0.12));
+    border: 1px solid rgba(138,114,200,0.2);
+    border-radius: 24px;
+    position: relative;
+    overflow: hidden;
+    opacity: 0;
+    transform: translateY(24px);
+    box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+  }
+
+  .theme-card.in {
+    animation: themeIn 0.9s 1.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+
+  @keyframes themeIn {
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .theme-card::before {
+    content: '';
+    position: absolute;
+    width: 240px;
+    height: 240px;
+    background: radial-gradient(circle, rgba(232,200,152,0.2), transparent 70%);
+    top: -120px;
+    right: -120px;
+    pointer-events: none;
+    animation: themeGlow 6s ease-in-out infinite;
+  }
+
+  @keyframes themeGlow {
+    0%, 100% { transform: scale(1); opacity: 0.7; }
+    50% { transform: scale(1.15); opacity: 1; }
+  }
+
+  .theme-tag {
+    display: inline-block;
+    font-family: var(--font-sans);
+    font-size: 11px;
+    color: var(--amber-glow);
+    letter-spacing: 3px;
+    margin-bottom: 10px;
+    padding: 4px 10px;
+    background: rgba(232,200,152,0.1);
+    border: 1px solid rgba(232,200,152,0.3);
+    border-radius: 100px;
+  }
+
+  .theme-name {
+    font-family: var(--font-serif);
+    font-size: 26px;
+    font-weight: 600;
+    color: var(--ink);
+    letter-spacing: 2px;
+    margin-bottom: 8px;
+    position: relative;
+  }
+
+  .theme-desc {
+    font-family: var(--font-serif);
+    font-size: 13px;
+    line-height: 1.8;
+    color: var(--ink-soft);
+    margin-bottom: 20px;
+  }
+
+  .theme-attrs { display: grid; gap: 14px; }
+
+  .attr-row {
+    display: grid;
+    grid-template-columns: 36px 1fr;
+    gap: 12px;
+    align-items: start;
+  }
+
+  .attr-label {
+    font-family: var(--font-sans);
+    font-size: 11px;
+    color: var(--ink-mute);
+    letter-spacing: 2px;
+    padding-top: 6px;
+  }
+
+  .attr-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .attr-tag {
+    padding: 5px 12px;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 100px;
+    font-family: var(--font-serif);
+    font-size: 12px;
+    color: var(--ink-soft);
+    backdrop-filter: blur(10px);
+    transition: transform 0.2s;
+  }
+
+  .attr-tag:hover { transform: translateY(-1px); }
+
+  .attr-tag.gold {
+    background: linear-gradient(135deg, rgba(232,200,152,0.18), rgba(232,200,152,0.06));
+    border-color: rgba(232,200,152,0.35);
+    color: var(--amber-glow);
+  }
+
+  /* 返回 */
+  .back-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: none;
+    border: none;
+    color: var(--ink-mute);
+    font-family: var(--font-serif);
+    font-size: 14px;
+    cursor: pointer;
+    padding: 8px 4px;
+    margin-bottom: 8px;
+    transition: color 0.3s;
+  }
+
+  .back-btn:hover { color: var(--ink); }
+
+  /* ============ 第三屏：美甲展示 ============ */
+
+  /* 加载态 */
+  .loading-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(5, 4, 16, 0.85);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    z-index: 200;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 32px;
+  }
+
+  .loading-overlay.show {
+    display: flex;
+    animation: fadeIn 0.3s ease;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  .loading-orb {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #fffaf0, #d8c8a8 50%, #a88858);
+    box-shadow:
+      0 0 60px rgba(232,200,152,0.6),
+      0 0 100px rgba(232,200,152,0.3),
+      inset -8px -10px 20px rgba(120,90,50,0.4);
+    animation: orbPulse 1.8s ease-in-out infinite;
+    position: relative;
+  }
+
+  .loading-orb::before, .loading-orb::after {
+    content: '';
+    position: absolute;
+    inset: -16px;
+    border: 1px solid rgba(232,200,152,0.4);
+    border-radius: 50%;
+    animation: orbRing 2.5s ease-out infinite;
+  }
+
+  .loading-orb::after {
+    inset: -32px;
+    animation-delay: 0.6s;
+    border-color: rgba(232,200,152,0.2);
+  }
+
+  @keyframes orbPulse {
+    0%, 100% { transform: scale(1); filter: brightness(1); }
+    50% { transform: scale(1.06); filter: brightness(1.15); }
+  }
+
+  @keyframes orbRing {
+    0% { transform: scale(0.7); opacity: 1; }
+    100% { transform: scale(2); opacity: 0; }
+  }
+
+  .loading-text {
+    font-family: var(--font-serif);
+    font-size: 14px;
+    color: var(--ink-soft);
+    letter-spacing: 4px;
+    text-align: center;
+  }
+
+  .loading-text .dot {
+    display: inline-block;
+    animation: dotJump 1.4s infinite;
+  }
+
+  .loading-text .dot:nth-child(2) { animation-delay: 0.2s; }
+  .loading-text .dot:nth-child(3) { animation-delay: 0.4s; }
+
+  @keyframes dotJump {
+    0%, 60%, 100% { opacity: 0.3; transform: translateY(0); }
+    30% { opacity: 1; transform: translateY(-3px); }
+  }
+
+  /* 美甲主图卡片 */
+  .nail-hero {
+    position: relative;
+    border-radius: 28px;
+    overflow: hidden;
+    margin-bottom: 16px;
+    background: linear-gradient(135deg, #1a1438 0%, #2a1a4a 50%, #1a1438 100%);
+    border: 1px solid rgba(232,200,152,0.25);
+    aspect-ratio: 4/5;
+    box-shadow: 0 12px 48px rgba(0,0,0,0.4);
+    opacity: 0;
+    transform: scale(0.92);
+  }
+
+  /* ============ 主题卡（替代原大渲染图） ============ */
+  .theme-hero {
+    position: relative;
+    border-radius: 24px;
+    overflow: hidden;
+    margin-bottom: 16px;
+    background: linear-gradient(135deg, #1a1438 0%, #2a1a4a 50%, #1a1438 100%);
+    border: 1px solid rgba(232,200,152,0.3);
+    padding: 36px 24px 32px;
+    box-shadow: 0 12px 40px rgba(0,0,0,0.4);
+    opacity: 0;
+    transform: scale(0.96);
+  }
+
+  .theme-hero.in {
+    animation: heroIn 0.9s 0.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+
+  .theme-hero-bg {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+
+  .theme-hero-bg::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+      radial-gradient(1.5px 1.5px at 18% 28%, rgba(255,253,245,0.6), transparent),
+      radial-gradient(1.2px 1.2px at 85% 35%, rgba(232,200,152,0.5), transparent),
+      radial-gradient(1px 1px at 12% 78%, rgba(255,253,245,0.4), transparent),
+      radial-gradient(1.2px 1.2px at 92% 78%, rgba(232,200,152,0.4), transparent);
+  }
+
+  .theme-hero-glow {
+    position: absolute;
+    width: 280px;
+    height: 280px;
+    background: radial-gradient(circle, rgba(232,200,152,0.3), transparent 70%);
+    border-radius: 50%;
+    top: -100px;
+    right: -80px;
+    animation: themeGlow 6s ease-in-out infinite;
+  }
+
+  .theme-hero-content {
+    position: relative;
+    z-index: 2;
+  }
+
+  .theme-hero-title {
+    font-family: var(--font-serif);
+    font-size: 24px;
+    font-weight: 600;
+    color: var(--ink);
+    letter-spacing: 3px;
+    margin-bottom: 6px;
+    margin-top: 12px;
+  }
+
+  .theme-hero-en {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: 13px;
+    color: var(--amber);
+    letter-spacing: 1px;
+    margin-bottom: 18px;
+  }
+
+  .theme-keywords {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .theme-keywords .kw {
+    padding: 5px 12px;
+    background: rgba(232,200,152,0.12);
+    border: 1px solid rgba(232,200,152,0.3);
+    border-radius: 100px;
+    font-family: var(--font-serif);
+    font-size: 12px;
+    color: var(--amber-glow);
+    letter-spacing: 1px;
+  }
+
+  /* ============ 灵感图墙 ============ */
+  .inspiration {
+    background: var(--card);
+    border: 1px solid var(--card-border);
+    border-radius: 24px;
+    padding: 20px 18px;
+    backdrop-filter: blur(20px);
+    margin-bottom: 16px;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  .inspiration.in {
+    animation: reasonIn 0.8s 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+
+  .inspiration::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 20%;
+    right: 20%;
+    height: 1px;
+    background: linear-gradient(to right, transparent, rgba(232,200,152,0.4), transparent);
+  }
+
+  .insp-header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    margin-bottom: 14px;
+    padding: 0 2px;
+  }
+
+  .insp-label {
+    font-family: var(--font-sans);
+    font-size: 10px;
+    color: var(--amber);
+    letter-spacing: 3px;
+    margin-bottom: 4px;
+  }
+
+  .insp-title {
+    font-family: var(--font-serif);
+    font-size: 17px;
+    color: var(--ink);
+    font-weight: 500;
+    letter-spacing: 2px;
+  }
+
+  .insp-count {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--amber-glow);
+  }
+
+  .insp-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+
+  /* 筛选条 */
+  .insp-filters {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 12px;
+    margin: 0 2px 12px;
+    background: rgba(232,200,152,0.06);
+    border: 1px solid rgba(232,200,152,0.18);
+    border-radius: 12px;
+  }
+
+  .insp-filter-label {
+    font-family: var(--font-sans);
+    font-size: 10px;
+    color: var(--amber);
+    letter-spacing: 2px;
+    flex-shrink: 0;
+  }
+
+  .insp-filter-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    flex: 1;
+  }
+
+  .insp-filter-tag {
+    padding: 3px 9px;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(232,200,152,0.25);
+    border-radius: 100px;
+    font-family: var(--font-serif);
+    font-size: 11px;
+    color: var(--ink-soft);
+    letter-spacing: 0.5px;
+  }
+
+  .insp-item {
+    display: block;
+    border-radius: 14px;
+    overflow: hidden;
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.05);
+    cursor: pointer;
+    transition: all 0.3s;
+    position: relative;
+  }
+
+  .insp-item:active {
+    transform: scale(0.97);
+    border-color: rgba(232,200,152,0.5);
+  }
+
+  .insp-img {
+    width: 100%;
+    aspect-ratio: 1/1.15;
+    background-size: cover;
+    background-position: center;
+    background-color: #2a1f4a;
+    position: relative;
+  }
+
+  /* 占位图 - 用 CSS 渐变模拟不同美甲风格,后期换真实图 */
+  .insp-img-1 {
+    background:
+      radial-gradient(circle at 50% 40%, #fffaf0 0%, #d8c8a8 30%, #8a6840 70%, #2a1f4a 100%);
+  }
+  .insp-img-1::after {
+    content: '';
+    position: absolute;
+    top: 30%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 30%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(255,253,245,0.8), transparent);
+    box-shadow: 0 0 4px rgba(255,253,245,0.6);
+  }
+
+  .insp-img-2 {
+    background:
+      linear-gradient(135deg, #c0c4d4 0%, #e0e4f0 30%, #8a90a8 60%, #2a1f4a 100%);
+  }
+  .insp-img-2::after {
+    content: '';
+    position: absolute;
+    top: 30%;
+    left: 35%;
+    width: 30%;
+    height: 30%;
+    background: radial-gradient(circle, rgba(255,253,245,0.5), transparent 70%);
+    border-radius: 50%;
+  }
+
+  .insp-img-3 {
+    background:
+      radial-gradient(circle at 35% 30%, #e8c898 0%, #c9a97a 30%, #4a3a6a 70%, #1a0f3a 100%);
+  }
+  .insp-img-3::after {
+    content: '';
+    position: absolute;
+    top: 35%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 22%;
+    aspect-ratio: 1/1;
+    background: radial-gradient(circle at 30% 30%, #fffaf0, #d8c8a8 60%, transparent 75%);
+    border-radius: 50%;
+    box-shadow: 0 0 8px rgba(232,200,152,0.6);
+  }
+
+  .insp-img-4 {
+    background:
+      linear-gradient(135deg, #b8a8d4 0%, #a8c4e8 40%, #8470b0 70%, #2a1f4a 100%);
+  }
+  .insp-img-4::after {
+    content: '';
+    position: absolute;
+    inset: 25% 30%;
+    background: linear-gradient(135deg, rgba(232,184,232,0.4), rgba(168,196,232,0.3));
+    border-radius: 50% 50% 45% 45% / 60% 60% 40% 40%;
+    box-shadow: 0 0 12px rgba(184,168,212,0.4);
+  }
+
+  .insp-img-5 {
+    background:
+      linear-gradient(180deg, #e8d4a8 0%, #c9a97a 35%, #a88858 65%, #2a1f4a 100%);
+  }
+  .insp-img-5::after {
+    content: '';
+    position: absolute;
+    top: 40%;
+    left: 25%;
+    right: 25%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(232,200,152,0.9), transparent);
+  }
+
+  .insp-img-6 {
+    background:
+      linear-gradient(135deg, #fffaf0 0%, #e8e4f0 30%, #c0c4d4 60%, #4a3a6a 100%);
+  }
+  .insp-img-6::after {
+    content: '';
+    position: absolute;
+    top: 30%;
+    left: 30%;
+    right: 30%;
+    bottom: 40%;
+    background: linear-gradient(135deg, rgba(255,253,245,0.6), transparent);
+    border-radius: 50% 50% 45% 45% / 60% 60% 40% 40%;
+  }
+
+  .insp-meta {
+    padding: 8px 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 11px;
+  }
+
+  .insp-author {
+    font-family: var(--font-serif);
+    color: var(--ink-soft);
+    font-size: 11px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    max-width: 70%;
+  }
+
+  .insp-likes {
+    font-family: var(--font-sans);
+    color: var(--amber);
+    font-size: 10px;
+    letter-spacing: 0.5px;
+    flex-shrink: 0;
+  }
+
+  .insp-more {
+    width: 100%;
+    padding: 12px;
+    background: rgba(232,200,152,0.06);
+    border: 1px solid rgba(232,200,152,0.25);
+    border-radius: 100px;
+    color: var(--amber-glow);
+    font-family: var(--font-serif);
+    font-size: 13px;
+    letter-spacing: 2px;
+    cursor: pointer;
+    transition: all 0.3s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+  }
+
+  .insp-more:active {
+    background: rgba(232,200,152,0.12);
+    transform: scale(0.99);
+  }
+
+  .insp-more .arrow {
+    transition: transform 0.3s;
+    font-size: 14px;
+  }
+
+  .insp-more:hover .arrow {
+    transform: translateX(3px);
+  }
+
+  .nail-hero.in {
+    animation: heroIn 1s 0.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+
+  @keyframes heroIn {
+    to { opacity: 1; transform: scale(1); }
+  }
+
+  /* 主图背景光晕 */
+  .nail-hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 50% 30%, rgba(232,200,152,0.35), transparent 60%),
+      radial-gradient(ellipse 60% 40% at 50% 90%, rgba(168,82,106,0.2), transparent 60%);
+    pointer-events: none;
+  }
+
+  /* 主图星点 */
+  .nail-hero::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+      radial-gradient(1.5px 1.5px at 18% 22%, rgba(255,253,245,0.7), transparent),
+      radial-gradient(1.2px 1.2px at 85% 35%, rgba(232,200,152,0.6), transparent),
+      radial-gradient(1px 1px at 12% 78%, rgba(255,253,245,0.5), transparent),
+      radial-gradient(1.2px 1.2px at 90% 78%, rgba(232,200,152,0.5), transparent),
+      radial-gradient(0.8px 0.8px at 50% 8%, rgba(255,253,245,0.5), transparent);
+    pointer-events: none;
+  }
+
+  /* 五指容器 */
+  .fingers {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    gap: 4%;
+    padding: 18% 8% 8%;
+    z-index: 2;
+  }
+
+  .finger {
+    flex: 1;
+    aspect-ratio: 1/3;
+    position: relative;
+    transform-origin: bottom center;
+    opacity: 0;
+    transform: translateY(40px);
+  }
+
+  .nail-hero.in .finger { animation: fingerIn 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+  .nail-hero.in .finger:nth-child(1) { animation-delay: 0.6s; }
+  .nail-hero.in .finger:nth-child(2) { animation-delay: 0.7s; }
+  .nail-hero.in .finger:nth-child(3) { animation-delay: 0.8s; transform-origin: bottom center; }
+  .nail-hero.in .finger:nth-child(4) { animation-delay: 0.9s; }
+  .nail-hero.in .finger:nth-child(5) { animation-delay: 1.0s; }
+
+  @keyframes fingerIn {
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* 中指略高 */
+  .finger:nth-child(1) { transform: translateY(40px) translateY(15%); }
+  .finger:nth-child(5) { transform: translateY(40px) translateY(15%); }
+  .finger:nth-child(2) { transform: translateY(40px) translateY(5%); }
+  .finger:nth-child(4) { transform: translateY(40px) translateY(5%); }
+
+  .nail-hero.in .finger:nth-child(1) { animation-name: fingerIn1; }
+  .nail-hero.in .finger:nth-child(2),
+  .nail-hero.in .finger:nth-child(4) { animation-name: fingerIn2; }
+  .nail-hero.in .finger:nth-child(5) { animation-name: fingerIn1; }
+
+  @keyframes fingerIn1 { to { opacity: 1; transform: translateY(15%); } }
+  @keyframes fingerIn2 { to { opacity: 1; transform: translateY(5%); } }
+
+  /* 指甲外形 */
+  .nail-shape {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 38%;
+    background: linear-gradient(180deg,
+      rgba(255,253,245,0.95) 0%,
+      rgba(232,220,200,0.85) 25%,
+      rgba(201,169,122,0.75) 60%,
+      rgba(168,136,88,0.4) 100%);
+    border-radius: 50% 50% 45% 45% / 60% 60% 40% 40%;
+    box-shadow:
+      0 0 20px rgba(232,200,152,0.6),
+      inset 0 4px 8px rgba(255,253,245,0.5),
+      inset 0 -4px 8px rgba(120,90,50,0.3);
+    overflow: hidden;
+  }
+
+  /* 指甲内的镜面/水光质感 */
+  .nail-shape::before {
+    content: '';
+    position: absolute;
+    top: 8%;
+    left: 15%;
+    width: 35%;
+    height: 30%;
+    background: radial-gradient(ellipse, rgba(255,253,245,0.7), transparent 70%);
+    border-radius: 50%;
+    filter: blur(2px);
+  }
+
+  /* 指甲下方的手指肉 */
+  .finger-skin {
+    position: absolute;
+    top: 32%;
+    left: 8%;
+    right: 8%;
+    bottom: 0;
+    background: linear-gradient(180deg,
+      rgba(232,196,177,0.25) 0%,
+      rgba(232,196,177,0.15) 60%,
+      transparent 100%);
+    border-radius: 40% 40% 20% 20% / 30% 30% 10% 10%;
+    filter: blur(8px);
+  }
+
+  /* 不同指甲款式 - 带图案 */
+  .nail-pattern-line {
+    position: absolute;
+    top: 50%;
+    left: 20%;
+    right: 20%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(232,200,152,0.9), transparent);
+    box-shadow: 0 0 4px rgba(232,200,152,0.6);
+  }
+
+  .nail-pattern-line2 {
+    position: absolute;
+    top: 60%;
+    left: 25%;
+    right: 25%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(255,253,245,0.7), transparent);
+  }
+
+  /* 月相款 */
+  .nail-moon {
+    position: absolute;
+    bottom: 10%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 50%;
+    aspect-ratio: 1/1;
+    background: radial-gradient(circle at 30% 30%, #fffaf0, #d8c8a8 60%, transparent 75%);
+    border-radius: 50%;
+    box-shadow: 0 0 8px rgba(255,253,245,0.6);
+  }
+
+  /* 偏光粉款（顶部渐变） */
+  .nail-shimmer {
+    background: linear-gradient(180deg,
+      rgba(232,184,212,0.95) 0%,
+      rgba(184,168,232,0.85) 30%,
+      rgba(168,196,232,0.75) 60%,
+      rgba(168,136,88,0.3) 100%) !important;
+  }
+
+  /* 镜面铬粉款 */
+  .nail-chrome {
+    background: linear-gradient(180deg,
+      rgba(255,253,245,0.95) 0%,
+      rgba(216,212,232,0.95) 25%,
+      rgba(184,180,210,0.9) 55%,
+      rgba(140,130,170,0.7) 100%) !important;
+  }
+
+  /* hero 顶部主题徽章 */
+  .hero-badge {
+    position: absolute;
+    top: 16px;
+    left: 16px;
+    z-index: 3;
+    padding: 6px 12px;
+    background: rgba(10, 8, 24, 0.6);
+    border: 1px solid rgba(232,200,152,0.4);
+    border-radius: 100px;
+    font-family: var(--font-sans);
+    font-size: 11px;
+    color: var(--amber-glow);
+    letter-spacing: 2px;
+    backdrop-filter: blur(10px);
+  }
+
+  /* hero 底部信息条 */
+  .hero-info {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 32px 20px 18px;
+    background: linear-gradient(to top, rgba(10,8,24,0.95), transparent);
+    z-index: 3;
+  }
+
+  .hero-name {
+    font-family: var(--font-serif);
+    font-size: 22px;
+    font-weight: 600;
+    color: var(--ink);
+    letter-spacing: 2px;
+    margin-bottom: 4px;
+  }
+
+  .hero-sub {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: 13px;
+    color: var(--amber);
+    letter-spacing: 1px;
+  }
+
+  /* 命理依据卡 */
+  .reason-card {
+    background: var(--card);
+    border: 1px solid var(--card-border);
+    border-radius: 20px;
+    padding: 20px;
+    backdrop-filter: blur(20px);
+    margin-bottom: 16px;
+    position: relative;
+    overflow: hidden;
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  .reason-card.in { animation: reasonIn 0.7s 1.2s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+
+  @keyframes reasonIn {
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .reason-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 20%;
+    right: 20%;
+    height: 1px;
+    background: linear-gradient(to right, transparent, rgba(232,200,152,0.5), transparent);
+  }
+
+  .reason-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--font-sans);
+    font-size: 11px;
+    color: var(--amber);
+    letter-spacing: 3px;
+    margin-bottom: 12px;
+  }
+
+  .reason-title::before {
+    content: '◆';
+    font-size: 8px;
+  }
+
+  .reason-text {
+    font-family: var(--font-serif);
+    font-size: 14px;
+    line-height: 1.85;
+    color: var(--ink-soft);
+  }
+
+  .reason-text strong {
+    color: var(--amber-glow);
+    font-weight: 500;
+  }
+
+  /* 配方明细 */
+  .recipe-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 16px;
+  }
+
+  .recipe-item {
+    background: rgba(255,255,255,0.025);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 14px;
+    padding: 12px 14px;
+  }
+
+  .recipe-label {
+    font-family: var(--font-sans);
+    font-size: 10px;
+    color: var(--ink-mute);
+    letter-spacing: 2px;
+    margin-bottom: 4px;
+  }
+
+  .recipe-value {
+    font-family: var(--font-serif);
+    font-size: 13px;
+    color: var(--ink);
+  }
+
+  /* 幸运提示卡 */
+  /* ============ 当月能量生活建议卡 ============ */
+  .energy-card {
+    background:
+      linear-gradient(180deg, rgba(125,168,212,0.08), rgba(104,85,168,0.06)),
+      var(--card);
+    border: 1px solid rgba(125,168,212,0.2);
+    border-radius: 24px;
+    padding: 22px 20px;
+    backdrop-filter: blur(20px);
+    margin-bottom: 16px;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  .energy-card.in {
+    animation: reasonIn 0.8s 1.3s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+
+  .energy-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 20%;
+    right: 20%;
+    height: 1px;
+    background: linear-gradient(to right, transparent, rgba(125,168,212,0.5), transparent);
+  }
+
+  .energy-card::after {
+    content: '';
+    position: absolute;
+    width: 200px;
+    height: 200px;
+    background: radial-gradient(circle, rgba(125,168,212,0.18), transparent 70%);
+    top: -100px;
+    left: -80px;
+    pointer-events: none;
+    animation: themeGlow 7s ease-in-out infinite;
+  }
+
+  .energy-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 14px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .energy-month-badge {
+    flex-shrink: 0;
+    padding: 8px 12px;
+    background: linear-gradient(135deg, rgba(125,168,212,0.3), rgba(104,85,168,0.2));
+    border: 1px solid rgba(125,168,212,0.5);
+    border-radius: 12px;
+    font-family: var(--font-serif);
+    font-size: 14px;
+    font-weight: 600;
+    color: #a8c4e8;
+    letter-spacing: 2px;
+    text-shadow: 0 0 8px rgba(125,168,212,0.4);
+  }
+
+  .energy-titles { flex: 1; }
+
+  .energy-label {
+    font-family: var(--font-sans);
+    font-size: 10px;
+    color: #7da8d4;
+    letter-spacing: 3px;
+    margin-bottom: 2px;
+  }
+
+  .energy-title {
+    font-family: var(--font-serif);
+    font-size: 16px;
+    color: var(--ink);
+    font-weight: 500;
+    letter-spacing: 2px;
+  }
+
+  .energy-text {
+    font-family: var(--font-serif);
+    font-size: 13px;
+    line-height: 1.85;
+    color: var(--ink-soft);
+    margin-bottom: 18px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .energy-list {
+    display: grid;
+    gap: 10px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .energy-item {
+    display: grid;
+    grid-template-columns: 36px 1fr;
+    gap: 12px;
+    padding: 12px 14px;
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 14px;
+    align-items: center;
+    transition: all 0.3s;
+  }
+
+  .energy-item:hover {
+    background: rgba(255,255,255,0.04);
+    border-color: rgba(125,168,212,0.25);
+  }
+
+  .energy-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, rgba(125,168,212,0.2), rgba(104,85,168,0.1));
+    border: 1px solid rgba(125,168,212,0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    color: #a8c4e8;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.1);
+  }
+
+  .energy-body { line-height: 1.5; }
+
+  .energy-name {
+    font-family: var(--font-serif);
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--ink);
+    margin-bottom: 3px;
+    letter-spacing: 1px;
+  }
+
+  .energy-desc {
+    font-family: var(--font-serif);
+    font-size: 12px;
+    color: var(--ink-soft);
+    line-height: 1.6;
+  }
+
+  /* ============ 保存为图片按钮 ============ */
+  .btn-save-card {
+    width: 100%;
+    padding: 18px 24px;
+    border: 1px solid rgba(232,200,152,0.4);
+    border-radius: 22px;
+    background: linear-gradient(135deg, rgba(232,200,152,0.12), rgba(168,82,106,0.1));
+    color: var(--ink);
+    font-family: var(--font-serif);
+    cursor: pointer;
+    text-align: left;
+    margin-top: 16px;
+    margin-bottom: 16px;
+    position: relative;
+    overflow: hidden;
+    display: grid;
+    grid-template-columns: 48px 1fr;
+    grid-template-rows: auto auto;
+    gap: 2px 16px;
+    align-items: center;
+    backdrop-filter: blur(20px);
+    box-shadow: 0 8px 32px rgba(0,0,0,0.3), 0 0 32px rgba(232,200,152,0.15);
+    opacity: 0;
+    transform: translateY(20px);
+    transition: transform 0.2s;
+  }
+
+  .btn-save-card.in {
+    animation: reasonIn 0.7s 1.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+
+  .btn-save-card:active { transform: scale(0.99); }
+
+  .btn-save-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, transparent 30%, rgba(232,200,152,0.15) 50%, transparent 70%);
+    background-size: 250% 250%;
+    animation: rarityShine 5s ease infinite;
+    border-radius: inherit;
+    pointer-events: none;
+  }
+
+  .btn-save-card .save-icon {
+    grid-row: 1 / 3;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #fffaf0, #d8c8a8 60%, #a88858);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    color: #2a1f4a;
+    font-weight: 600;
+    box-shadow: 0 0 20px rgba(232,200,152,0.5), inset -2px -3px 8px rgba(120,90,50,0.3);
+  }
+
+  .btn-save-card .save-text {
+    font-size: 17px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    color: var(--amber-glow);
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .btn-save-card .save-sub {
+    font-size: 11px;
+    color: var(--ink-soft);
+    letter-spacing: 1px;
+    grid-column: 2;
+    grid-row: 2;
+  }
+
+  /* ============ 命运卡（截图模板）============ */
+  /* 这是离屏渲染用的容器,平时隐藏在屏幕外 */
+  .destiny-card-container {
+    position: fixed;
+    left: -10000px;
+    top: 0;
+    width: 750px;
+    pointer-events: none;
+    z-index: -1;
+  }
+
+  .destiny-card {
+    width: 750px;
+    background:
+      radial-gradient(ellipse 60% 40% at 25% 8%, rgba(104, 85, 168, 0.18), transparent 55%),
+      radial-gradient(ellipse 50% 40% at 85% 35%, rgba(168, 82, 106, 0.12), transparent 55%),
+      radial-gradient(ellipse 70% 50% at 50% 90%, rgba(74, 138, 168, 0.08), transparent 55%),
+      #050410;
+    color: #ede8f5;
+    font-family: 'Noto Serif SC', serif;
+    padding: 56px 48px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .destiny-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+      radial-gradient(2px 2px at 17% 13%, rgba(240,236,255,0.8), transparent),
+      radial-gradient(1.5px 1.5px at 67% 23%, rgba(240,236,255,0.5), transparent),
+      radial-gradient(2px 2px at 89% 47%, rgba(232,200,152,0.6), transparent),
+      radial-gradient(1.5px 1.5px at 12% 67%, rgba(240,236,255,0.4), transparent),
+      radial-gradient(2.5px 2.5px at 45% 85%, rgba(240,236,255,0.5), transparent),
+      radial-gradient(1.5px 1.5px at 78% 73%, rgba(232,200,152,0.4), transparent),
+      radial-gradient(2px 2px at 92% 12%, rgba(240,236,255,0.5), transparent),
+      radial-gradient(1.5px 1.5px at 8% 92%, rgba(232,200,152,0.4), transparent);
+    pointer-events: none;
+  }
+
+  .dc-content { position: relative; z-index: 1; }
+
+  /* 顶部品牌 */
+  .dc-brand {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 28px;
+    border-bottom: 1px solid rgba(232,200,152,0.2);
+    margin-bottom: 36px;
+  }
+
+  .dc-brand-left {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .dc-glyph {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 35%, #fffaf0, #d8d4e8 35%, #c9a97a 75%);
+    box-shadow: 0 0 20px rgba(232,200,152,0.5);
+    position: relative;
+  }
+
+  .dc-glyph::after {
+    content: '';
+    position: absolute;
+    inset: 9px;
+    border: 1.5px solid rgba(255,255,255,0.5);
+    border-radius: 50%;
+  }
+
+  .dc-brand-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 28px;
+    font-weight: 500;
+    letter-spacing: 3px;
+  }
+
+  .dc-brand-tag {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 13px;
+    color: #c9a97a;
+    letter-spacing: 2px;
+  }
+
+  /* 主题区 */
+  .dc-theme {
+    text-align: center;
+    margin-bottom: 36px;
+    padding: 32px 24px;
+    background: rgba(20, 16, 42, 0.6);
+    border: 1px solid rgba(232,200,152,0.3);
+    border-radius: 20px;
+    position: relative;
+  }
+
+  .dc-theme-no {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 12px;
+    color: #c9a97a;
+    letter-spacing: 4px;
+    margin-bottom: 8px;
+  }
+
+  .dc-theme-title {
+    font-size: 32px;
+    font-weight: 600;
+    letter-spacing: 4px;
+    margin-bottom: 6px;
+    color: #fffaf0;
+    text-shadow:
+      0 1px 0 rgba(0,0,0,0.4),
+      0 0 20px rgba(232,200,152,0.3);
+  }
+
+  .dc-theme-en {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 14px;
+    color: #c9a97a;
+    letter-spacing: 1.5px;
+    margin-bottom: 18px;
+  }
+
+  .dc-keywords {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    justify-content: center;
+  }
+
+  .dc-kw {
+    padding: 5px 14px;
+    background: rgba(232,200,152,0.1);
+    border: 1px solid rgba(232,200,152,0.3);
+    border-radius: 100px;
+    font-size: 13px;
+    color: #e8c898;
+  }
+
+  /* 命理信息：四柱 + 日主 */
+  .dc-bazi {
+    margin-bottom: 32px;
+  }
+
+  .dc-section-label {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    color: #c9a97a;
+    letter-spacing: 4px;
+    margin-bottom: 14px;
+    text-align: center;
+  }
+
+  .dc-pillars {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+
+  .dc-pillar {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(232,200,152,0.18);
+    border-radius: 14px;
+    padding: 14px 8px;
+    text-align: center;
+  }
+
+  .dc-pillar-label {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    color: #7c739c;
+    letter-spacing: 2px;
+    margin-bottom: 6px;
+  }
+
+  .dc-pillar-value {
+    font-size: 22px;
+    font-weight: 500;
+    letter-spacing: 3px;
+    color: #fffaf0;
+    text-shadow: 0 1px 0 rgba(0,0,0,0.4);
+  }
+
+  .dc-daymaster-row {
+    display: flex;
+    justify-content: space-around;
+    padding: 20px 16px;
+    background: rgba(20, 16, 42, 0.6);
+    border: 1px solid rgba(232,200,152,0.3);
+    border-radius: 14px;
+  }
+
+  .dc-dm-block {
+    text-align: center;
+  }
+
+  .dc-dm-label {
+    font-family: 'Inter', sans-serif;
+    font-size: 10px;
+    color: #c9a97a;
+    letter-spacing: 3px;
+    margin-bottom: 4px;
+  }
+
+  .dc-dm-value {
+    font-size: 24px;
+    font-weight: 600;
+    color: #fffaf0;
+    letter-spacing: 4px;
+    text-shadow: 0 1px 0 rgba(0,0,0,0.4);
+    position: relative;
+    display: inline-block;
+    padding-bottom: 6px;
+  }
+
+  .dc-dm-value::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    bottom: 0;
+    transform: translateX(-50%);
+    width: 24px;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, #c9a97a, transparent);
+    border-radius: 2px;
+  }
+
+  /* 配方解读 */
+  .dc-section {
+    margin-bottom: 32px;
+    padding: 24px 22px;
+    background: rgba(255,255,255,0.025);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 18px;
+    position: relative;
+  }
+
+  .dc-section::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 30%;
+    right: 30%;
+    height: 1px;
+    background: linear-gradient(to right, transparent, rgba(232,200,152,0.5), transparent);
+  }
+
+  .dc-section-title {
+    font-size: 17px;
+    font-weight: 600;
+    color: #ede8f5;
+    letter-spacing: 3px;
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .dc-section-title::before {
+    content: '◆';
+    font-size: 9px;
+    color: #c9a97a;
+  }
+
+  .dc-text {
+    font-size: 14px;
+    line-height: 2;
+    color: #b8b0d8;
+  }
+
+  .dc-text strong {
+    color: #ffd89e;
+    font-weight: 500;
+  }
+
+  .dc-recipe-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 16px;
+  }
+
+  .dc-recipe-item {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.07);
+    border-radius: 12px;
+    padding: 12px 14px;
+  }
+
+  .dc-recipe-label {
+    font-family: 'Inter', sans-serif;
+    font-size: 10px;
+    color: #7c739c;
+    letter-spacing: 2px;
+    margin-bottom: 4px;
+  }
+
+  .dc-recipe-value {
+    font-size: 14px;
+    color: #ede8f5;
+  }
+
+  /* 能量提案 */
+  .dc-energy-section {
+    margin-bottom: 32px;
+    padding: 24px 22px;
+    background:
+      linear-gradient(180deg, rgba(125,168,212,0.08), rgba(104,85,168,0.06)),
+      rgba(255,255,255,0.02);
+    border: 1px solid rgba(125,168,212,0.2);
+    border-radius: 18px;
+  }
+
+  .dc-energy-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+
+  .dc-energy-badge {
+    padding: 7px 12px;
+    background: linear-gradient(135deg, rgba(125,168,212,0.3), rgba(104,85,168,0.2));
+    border: 1px solid rgba(125,168,212,0.5);
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #a8c4e8;
+    letter-spacing: 2px;
+  }
+
+  .dc-energy-title {
+    font-size: 16px;
+    font-weight: 500;
+    letter-spacing: 2px;
+  }
+
+  .dc-energy-text {
+    font-size: 13px;
+    line-height: 1.85;
+    color: #b8b0d8;
+    margin-bottom: 18px;
+  }
+
+  .dc-tips {
+    display: grid;
+    gap: 10px;
+  }
+
+  .dc-tip {
+    display: grid;
+    grid-template-columns: 36px 1fr;
+    gap: 12px;
+    padding: 12px 14px;
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.05);
+    border-radius: 12px;
+    align-items: center;
+  }
+
+  .dc-tip-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, rgba(125,168,212,0.2), rgba(104,85,168,0.1));
+    border: 1px solid rgba(125,168,212,0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    color: #a8c4e8;
+  }
+
+  .dc-tip-name {
+    font-size: 14px;
+    font-weight: 500;
+    color: #ede8f5;
+    margin-bottom: 3px;
+  }
+
+  .dc-tip-desc {
+    font-size: 12px;
+    color: #b8b0d8;
+    line-height: 1.55;
+  }
+
+  /* 底部水印 */
+  .dc-footer {
+    margin-top: 36px;
+    padding-top: 24px;
+    border-top: 1px solid rgba(232,200,152,0.2);
+    text-align: center;
+  }
+
+  .dc-footer-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 14px;
+    color: #c9a97a;
+    letter-spacing: 3px;
+    margin-bottom: 6px;
+  }
+
+  .dc-footer-text {
+    font-size: 11px;
+    color: #7c739c;
+    letter-spacing: 2px;
+  }
+
+  /* 保存中 loading */
+  .save-toast {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: rgba(10, 8, 24, 0.95);
+    border: 1px solid rgba(232,200,152,0.3);
+    border-radius: 20px;
+    padding: 24px 32px;
+    z-index: 500;
+    backdrop-filter: blur(20px);
+    box-shadow: 0 12px 40px rgba(0,0,0,0.6);
+    display: none;
+    text-align: center;
+  }
+
+  .save-toast.show {
+    display: block;
+    animation: fadeIn 0.3s ease;
+  }
+
+  .save-toast-orb {
+    width: 40px;
+    height: 40px;
+    margin: 0 auto 12px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #fffaf0, #c9a97a);
+    box-shadow: 0 0 20px rgba(232,200,152,0.5);
+    animation: orbPulse 1.5s ease-in-out infinite;
+  }
+
+  .save-toast-text {
+    font-family: var(--font-serif);
+    font-size: 13px;
+    color: var(--ink);
+    letter-spacing: 2px;
+  }
+  .lucky-card {
+    background: linear-gradient(135deg, rgba(168,82,106,0.12), rgba(104,85,168,0.12));
+    border: 1px solid rgba(232,200,152,0.2);
+    border-radius: 20px;
+    padding: 20px;
+    margin-bottom: 24px;
+    position: relative;
+    overflow: hidden;
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  .lucky-card.in { animation: reasonIn 0.7s 1.5s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+
+  .lucky-card::after {
+    content: '';
+    position: absolute;
+    width: 160px;
+    height: 160px;
+    background: radial-gradient(circle, rgba(232,200,152,0.2), transparent 70%);
+    top: -80px;
+    right: -80px;
+    pointer-events: none;
+    animation: themeGlow 6s ease-in-out infinite;
+  }
+
+  .lucky-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+  }
+
+  .lucky-row:last-child { border-bottom: none; }
+
+  .lucky-label {
+    font-family: var(--font-serif);
+    font-size: 13px;
+    color: var(--ink-soft);
+  }
+
+  .lucky-value {
+    font-family: var(--font-serif);
+    font-size: 13px;
+    color: var(--amber-glow);
+    font-weight: 500;
+    letter-spacing: 1px;
+  }
+
+  /* 操作按钮组 */
+  .actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 12px;
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  .actions.in { animation: reasonIn 0.7s 1.6s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+
+  .btn-secondary {
+    padding: 14px;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 100px;
+    color: var(--ink);
+    font-family: var(--font-serif);
+    font-size: 14px;
+    letter-spacing: 2px;
+    cursor: pointer;
+    transition: all 0.3s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+  }
+
+  .btn-secondary:active {
+    transform: scale(0.98);
+    background: rgba(232,200,152,0.1);
+    border-color: rgba(232,200,152,0.3);
+  }
+
+  .btn-icon {
+    font-size: 14px;
+  }
+
+  /* 重新生成按钮 - 弱化但仍发光 */
+  .btn-regenerate {
+    width: 100%;
+    padding: 16px;
+    background: rgba(232,200,152,0.08);
+    border: 1px solid rgba(232,200,152,0.3);
+    border-radius: 100px;
+    color: var(--amber-glow);
+    font-family: var(--font-serif);
+    font-size: 15px;
+    letter-spacing: 3px;
+    cursor: pointer;
+    transition: all 0.3s;
+    box-shadow: 0 0 24px rgba(232,200,152,0.15);
+    opacity: 0;
+    transform: translateY(20px);
+    position: relative;
+  }
+
+  .btn-regenerate.in { animation: reasonIn 0.7s 1.7s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+
+  .btn-regenerate:active {
+    transform: scale(0.98);
+    box-shadow: 0 0 32px rgba(232,200,152,0.3);
+  }
+
+  /* 收费小标 */
+  .price-tag {
+    display: inline-block;
+    margin-left: 6px;
+    padding: 2px 8px;
+    background: linear-gradient(135deg, #c9a97a, #a88858);
+    color: #1a0f3a;
+    font-family: var(--font-sans);
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    border-radius: 100px;
+    vertical-align: middle;
+  }
+
+  /* ============ 稀有度卡 ============ */
+  .rarity-card {
+    background:
+      linear-gradient(135deg, rgba(232,200,152,0.1), rgba(168,82,106,0.1)),
+      rgba(255,255,255,0.02);
+    border: 1px solid rgba(232,200,152,0.3);
+    border-radius: 24px;
+    padding: 22px 20px;
+    margin-bottom: 16px;
+    position: relative;
+    overflow: hidden;
+    backdrop-filter: blur(20px);
+    box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  .rarity-card.in { animation: reasonIn 0.8s 1.0s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+
+  /* 流光边框 */
+  .rarity-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg,
+      transparent 30%,
+      rgba(232,200,152,0.5) 50%,
+      transparent 70%);
+    background-size: 250% 250%;
+    animation: rarityShine 4s ease infinite;
+    border-radius: inherit;
+    opacity: 0.15;
+    pointer-events: none;
+  }
+
+  @keyframes rarityShine {
+    0% { background-position: 200% 0; }
+    100% { background-position: -200% 0; }
+  }
+
+  .rarity-card::after {
+    content: '';
+    position: absolute;
+    width: 200px;
+    height: 200px;
+    background: radial-gradient(circle, rgba(232,200,152,0.18), transparent 70%);
+    top: -100px;
+    right: -100px;
+    pointer-events: none;
+    animation: themeGlow 6s ease-in-out infinite;
+  }
+
+  .rarity-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 16px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .rarity-tier {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .rarity-badge {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #fffaf0, #c9a97a 60%, #8a6840);
+    box-shadow:
+      0 0 20px rgba(232,200,152,0.7),
+      inset 0 2px 4px rgba(255,253,245,0.5),
+      inset 0 -2px 4px rgba(120,90,50,0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-weight: 700;
+    font-size: 18px;
+    color: #2a1f4a;
+    letter-spacing: -1px;
+    position: relative;
+  }
+
+  .rarity-badge::after {
+    content: '';
+    position: absolute;
+    inset: -3px;
+    border: 1px solid rgba(232,200,152,0.6);
+    border-radius: 14px;
+  }
+
+  .rarity-tier-info .tier-label {
+    font-family: var(--font-sans);
+    font-size: 10px;
+    color: var(--ink-mute);
+    letter-spacing: 3px;
+    margin-bottom: 2px;
+  }
+
+  .rarity-tier-info .tier-name {
+    font-family: var(--font-serif);
+    font-size: 17px;
+    color: var(--amber-glow);
+    font-weight: 600;
+    letter-spacing: 2px;
+  }
+
+  .rarity-percent {
+    text-align: right;
+  }
+
+  .rarity-percent .pct {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 28px;
+    font-weight: 600;
+    background: linear-gradient(180deg, #fffaf0, #c9a97a);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    line-height: 1;
+  }
+
+  .rarity-percent .pct-label {
+    font-family: var(--font-sans);
+    font-size: 10px;
+    color: var(--ink-mute);
+    letter-spacing: 2px;
+    margin-top: 4px;
+  }
+
+  /* 稀有度刻度条 */
+  .rarity-scale {
+    position: relative;
+    height: 6px;
+    background: rgba(255,255,255,0.06);
+    border-radius: 100px;
+    margin-bottom: 16px;
+    overflow: hidden;
+    z-index: 1;
+  }
+
+  .rarity-scale-fill {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg,
+      #6890ac 0%,
+      #d8d4e8 30%,
+      #d4a574 60%,
+      #c9a97a 80%,
+      #ffd89e 100%);
+    border-radius: 100px;
+    width: 0;
+    transition: width 1.6s 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .rarity-scale-fill.in { width: var(--rarity-pct, 50%); }
+
+  .rarity-marker {
+    position: absolute;
+    top: 50%;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #fffaf0, #c9a97a);
+    box-shadow: 0 0 12px rgba(232,200,152,0.8), 0 0 0 2px rgba(10,8,24,0.8);
+    transform: translate(-50%, -50%);
+    left: 0;
+    z-index: 2;
+    transition: left 1.6s 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .rarity-marker.in { left: var(--rarity-pct, 50%); }
+
+  .rarity-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .rarity-stat {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 12px;
+    padding: 12px 14px;
+  }
+
+  .rarity-stat-label {
+    font-family: var(--font-sans);
+    font-size: 10px;
+    color: var(--ink-mute);
+    letter-spacing: 2px;
+    margin-bottom: 4px;
+  }
+
+  .rarity-stat-value {
+    font-family: var(--font-serif);
+    font-size: 15px;
+    color: var(--ink);
+    font-weight: 500;
+  }
+
+  .rarity-stat-value .num {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    color: var(--amber-glow);
+    font-size: 18px;
+    margin-right: 2px;
+    font-weight: 600;
+  }
+
+  /* ============ 付费墙弹层 ============ */
+  .paywall-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(5, 4, 16, 0.85);
+    backdrop-filter: blur(20px);
+    z-index: 200;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+  }
+
+  .paywall-overlay.show {
+    display: flex;
+    animation: fadeIn 0.4s ease;
+  }
+
+  .paywall-card {
+    width: 100%;
+    max-width: 380px;
+    background:
+      linear-gradient(180deg, rgba(40,28,72,0.98), rgba(15,10,32,0.98));
+    border: 1px solid rgba(232,200,152,0.3);
+    border-radius: 28px;
+    padding: 28px 24px;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 24px 80px rgba(0,0,0,0.6);
+    transform: scale(0.92) translateY(20px);
+    opacity: 0;
+    animation: paywallIn 0.5s 0.1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+
+  @keyframes paywallIn {
+    to { transform: scale(1) translateY(0); opacity: 1; }
+  }
+
+  .paywall-card::before {
+    content: '';
+    position: absolute;
+    width: 240px;
+    height: 240px;
+    background: radial-gradient(circle, rgba(232,200,152,0.25), transparent 70%);
+    top: -120px;
+    left: 50%;
+    transform: translateX(-50%);
+    pointer-events: none;
+    animation: themeGlow 5s ease-in-out infinite;
+  }
+
+  .paywall-close {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    width: 32px;
+    height: 32px;
+    border: none;
+    background: rgba(255,255,255,0.05);
+    border-radius: 50%;
+    color: var(--ink-mute);
+    font-size: 18px;
+    cursor: pointer;
+    z-index: 2;
+    transition: all 0.2s;
+  }
+
+  .paywall-close:active {
+    background: rgba(255,255,255,0.1);
+    transform: scale(0.9);
+  }
+
+  .paywall-icon {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #fffaf0, #d8c8a8 50%, #a88858);
+    margin: 8px auto 18px;
+    box-shadow: 0 0 32px rgba(232,200,152,0.6), inset -4px -6px 14px rgba(120,90,50,0.4);
+    position: relative;
+    animation: orbPulse 2s ease-in-out infinite;
+  }
+
+  .paywall-icon::after {
+    content: '';
+    position: absolute;
+    inset: 14%;
+    border: 1px solid rgba(255,253,245,0.5);
+    border-radius: 50%;
+  }
+
+  .paywall-title {
+    font-family: var(--font-serif);
+    font-size: 22px;
+    font-weight: 600;
+    color: var(--ink);
+    text-align: center;
+    margin-bottom: 8px;
+    letter-spacing: 3px;
+    position: relative;
+  }
+
+  .paywall-sub {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: 13px;
+    color: var(--amber);
+    text-align: center;
+    margin-bottom: 20px;
+    letter-spacing: 1px;
+    position: relative;
+  }
+
+  .paywall-text {
+    font-family: var(--font-serif);
+    font-size: 13px;
+    color: var(--ink-soft);
+    line-height: 1.85;
+    text-align: center;
+    margin-bottom: 22px;
+    position: relative;
+  }
+
+  /* 套餐选项 */
+  .paywall-plans {
+    display: grid;
+    gap: 10px;
+    margin-bottom: 20px;
+    position: relative;
+  }
+
+  .plan {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 16px;
+    padding: 14px 16px;
+    cursor: pointer;
+    transition: all 0.3s;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: relative;
+  }
+
+  .plan.selected {
+    background: linear-gradient(135deg, rgba(232,200,152,0.15), rgba(168,82,106,0.1));
+    border-color: rgba(232,200,152,0.5);
+    box-shadow: 0 0 20px rgba(232,200,152,0.2);
+  }
+
+  .plan-best {
+    position: absolute;
+    top: -8px;
+    right: 14px;
+    padding: 2px 8px;
+    background: linear-gradient(135deg, #c9a97a, #a88858);
+    color: #1a0f3a;
+    font-family: var(--font-sans);
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    border-radius: 100px;
+  }
+
+  .plan-info .plan-name {
+    font-family: var(--font-serif);
+    font-size: 14px;
+    color: var(--ink);
+    margin-bottom: 2px;
+    letter-spacing: 1px;
+  }
+
+  .plan-info .plan-desc {
+    font-family: var(--font-serif);
+    font-size: 11px;
+    color: var(--ink-mute);
+  }
+
+  .plan-price {
+    text-align: right;
+  }
+
+  .plan-price .price {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 22px;
+    font-weight: 600;
+    color: var(--amber-glow);
+    line-height: 1;
+  }
+
+  .plan-price .price-old {
+    font-family: var(--font-sans);
+    font-size: 11px;
+    color: var(--ink-mute);
+    text-decoration: line-through;
+    margin-top: 2px;
+  }
+
+  /* 付费按钮 */
+  .paywall-cta {
+    width: 100%;
+    padding: 16px;
+    border: none;
+    border-radius: 100px;
+    font-family: var(--font-serif);
+    font-size: 15px;
+    font-weight: 500;
+    letter-spacing: 4px;
+    color: #fff;
+    cursor: pointer;
+    background: linear-gradient(135deg, #c9a97a 0%, #a88858 50%, #c9a97a 100%);
+    background-size: 200% 200%;
+    animation: gradientShift 4s ease infinite;
+    box-shadow:
+      0 0 32px rgba(232,200,152,0.5),
+      inset 0 1px 0 rgba(255,255,255,0.3);
+    transition: transform 0.2s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .paywall-cta::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+    animation: shine 3s ease infinite;
+  }
+
+  .paywall-cta:active { transform: scale(0.98); }
+
+  .paywall-foot {
+    text-align: center;
+    margin-top: 14px;
+    font-family: var(--font-serif);
+    font-size: 11px;
+    color: var(--ink-mute);
+    line-height: 1.6;
+    position: relative;
+  }
+
+  /* ============ 店铺信息（默认 footer + 客人专属卡）============ */
+  .credit-footer {
+    text-align: center;
+    padding: 32px 16px 8px;
+    margin-top: 32px;
+    border-top: 1px solid rgba(255,255,255,0.05);
+  }
+  .credit-line {
+    font-family: var(--font-serif);
+    font-size: 12px;
+    color: var(--ink-soft);
+    letter-spacing: 1.5px;
+    line-height: 1.8;
+  }
+  .credit-line .em {
+    color: var(--amber);
+    font-weight: 500;
+  }
+  .credit-meta {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: 11px;
+    color: var(--ink-mute);
+    letter-spacing: 2px;
+    margin-top: 4px;
+    opacity: 0.7;
+  }
+
+  /* 客人模式店铺卡 */
+  .store-card-block {
+    display: none;
+    margin-top: 16px;
+    background:
+      linear-gradient(135deg, rgba(232,200,152,0.08), rgba(168,82,106,0.06)),
+      rgba(20,16,42,0.5);
+    border: 1px solid rgba(232,200,152,0.3);
+    border-radius: 20px;
+    padding: 22px 20px;
+    position: relative;
+    overflow: hidden;
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  .store-card-block.show { display: block; }
+  .store-card-block.in {
+    animation: reasonIn 0.7s 1.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+  .store-card-block::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 25%;
+    right: 25%;
+    height: 1px;
+    background: linear-gradient(to right, transparent, rgba(232,200,152,0.5), transparent);
+  }
+  .store-card-block::after {
+    content: '';
+    position: absolute;
+    width: 160px;
+    height: 160px;
+    background: radial-gradient(circle, rgba(232,200,152,0.18), transparent 70%);
+    top: -80px;
+    right: -80px;
+    pointer-events: none;
+  }
+  .store-tag {
+    display: inline-block;
+    padding: 4px 10px;
+    background: rgba(232,200,152,0.12);
+    border: 1px solid rgba(232,200,152,0.3);
+    border-radius: 100px;
+    font-family: var(--font-sans);
+    font-size: 10px;
+    color: var(--amber-glow);
+    letter-spacing: 3px;
+    margin-bottom: 12px;
+    position: relative;
+    z-index: 1;
+  }
+  .store-name {
+    font-family: var(--font-serif);
+    font-size: 19px;
+    font-weight: 600;
+    color: var(--ink);
+    letter-spacing: 3px;
+    margin-bottom: 4px;
+    position: relative;
+  }
+  .store-en {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: 13px;
+    color: var(--amber);
+    letter-spacing: 1.5px;
+    margin-bottom: 18px;
+    position: relative;
+  }
+  .store-info {
+    display: grid;
+    gap: 10px;
+    margin-bottom: 16px;
+    position: relative;
+  }
+  .info-row {
+    display: grid;
+    grid-template-columns: 24px 1fr;
+    gap: 12px;
+    align-items: center;
+    font-family: var(--font-serif);
+    font-size: 13px;
+    color: var(--ink);
+    letter-spacing: 1px;
+  }
+  .info-icon {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: rgba(232,200,152,0.12);
+    border: 1px solid rgba(232,200,152,0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    color: var(--amber-glow);
+  }
+  .info-label {
+    font-family: var(--font-sans);
+    font-size: 10px;
+    color: var(--ink-mute);
+    letter-spacing: 2px;
+    margin-right: 6px;
+  }
+  .store-line-divider {
+    height: 1px;
+    background: linear-gradient(to right, transparent, rgba(232,200,152,0.25), transparent);
+    margin: 14px 0;
+    position: relative;
+  }
+  .store-cta {
+    display: flex;
+    gap: 8px;
+    position: relative;
+  }
+  .store-btn {
+    flex: 1;
+    padding: 12px;
+    text-align: center;
+    background: linear-gradient(135deg, rgba(232,200,152,0.25), rgba(168,82,106,0.15));
+    border: 1px solid rgba(232,200,152,0.4);
+    border-radius: 100px;
+    font-family: var(--font-serif);
+    font-size: 13px;
+    color: var(--ink);
+    letter-spacing: 1.5px;
+    cursor: pointer;
+    transition: transform 0.2s;
+  }
+  .store-btn:active { transform: scale(0.98); }
+
+  .copy-toast {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: rgba(10, 8, 24, 0.95);
+    border: 1px solid rgba(232,200,152,0.3);
+    border-radius: 16px;
+    padding: 16px 24px;
+    z-index: 500;
+    backdrop-filter: blur(20px);
+    box-shadow: 0 12px 40px rgba(0,0,0,0.6);
+    display: none;
+    text-align: center;
+    font-family: var(--font-serif);
+    font-size: 13px;
+    color: var(--ink);
+    letter-spacing: 1.5px;
+    line-height: 1.7;
+    max-width: 320px;
+  }
+  .copy-toast.show {
+    display: block;
+    animation: fadeIn 0.3s ease;
+  }
+</style>
+</head>
+<body>
+
+<div class="app">
+
+  <div class="brand">
+    <div class="brand-mark">
+      <div class="brand-glyph"></div>
+      <div class="brand-name">Somalinga</div>
+    </div>
+    <div class="brand-step" id="brandStep">01 / 03</div>
+  </div>
+
+  <div class="stepper">
+    <div class="step-dot active" id="dot1"><span class="num">1</span><span>填写信息</span></div>
+    <div class="step-line"></div>
+    <div class="step-dot" id="dot2"><span class="num">2</span><span>专属建议</span></div>
+    <div class="step-line"></div>
+    <div class="step-dot" id="dot3"><span class="num">3</span><span>美甲图</span></div>
+  </div>
+
+  <!-- 屏 1 -->
+  <div class="screen active" id="screen1">
+    <div class="page-title">
+      <div class="title-zh">填写信息</div>
+      <div class="title-en">Tell us about you</div>
+    </div>
+
+    <div class="card">
+      <div class="field">
+        <div class="field-label">出生日期</div>
+        <button class="picker-trigger" id="dateTrigger" onclick="openDatePicker()">
+          <span class="pt-value" id="dateValue">1996 / 06 / 18</span>
+          <span class="pt-icon">▾</span>
+        </button>
+      </div>
+
+      <div class="field">
+        <div class="field-label">出生时间</div>
+        <button class="picker-trigger" id="timeTrigger" onclick="openTimePicker()">
+          <span class="pt-value" id="timeValue">14 : 30</span>
+          <span class="pt-icon">▾</span>
+        </button>
+        <div class="field-hint">不知道具体时辰时,可先选择中午 12:00 做娱乐参考</div>
+      </div>
+
+      <div class="field">
+        <div class="field-label">出生城市</div>
+        <button class="picker-trigger" id="cityTrigger" onclick="openCityPicker()">
+          <span class="pt-value" id="cityValue">上海</span>
+          <span class="pt-icon">▾</span>
+        </button>
+      </div>
+
+      <div class="field">
+        <div class="field-label">想增强的方向</div>
+        <div class="chip-group">
+          <div class="chip selected">财富</div>
+          <div class="chip">爱情</div>
+          <div class="chip">健康</div>
+          <div class="chip">事业</div>
+          <div class="chip">人缘</div>
+          <div class="chip">情绪稳定</div>
+        </div>
+      </div>
+
+      <div class="field row-2">
+        <div>
+          <div class="field-label">甲型</div>
+          <select class="select" id="selNailShape">
+            <option>杏仁甲</option>
+            <option>方圆甲</option>
+            <option>椭圆甲</option>
+            <option>方形甲</option>
+            <option>尖甲</option>
+          </select>
+        </div>
+        <div>
+          <div class="field-label">装饰强度</div>
+          <select class="select" id="selDecorLevel">
+            <option>精致点缀</option>
+            <option>素雅极简</option>
+            <option>华丽繁复</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="field">
+        <div class="field-label">偏好质感</div>
+        <select class="select" id="selTexture">
+          <option>水光透亮封层</option>
+          <option>哑光雾面</option>
+          <option>金属镜面</option>
+          <option>磨砂质感</option>
+        </select>
+      </div>
+    </div>
+
+    <button class="btn-primary" onclick="goScreen2()">生成五行美甲建议</button>
+  </div>
+
+  <!-- 屏 2 -->
+  <div class="screen" id="screen2">
+    <button class="back-btn" onclick="goScreen1()">← 返回修改</button>
+
+    <div class="page-title">
+      <div class="title-zh">专属建议</div>
+      <div class="title-en">Your nail destiny</div>
+    </div>
+
+    <div class="card">
+      <div class="pillars">
+        <div class="pillar">
+          <div class="pillar-label">年柱</div>
+          <div class="pillar-value" id="pYear"><span class="char">丙</span><span class="char">子</span></div>
+        </div>
+        <div class="pillar">
+          <div class="pillar-label">月柱</div>
+          <div class="pillar-value" id="pMonth"><span class="char">甲</span><span class="char">午</span></div>
+        </div>
+        <div class="pillar">
+          <div class="pillar-label">日柱</div>
+          <div class="pillar-value" id="pDay"><span class="char">丙</span><span class="char">戌</span></div>
+        </div>
+        <div class="pillar">
+          <div class="pillar-label">时柱</div>
+          <div class="pillar-value" id="pHour"><span class="char">乙</span><span class="char">未</span></div>
+        </div>
+      </div>
+
+      <div class="day-master">
+        <div class="dm-label">日主</div>
+        <div class="dm-char" id="dmChar">丙火</div>
+        <div class="dm-flow">当前流月 · <span id="dmFlow">壬辰</span></div>
+      </div>
+
+      <div class="wuxing-section">
+        <div class="wuxing-item" data-wx="wood">
+          <div class="wx-name wood">木</div>
+          <div class="wx-bar"><div class="wx-fill wood" data-target="60"></div></div>
+          <div class="wx-num" data-num="6">0</div>
+        </div>
+        <div class="wuxing-item" data-wx="fire">
+          <div class="wx-name fire">火</div>
+          <div class="wx-bar"><div class="wx-fill fire" data-target="100"></div></div>
+          <div class="wx-num" data-num="10">0</div>
+        </div>
+        <div class="wuxing-item" data-wx="earth">
+          <div class="wx-name earth">土</div>
+          <div class="wx-bar"><div class="wx-fill earth" data-target="50"></div></div>
+          <div class="wx-num" data-num="5">0</div>
+        </div>
+        <div class="wuxing-item" data-wx="metal">
+          <div class="wx-name metal">金</div>
+          <div class="wx-bar"><div class="wx-fill metal" data-target="10"></div></div>
+          <div class="wx-num" data-num="1">0</div>
+        </div>
+        <div class="wuxing-item" data-wx="water">
+          <div class="wx-name water">水</div>
+          <div class="wx-bar"><div class="wx-fill water" data-target="40"></div></div>
+          <div class="wx-num" data-num="4">0</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="theme-card">
+      <div class="theme-tag">推荐主题</div>
+      <div class="theme-name" id="themeName">金水调频 · 财富美甲</div>
+      <div class="theme-desc" id="themeDesc">你的日主为丙火,本次设计以金为主、水为辅,用颜色、线条和材质做轻量增强,助你财气通达。</div>
+    </div>
+
+    <button class="btn-primary" onclick="goScreen3()">生成我的专属美甲图</button>
+  </div>
+
+  <!-- ============ 屏 3：美甲展示 ============ -->
+  <div class="screen" id="screen3">
+    <button class="back-btn" onclick="goScreen2FromResult()">← 返回建议</button>
+
+    <div class="page-title">
+      <div class="title-zh">专属美甲</div>
+      <div class="title-en">Your destined design</div>
+    </div>
+
+    <!-- 主题卡 -->
+    <div class="theme-hero" id="nailHero">
+      <div class="hero-badge">No.0618 · 上海</div>
+
+      <div class="theme-hero-bg">
+        <div class="theme-hero-glow"></div>
+      </div>
+
+      <div class="theme-hero-content">
+        <div class="theme-hero-title" id="heroTitle">金水调频 · 财富美甲</div>
+        <div class="theme-hero-en" id="heroEn">Wealth · Mirror Chrome × Aurora Shimmer</div>
+
+        <div class="theme-keywords" id="heroKeywords">
+          <span class="kw">#银白</span>
+          <span class="kw">#香槟金</span>
+          <span class="kw">#镜面铬粉</span>
+          <span class="kw">#月相</span>
+          <span class="kw">#蓝紫偏光</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 灵感图墙 -->
+    <div class="inspiration" id="inspirationCard">
+      <div class="insp-header">
+        <div class="insp-title-wrap">
+          <div class="insp-label">INSPIRATION · 灵感参考</div>
+          <div class="insp-title">同主题美甲灵感</div>
+        </div>
+        <div class="insp-count" id="inspCount">287 款</div>
+      </div>
+
+      <button class="insp-more" id="inspMoreBtn">
+        去小红书查看更多 <span id="inspMoreCount">287 款</span> <span class="arrow">→</span>
+      </button>
+    </div>
+
+    <!-- 稀有度卡 -->
+    <div class="rarity-card" id="rarityCard">
+      <div class="rarity-header">
+        <div class="rarity-tier">
+          <div class="rarity-badge">SSR</div>
+          <div class="rarity-tier-info">
+            <div class="tier-label">RARITY · 稀有等级</div>
+            <div class="tier-name">命定独一</div>
+          </div>
+        </div>
+        <div class="rarity-percent">
+          <div class="pct">TOP 0.8%</div>
+          <div class="pct-label">全国稀有度</div>
+        </div>
+      </div>
+
+      <div class="rarity-scale">
+        <div class="rarity-scale-fill" id="rarityFill" style="--rarity-pct: 99.2%"></div>
+        <div class="rarity-marker" id="rarityMarker" style="--rarity-pct: 99.2%"></div>
+      </div>
+
+      <div class="rarity-stats">
+        <div class="rarity-stat">
+          <div class="rarity-stat-label">同款佩戴者</div>
+          <div class="rarity-stat-value"><span class="num">137</span>位</div>
+        </div>
+        <div class="rarity-stat">
+          <div class="rarity-stat-label">八字组合</div>
+          <div class="rarity-stat-value"><span class="num">1/6480</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 命理依据 -->
+    <div class="reason-card" id="reasonCard">
+      <div class="reason-title">配方解读</div>
+      <div class="reason-text" id="reasonText">
+        你的<strong>丙火</strong>偏旺,本月又逢<strong>壬辰</strong>水旺流月,需借<strong>金</strong>引水以柔克刚。中指为视觉焦点,以铬粉镜面 + 月相聚焦财气,即为"金生水"的能量入口;两侧蓝紫偏光呼应壬水之灵性,做轻量增强不喧宾夺主。
+      </div>
+
+      <div class="recipe-grid" id="recipeGrid">
+        <div class="recipe-item">
+          <div class="recipe-label">主色</div>
+          <div class="recipe-value">银白 · 香槟金</div>
+        </div>
+        <div class="recipe-item">
+          <div class="recipe-label">辅色</div>
+          <div class="recipe-value">冰透蓝 · 蓝紫</div>
+        </div>
+        <div class="recipe-item">
+          <div class="recipe-label">材质</div>
+          <div class="recipe-value">铬粉 + 偏光</div>
+        </div>
+        <div class="recipe-item">
+          <div class="recipe-label">点缀</div>
+          <div class="recipe-value">月相 · 金属线</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 当月能量生活建议 -->
+    <div class="energy-card" id="energyCard">
+      <div class="energy-header">
+        <div class="energy-month-badge" id="energyMonthBadge">壬辰月</div>
+        <div class="energy-titles">
+          <div class="energy-label">ENERGY · 当月能量提案</div>
+          <div class="energy-title" id="energyTitle">丙火 · 五月调养</div>
+        </div>
+      </div>
+
+      <div class="energy-text" id="energyText">
+        本月水旺火受困,你可能感到决策犹豫、易被情绪牵动。以下生活方式可与美甲呼应,共同稳住你的能量场。
+      </div>
+
+      <div class="energy-list" id="energyList">
+        <!-- 动态填充 -->
+      </div>
+    </div>
+
+    <!-- 幸运提示 -->
+    <div class="lucky-card" id="luckyCard">
+      <div class="reason-title" style="color: var(--amber);">佩戴提示</div>
+      <div class="lucky-row">
+        <span class="lucky-label">最佳美甲日</span>
+        <span class="lucky-value" id="bestDay">己亥日 · 5月18日</span>
+      </div>
+      <div class="lucky-row">
+        <span class="lucky-label">推荐场合</span>
+        <span class="lucky-value" id="bestOccasion">商务 · 重要签约</span>
+      </div>
+      <div class="lucky-row">
+        <span class="lucky-label">能量周期</span>
+        <span class="lucky-value">21 天</span>
+      </div>
+    </div>
+
+    <!-- 保存为图片按钮 -->
+    <button class="btn-save-card" id="btnSaveCard" onclick="saveAsImage()">
+      <span class="save-icon">⤓</span>
+      <span class="save-text">保存这份占卜</span>
+      <span class="save-sub">生成精美命运卡 · 可分享小红书</span>
+    </button>
+
+    <!-- 店铺信息卡（仅 ?store=somalinga 显示）-->
+    <div class="store-card-block" id="storeCard">
+      <div class="store-tag">VISIT THE ATELIER · 来店相会</div>
+      <div class="store-name">Somalinga 美甲工作室</div>
+      <div class="store-en">Somalinga · Shanghai</div>
+
+      <div class="store-info">
+        <div class="info-row">
+          <div class="info-icon">⌖</div>
+          <div><span class="info-label">地址</span>闵行区红松东路 1000 号 1501 室</div>
+        </div>
+        <div class="info-row">
+          <div class="info-icon">⏱</div>
+          <div><span class="info-label">营业</span>10:00 — 21:00 · 全年无休</div>
+        </div>
+        <div class="info-row">
+          <div class="info-icon">✦</div>
+          <div><span class="info-label">小红书</span>@Amber小含</div>
+        </div>
+        <div class="info-row">
+          <div class="info-icon">✉</div>
+          <div><span class="info-label">预约</span>微信 · somalinga123</div>
+        </div>
+      </div>
+
+      <div class="store-line-divider"></div>
+
+      <div class="store-cta">
+        <a class="store-btn" onclick="copyWechat()">复制微信号 添加预约</a>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- 默认 footer，所有人可见 -->
+  <div class="credit-footer">
+    <div class="credit-line">
+      Made with love · <span class="em">Somalinga 美甲工作室</span>
+    </div>
+    <div class="credit-meta">SHANGHAI · 闵行</div>
+  </div>
+
+</div>
+
+<!-- 复制微信号提示 -->
+<div class="copy-toast" id="copyToast">已复制 somalinga123<br>去微信粘贴添加</div>
+
+<!-- ============ 命运卡（截图模板，平时隐藏在屏幕外）============ -->
+<div class="destiny-card-container" id="destinyCardContainer">
+  <div class="destiny-card" id="destinyCard">
+    <div class="dc-content">
+
+      <!-- 顶部品牌 -->
+      <div class="dc-brand">
+        <div class="dc-brand-left">
+          <div class="dc-glyph"></div>
+          <div class="dc-brand-name">Somalinga</div>
+        </div>
+        <div class="dc-brand-tag">My Destiny Card</div>
+      </div>
+
+      <!-- 主题区 -->
+      <div class="dc-theme">
+        <div class="dc-theme-no" id="dcThemeNo">No.0618 · 上海</div>
+        <div class="dc-theme-title" id="dcThemeTitle">金水调频 · 财富美甲</div>
+        <div class="dc-theme-en" id="dcThemeEn">Wealth · Mirror Chrome × Aurora Shimmer</div>
+        <div class="dc-keywords" id="dcKeywords"></div>
+      </div>
+
+      <!-- 命理信息 -->
+      <div class="dc-bazi">
+        <div class="dc-section-label">YOUR DESTINY · 八字命盘</div>
+        <div class="dc-pillars" id="dcPillars">
+          <!-- 动态填充 -->
+        </div>
+        <div class="dc-daymaster-row">
+          <div class="dc-dm-block">
+            <div class="dc-dm-label">日主</div>
+            <div class="dc-dm-value" id="dcDayMaster">丙火</div>
+          </div>
+          <div class="dc-dm-block">
+            <div class="dc-dm-label">当前流月</div>
+            <div class="dc-dm-value" id="dcFlowMonth">壬辰</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 配方解读 -->
+      <div class="dc-section">
+        <div class="dc-section-title">配方解读</div>
+        <div class="dc-text" id="dcReasonText"></div>
+        <div class="dc-recipe-grid" id="dcRecipeGrid"></div>
+      </div>
+
+      <!-- 当月能量提案 -->
+      <div class="dc-energy-section">
+        <div class="dc-energy-header">
+          <div class="dc-energy-badge" id="dcEnergyBadge">壬辰月</div>
+          <div class="dc-energy-title" id="dcEnergyTitle">丙火 · 五月调养</div>
+        </div>
+        <div class="dc-energy-text" id="dcEnergyText"></div>
+        <div class="dc-tips" id="dcTips"></div>
+      </div>
+
+      <!-- 底部水印 -->
+      <div class="dc-footer">
+        <div class="dc-footer-title">SOMALINGA · 五行美甲推演</div>
+        <div class="dc-footer-text" id="dcFooterDate">2026.05.03</div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- 保存中提示 -->
+<div class="save-toast" id="saveToast">
+  <div class="save-toast-orb"></div>
+  <div class="save-toast-text" id="saveToastText">正在生成命运卡...</div>
+</div>
+
+<!-- 加载层 -->
+<div class="loading-overlay" id="loadingOverlay">
+  <div class="loading-orb"></div>
+  <div class="loading-text">命理推演中<span class="dot">.</span><span class="dot">.</span><span class="dot">.</span></div>
+</div>
+
+<!-- 付费墙 -->
+<div class="paywall-overlay" id="paywallOverlay">
+  <div class="paywall-card">
+    <button class="paywall-close" onclick="closePaywall()">×</button>
+    <div class="paywall-icon"></div>
+    <div class="paywall-title">解锁更多福缘</div>
+    <div class="paywall-sub">Unlock Your Destiny</div>
+    <div class="paywall-text">
+      首次美甲推演已为你揭晓。<br>
+      若想再次推演,需消耗一份福缘。
+    </div>
+
+    <div class="paywall-plans">
+      <div class="plan" onclick="selectPlan(this, 'single')">
+        <div class="plan-info">
+          <div class="plan-name">单次推演</div>
+          <div class="plan-desc">再生成 1 套设计</div>
+        </div>
+        <div class="plan-price">
+          <div class="price">¥9.9</div>
+        </div>
+      </div>
+
+      <div class="plan selected" onclick="selectPlan(this, 'pack')">
+        <div class="plan-best">最划算</div>
+        <div class="plan-info">
+          <div class="plan-name">福缘 5 次</div>
+          <div class="plan-desc">5 次推演 + 美甲师转介</div>
+        </div>
+        <div class="plan-price">
+          <div class="price">¥29</div>
+          <div class="price-old">¥49.5</div>
+        </div>
+      </div>
+
+      <div class="plan" onclick="selectPlan(this, 'month')">
+        <div class="plan-info">
+          <div class="plan-name">月卡无限</div>
+          <div class="plan-desc">30 天内无限推演</div>
+        </div>
+        <div class="plan-price">
+          <div class="price">¥68</div>
+        </div>
+      </div>
+    </div>
+
+    <button class="paywall-cta" onclick="confirmPurchase()">立即解锁推演</button>
+    <div class="paywall-foot">支付后立即生效 · 自动续订可随时取消</div>
+  </div>
+</div>
+
+<!-- ========== 日期选择器 ========== -->
+<div class="picker-overlay" id="dateOverlay" onclick="closeDatePicker()"></div>
+<div class="picker-sheet" id="dateSheet">
+  <div class="picker-header">
+    <button class="picker-btn" onclick="closeDatePicker()">取消</button>
+    <div class="picker-title">出生日期</div>
+    <button class="picker-btn confirm" onclick="confirmDate()">确认</button>
+  </div>
+  <div class="wheels">
+    <div class="wheel" id="yearWheel"></div>
+    <div class="wheel-unit">年</div>
+    <div class="wheel" id="monthWheel"></div>
+    <div class="wheel-unit">月</div>
+    <div class="wheel" id="dayWheel"></div>
+    <div class="wheel-unit">日</div>
+  </div>
+  <div class="picker-spacer"></div>
+</div>
+
+<!-- ========== 时间选择器 ========== -->
+<div class="picker-overlay" id="timeOverlay" onclick="closeTimePicker()"></div>
+<div class="picker-sheet" id="timeSheet">
+  <div class="picker-header">
+    <button class="picker-btn" onclick="closeTimePicker()">取消</button>
+    <div class="picker-title">出生时间</div>
+    <button class="picker-btn confirm" onclick="confirmTime()">确认</button>
+  </div>
+  <div class="wheels">
+    <div class="wheel" id="hourWheel"></div>
+    <div class="wheel-unit">时</div>
+    <div class="wheel" id="minuteWheel"></div>
+    <div class="wheel-unit">分</div>
+  </div>
+  <div class="picker-spacer"></div>
+</div>
+
+<!-- ========== 城市选择器 ========== -->
+<div class="picker-overlay" id="cityOverlay" onclick="closeCityPicker()"></div>
+<div class="picker-sheet city-sheet" id="citySheet">
+  <div class="picker-header">
+    <button class="picker-btn" onclick="closeCityPicker()">取消</button>
+    <div class="picker-title">出生城市</div>
+    <button class="picker-btn confirm" onclick="closeCityPicker()">完成</button>
+  </div>
+  <div class="city-search">
+    <input type="text" id="citySearchInput" placeholder="搜索城市" oninput="filterCities()">
+  </div>
+  <div class="city-section" id="cityHotSection">
+    <div class="city-section-label">热门城市</div>
+    <div class="city-hot" id="cityHot"></div>
+  </div>
+  <div class="city-list" id="cityList"></div>
+</div>
+
+<script>
+  document.querySelectorAll('.chip-group').forEach(group => {
+    group.addEventListener('click', e => {
+      if (e.target.classList.contains('chip')) {
+        group.querySelectorAll('.chip').forEach(c => c.classList.remove('selected'));
+        e.target.classList.add('selected');
+      }
+    });
+  });
+
+  function animateNumber(el, target, duration = 1200, delay = 0) {
+    setTimeout(() => {
+      const start = performance.now();
+      function tick(now) {
+        const t = Math.min(1, (now - start) / duration);
+        const eased = 1 - Math.pow(1 - t, 3);
+        el.textContent = Math.round(eased * target);
+        if (t < 1) requestAnimationFrame(tick);
+        else el.textContent = target;
+      }
+      requestAnimationFrame(tick);
+    }, delay);
+  }
+
+  function triggerScreen2Animations() {
+    document.querySelectorAll('#screen2 .pillar').forEach(el => el.classList.add('in'));
+
+    const wxItems = document.querySelectorAll('#screen2 .wuxing-item');
+    wxItems.forEach((item, i) => {
+      item.classList.add('in');
+      const fill = item.querySelector('.wx-fill');
+      const num = item.querySelector('.wx-num');
+      const targetWidth = fill.dataset.target;
+      const targetNum = parseInt(num.dataset.num);
+      setTimeout(() => { fill.style.width = targetWidth + '%'; }, 700 + i * 100);
+      animateNumber(num, targetNum, 1200, 700 + i * 100);
+    });
+
+    document.querySelector('#screen2 .theme-card').classList.add('in');
+  }
+
+  function resetScreen2Animations() {
+    document.querySelectorAll('#screen2 .pillar').forEach(el => el.classList.remove('in'));
+    document.querySelectorAll('#screen2 .wuxing-item').forEach(el => el.classList.remove('in'));
+    document.querySelectorAll('#screen2 .wx-fill').forEach(el => el.style.width = '0');
+    document.querySelectorAll('#screen2 .wx-num').forEach(el => el.textContent = '0');
+    document.querySelector('#screen2 .theme-card').classList.remove('in');
+  }
+
+  /* ============ 真实排盘核心 ============ */
+
+  const STEM_TO_ELEMENT = {
+    '甲': 'wood', '乙': 'wood',
+    '丙': 'fire', '丁': 'fire',
+    '戊': 'earth', '己': 'earth',
+    '庚': 'metal', '辛': 'metal',
+    '壬': 'water', '癸': 'water'
+  };
+
+  const BRANCH_TO_HIDDEN = {
+    '子': [['water', 1.0]],
+    '丑': [['earth', 0.6], ['water', 0.3], ['metal', 0.1]],
+    '寅': [['wood', 0.6], ['fire', 0.3], ['earth', 0.1]],
+    '卯': [['wood', 1.0]],
+    '辰': [['earth', 0.6], ['wood', 0.3], ['water', 0.1]],
+    '巳': [['fire', 0.6], ['earth', 0.3], ['metal', 0.1]],
+    '午': [['fire', 0.7], ['earth', 0.3]],
+    '未': [['earth', 0.6], ['fire', 0.3], ['wood', 0.1]],
+    '申': [['metal', 0.6], ['water', 0.3], ['earth', 0.1]],
+    '酉': [['metal', 1.0]],
+    '戌': [['earth', 0.6], ['metal', 0.3], ['fire', 0.1]],
+    '亥': [['water', 0.7], ['wood', 0.3]]
+  };
+
+  const ELEMENT_CN = { wood: '木', fire: '火', earth: '土', metal: '金', water: '水' };
+
+  const FOCUS_TO_ELEMENT = {
+    '财富': 'metal',
+    '爱情': 'water',
+    '健康': 'wood',
+    '事业': 'fire',
+    '人缘': 'earth',
+    '情绪稳定': 'earth'
+  };
+
+  const THEME_NAME = {
+    metal: '金水调频 · 财富美甲',
+    wood: '木气生发 · 健康美甲',
+    water: '水润情缘 · 桃花美甲',
+    fire: '火耀名望 · 事业美甲',
+    earth: '土厚载物 · 安稳美甲'
+  };
+
+  function calcBaZi(year, month, day, hour, minute) {
+    if (typeof Solar === 'undefined') {
+      console.error('lunar-javascript 库未加载,请检查网络');
+      alert('排盘库加载失败,请检查网络后刷新页面');
+      return null;
+    }
+    try {
+      const solar = Solar.fromYmdHms(year, month, day, hour, minute, 0);
+      const lunar = solar.getLunar();
+      const eightChar = lunar.getEightChar();
+
+      const dayStem = eightChar.getDayGan();
+      const dayBranch = eightChar.getDayZhi();
+      const yearStem = eightChar.getYearGan();
+      const yearBranch = eightChar.getYearZhi();
+      const monthStem = eightChar.getMonthGan();
+      const monthBranch = eightChar.getMonthZhi();
+      const hourStem = eightChar.getTimeGan();
+      const hourBranch = eightChar.getTimeZhi();
+
+      const weights = { wood: 0, fire: 0, earth: 0, metal: 0, water: 0 };
+      [yearStem, monthStem, dayStem, hourStem].forEach(g => {
+        weights[STEM_TO_ELEMENT[g]] += 1.0;
+      });
+      [yearBranch, monthBranch, dayBranch, hourBranch].forEach(z => {
+        const hidden = BRANCH_TO_HIDDEN[z] || [];
+        hidden.forEach(([el, w]) => {
+          weights[el] += w;
+        });
+      });
+
+      const today = Solar.fromDate(new Date()).getLunar();
+      const currentMonth = today.getMonthInGanZhi();
+
+      return {
+        year: yearStem + yearBranch,
+        month: monthStem + monthBranch,
+        day: dayStem + dayBranch,
+        hour: hourStem + hourBranch,
+        dayMaster: dayStem,
+        dayMasterElement: STEM_TO_ELEMENT[dayStem],
+        weights,
+        currentFlow: currentMonth
+      };
+    } catch (err) {
+      console.error('排盘计算出错:', err);
+      return null;
+    }
+  }
+
+  function normalizeWeights(weights) {
+    const max = Math.max(...Object.values(weights));
+    if (max === 0) return weights;
+    const out = {};
+    for (const k in weights) {
+      out[k] = Math.max(1, Math.round((weights[k] / max) * 10));
+    }
+    return out;
+  }
+
+  function renderBaZi(result) {
+    if (!result) return;
+    const setPillar = (id, text) => {
+      const el = document.getElementById(id);
+      el.innerHTML = '';
+      [...text].forEach(c => {
+        const span = document.createElement('span');
+        span.className = 'char';
+        span.textContent = c;
+        el.appendChild(span);
+      });
+    };
+    setPillar('pYear', result.year);
+    setPillar('pMonth', result.month);
+    setPillar('pDay', result.day);
+    setPillar('pHour', result.hour);
+
+    const elName = ELEMENT_CN[result.dayMasterElement];
+    document.getElementById('dmChar').textContent = result.dayMaster + elName;
+    document.getElementById('dmFlow').textContent = result.currentFlow;
+
+    const norm = normalizeWeights(result.weights);
+    document.querySelectorAll('.wuxing-item').forEach(item => {
+      const wx = item.dataset.wx;
+      const num = norm[wx];
+      const fill = item.querySelector('.wx-fill');
+      const numEl = item.querySelector('.wx-num');
+      fill.dataset.target = num * 10;
+      numEl.dataset.num = num;
+    });
+
+    const focus = window.userFocus || '财富';
+    const focusElement = FOCUS_TO_ELEMENT[focus] || 'metal';
+    document.getElementById('themeName').textContent = THEME_NAME[focusElement];
+
+    const supportElement = focusElement;
+    document.getElementById('themeDesc').textContent =
+      `你的日主为${result.dayMaster}${elName},本次设计以${ELEMENT_CN[supportElement]}为主调和能量,用颜色、线条和材质做轻量增强,助你${focus}通达。`;
+
+    window.baziResult = result;
+  }
+
+  function readInputs() {
+    const year = dateState.year;
+    const month = dateState.month;
+    const day = dateState.day;
+    const hour = timeState.hour;
+    const minute = timeState.minute;
+    const city = document.getElementById('cityValue').textContent;
+
+    const focusEl = document.querySelector('.chip.selected');
+    const focus = focusEl ? focusEl.textContent : '财富';
+    window.userFocus = focus;
+
+    const nailShape = document.getElementById('selNailShape').value;
+    const decorLevel = document.getElementById('selDecorLevel').value;
+    const texture = document.getElementById('selTexture').value;
+    window.userNailShape = nailShape;
+    window.userDecorLevel = decorLevel;
+    window.userTexture = texture;
+
+    return { year, month, day, hour, minute, city, focus, nailShape, decorLevel, texture };
+  }
+
+  /* ============ 第三屏数据表 ============ */
+
+  const SOLUTION_TABLE = {
+    metal: {
+      title: '金水调频 · 财富美甲',
+      en: 'Wealth · Mirror Chrome × Aurora Shimmer',
+      keywords: ['#银白', '#香槟金', '#镜面铬粉', '#月相', '#蓝紫偏光'],
+      recipe: { 主色: '银白 · 香槟金', 辅色: '冰透蓝 · 蓝紫', 材质: '铬粉 + 偏光', 点缀: '月相 · 金属线' },
+      occasion: '商务 · 重要签约',
+      searchTerms: ['银白美甲', '镜面铬粉', '月相美甲', '蓝紫偏光', '香槟金法式', '金属线条美甲'],
+      authors: [
+        { name: '@小璐_Nail', likes: '2.3w' },
+        { name: '@美甲师Yuki', likes: '1.8w' },
+        { name: '@nail_mood', likes: '8642' },
+        { name: '@云端美甲', likes: '5.1w' },
+        { name: '@法式小姐姐', likes: '3.2w' },
+        { name: '@miumiu甲', likes: '9824' }
+      ]
+    },
+    water: {
+      title: '水润情缘 · 桃花美甲',
+      en: 'Romance · Aqua Glow × Pearl Drift',
+      keywords: ['#冰透蓝', '#珠光白', '#水波纹', '#贝壳片', '#流沙'],
+      recipe: { 主色: '冰透蓝 · 珠光白', 辅色: '雾粉 · 浅紫', 材质: '水光封层 + 流沙', 点缀: '贝壳片 · 水波纹' },
+      occasion: '约会 · 闺蜜聚会',
+      searchTerms: ['冰透美甲', '珠光白美甲', '水波纹美甲', '贝壳片美甲', '流沙美甲', '雾粉美甲'],
+      authors: [
+        { name: '@海洋色甲', likes: '3.6w' },
+        { name: '@珠光小姐', likes: '1.4w' },
+        { name: '@nail_drift', likes: '7821' },
+        { name: '@贝壳工作室', likes: '4.5w' },
+        { name: '@慢慢美甲', likes: '2.1w' },
+        { name: '@雾粉控', likes: '6532' }
+      ]
+    },
+    wood: {
+      title: '木气生发 · 健康美甲',
+      en: 'Vitality · Forest Mist × Jade Glow',
+      keywords: ['#竹青', '#雾绿', '#玉色', '#叶脉', '#树纹'],
+      recipe: { 主色: '竹青 · 雾绿', 辅色: '米白 · 浅黄', 材质: '哑光封层 + 玉粉', 点缀: '叶脉 · 树纹' },
+      occasion: '出行 · 户外',
+      searchTerms: ['竹青美甲', '森系美甲', '叶脉美甲', '玉色美甲', '雾绿美甲', '抹茶美甲'],
+      authors: [
+        { name: '@森林系小姐', likes: '2.8w' },
+        { name: '@nail_jade', likes: '1.6w' },
+        { name: '@叶脉控', likes: '5421' },
+        { name: '@抹茶工作室', likes: '3.9w' },
+        { name: '@青色研究', likes: '1.7w' },
+        { name: '@小苔美甲', likes: '8214' }
+      ]
+    },
+    fire: {
+      title: '火耀名望 · 事业美甲',
+      en: 'Glory · Crimson Aura × Gold Flame',
+      keywords: ['#暖红', '#焰金', '#朱砂', '#火焰', '#金箔'],
+      recipe: { 主色: '暖红 · 焰金', 辅色: '橘粉 · 米金', 材质: '镜面 + 金箔', 点缀: '火焰 · 朱砂点' },
+      occasion: '汇报 · 公开演讲',
+      searchTerms: ['暖红美甲', '金箔美甲', '朱砂美甲', '焰金美甲', '镜面红美甲', '橘金美甲'],
+      authors: [
+        { name: '@红色力量', likes: '4.2w' },
+        { name: '@金箔美学', likes: '2.5w' },
+        { name: '@nail_flame', likes: '9214' },
+        { name: '@朱砂研究', likes: '3.1w' },
+        { name: '@镜面工坊', likes: '1.9w' },
+        { name: '@橘金小姐', likes: '7325' }
+      ]
+    },
+    earth: {
+      title: '土厚载物 · 安稳美甲',
+      en: 'Stability · Earthy Warm × Cocoa Velvet',
+      keywords: ['#奶茶', '#暖棕', '#奶咖', '#裸色', '#磨砂'],
+      recipe: { 主色: '奶茶 · 暖棕', 辅色: '奶咖 · 裸粉', 材质: '磨砂 + 雾面', 点缀: '细金线 · 圆点' },
+      occasion: '日常 · 长时间佩戴',
+      searchTerms: ['奶茶色美甲', '暖棕美甲', '奶咖美甲', '裸色美甲', '磨砂美甲', '焦糖美甲'],
+      authors: [
+        { name: '@奶茶控', likes: '5.8w' },
+        { name: '@nude_nail', likes: '3.4w' },
+        { name: '@磨砂研究', likes: '1.2w' },
+        { name: '@焦糖小姐', likes: '4.1w' },
+        { name: '@温柔感', likes: '2.7w' },
+        { name: '@日常美甲', likes: '6841' }
+      ]
+    }
+  };
+
+  const TEXTURE_KEYWORD = {
+    '水光透亮封层': '水光',
+    '哑光雾面': '哑光',
+    '金属镜面': '镜面',
+    '磨砂质感': '磨砂'
+  };
+
+  const DECOR_KEYWORD = {
+    '精致点缀': '精致',
+    '素雅极简': '极简',
+    '华丽繁复': '华丽'
+  };
+
+  function buildSearchTerm(coreKeyword, slot) {
+    const shape = window.userNailShape || '';
+    const decor = DECOR_KEYWORD[window.userDecorLevel] || '';
+    const texture = TEXTURE_KEYWORD[window.userTexture] || '';
+    const modifierStrategies = [shape, texture, decor, shape, texture, ''];
+    const modifier = modifierStrategies[slot % 6] || '';
+    return modifier ? `${coreKeyword} ${modifier}` : coreKeyword;
+  }
+
+  const DAY_MASTER_TRAITS = {
+    '甲': { trait: '甲木如参天大树,主直率坚定', weak: '过盛则刚愎,衰则缺乏主见' },
+    '乙': { trait: '乙木如花草藤蔓,主柔韧灵动', weak: '过盛则散漫,衰则畏缩' },
+    '丙': { trait: '丙火如太阳,主热情外放', weak: '过盛则急躁,衰则忧郁' },
+    '丁': { trait: '丁火如烛灯,主敏锐细腻', weak: '过盛则多疑,衰则易倦' },
+    '戊': { trait: '戊土如山岳,主沉稳厚重', weak: '过盛则固执,衰则懒散' },
+    '己': { trait: '己土如田园,主包容温和', weak: '过盛则犹豫,衰则没主张' },
+    '庚': { trait: '庚金如刀剑,主刚强果断', weak: '过盛则锋利伤人,衰则优柔' },
+    '辛': { trait: '辛金如珠玉,主秀气敏感', weak: '过盛则挑剔,衰则脆弱' },
+    '壬': { trait: '壬水如江海,主智慧流动', weak: '过盛则浮躁,衰则停滞' },
+    '癸': { trait: '癸水如细雨,主柔静含蓄', weak: '过盛则忧思,衰则无力' }
+  };
+
+  const ENERGY_TIPS = {
+    '甲': [
+      { icon: '☘', name: '清晨亲近绿植', desc: '甲木旺需向阳,公园散步或阳台养植物补木气' },
+      { icon: '⏳', name: '决策直接果断', desc: '木主仁直,纠结时听第一直觉往往最准' },
+      { icon: '☕', name: '少酸多甘味', desc: '酸味伤肝,本月以小米、南瓜、山药养脾胃' },
+      { icon: '✦', name: '不与人硬碰硬', desc: '木过刚易折,职场中柔软沟通比强硬有效' },
+      { icon: '⌘', name: '宜青绿色穿搭', desc: '深绿、墨绿、青色与你气场最合' }
+    ],
+    '乙': [
+      { icon: '🌿', name: '亲近花草', desc: '乙木如花,常买鲜花布置家中可补元气' },
+      { icon: '⏳', name: '别过度迁就', desc: '乙木易随风,关键时刻要敢于说"不"' },
+      { icon: '☕', name: '多饮花茶', desc: '玫瑰、菊花、薄荷茶都能助你舒展心绪' },
+      { icon: '✦', name: '远离嘈杂', desc: '乙木怕风,人多吵闹处易耗神,需多独处' },
+      { icon: '⌘', name: '宜浅绿米白', desc: '柔和的绿色和象牙白最衬你的气质' }
+    ],
+    '丙': [
+      { icon: '☀', name: '每日晨光 15 分钟', desc: '补丙火本源,清晨 7-9 点接受自然光' },
+      { icon: '⏳', name: '决策放慢一拍', desc: '丙火急,重要决定多等 24 小时再下结论' },
+      { icon: '♨', name: '温水代替冰饮', desc: '冰饮耗火,本月饮品温热为佳' },
+      { icon: '✦', name: '情绪化解小练习', desc: '焦躁时深呼吸 7 次,看指尖月相默念静而后动' },
+      { icon: '⌘', name: '忌穿大红大紫', desc: '本月衣装宜白银浅蓝,与美甲协调' }
+    ],
+    '丁': [
+      { icon: '🕯', name: '晚间点一盏暖灯', desc: '丁火主夜,卧室暖光助眠,不宜冷白光' },
+      { icon: '⏳', name: '别钻牛角尖', desc: '丁火细腻易多想,纠结时换环境散步十分钟' },
+      { icon: '♨', name: '少吃生冷', desc: '本月脾胃易弱,温补食物如红枣姜茶有益' },
+      { icon: '✦', name: '保留独处时间', desc: '每天留 30 分钟自己安静读书或冥想' },
+      { icon: '⌘', name: '宜暖色穿搭', desc: '米色、奶咖、暖灰让你气场更稳' }
+    ],
+    '戊': [
+      { icon: '⛰', name: '每周户外一次', desc: '戊土厚重,多接触山地田园补元气' },
+      { icon: '⏳', name: '别太固执己见', desc: '戊土稳但易僵,本月多听别人意见' },
+      { icon: '🍠', name: '吃根茎类蔬菜', desc: '土豆、红薯、山药、莲藕养脾胃' },
+      { icon: '✦', name: '运动出汗', desc: '土需流通,每周 2 次中等强度运动' },
+      { icon: '⌘', name: '宜大地色系', desc: '焦糖、奶茶、卡其与你气场契合' }
+    ],
+    '己': [
+      { icon: '🌾', name: '保持环境整洁', desc: '己土主细节,家中桌面整齐心境也会跟着稳' },
+      { icon: '⏳', name: '别揽太多事', desc: '己土包容易过载,学会拒绝是本月功课' },
+      { icon: '🍵', name: '多喝粥汤', desc: '小米粥、银耳羹温润脾胃,助消化' },
+      { icon: '✦', name: '小事先决定', desc: '己土爱犹豫,从今天穿什么这种小事练习果断' },
+      { icon: '⌘', name: '宜米色奶咖', desc: '柔和的暖色衬你的温和气质' }
+    ],
+    '庚': [
+      { icon: '⚔', name: '运动消耗多余金气', desc: '庚金主动,跑步拳击搏击都适合本月' },
+      { icon: '⏳', name: '语气放柔三分', desc: '庚金锋利易伤人,本月说话前停 3 秒' },
+      { icon: '🍯', name: '多吃白色食物', desc: '梨、银耳、百合润肺,助金气清和' },
+      { icon: '✦', name: '别太较真', desc: '庚金重原则,本月学会"差不多就行"' },
+      { icon: '⌘', name: '宜银白冷灰', desc: '银白、冷灰、月光色提升金气清贵感' }
+    ],
+    '辛': [
+      { icon: '💎', name: '佩戴小件珠宝', desc: '辛金主精致,银饰、珍珠都能加持气场' },
+      { icon: '⏳', name: '别太挑剔自己', desc: '辛金敏感易自责,允许自己有缺点' },
+      { icon: '🍐', name: '清润饮食', desc: '梨水、莲子羹、白萝卜汤养肺金' },
+      { icon: '✦', name: '远离粗糙环境', desc: '辛金喜净,办公桌脏乱会让你状态变差' },
+      { icon: '⌘', name: '宜珍珠白银粉', desc: '细腻光泽的浅色最衬你' }
+    ],
+    '壬': [
+      { icon: '🌊', name: '每日近水十分钟', desc: '壬水主流动,泡澡、看河、喝足水都补元气' },
+      { icon: '⏳', name: '思考别太发散', desc: '壬水多智但易跑偏,做事写下三件事强制聚焦' },
+      { icon: '🐟', name: '多吃黑色食物', desc: '黑豆、黑芝麻、海带补肾水' },
+      { icon: '✦', name: '保留睡眠节律', desc: '水主夜,熬夜最伤壬水,11 点前入睡' },
+      { icon: '⌘', name: '宜深蓝海洋色', desc: '深蓝、墨蓝、靛色让你气场最稳' }
+    ],
+    '癸': [
+      { icon: '☔', name: '雨天别躲在家', desc: '癸水如细雨,雨中散步反而能补元气' },
+      { icon: '⏳', name: '别想太多', desc: '癸水细腻易忧思,焦虑时写下来比闷在心里好' },
+      { icon: '🥛', name: '温润饮品', desc: '温牛奶、桂圆红枣茶安神助眠' },
+      { icon: '✦', name: '别一个人扛', desc: '癸水易自我消耗,有事一定要找朋友说' },
+      { icon: '⌘', name: '宜浅蓝灰紫', desc: '柔和的冷色调与你的气质共振' }
+    ]
+  };
+
+  const MONTH_BRANCH_MAIN = {
+    '寅': 'wood', '卯': 'wood',
+    '巳': 'fire', '午': 'fire',
+    '辰': 'earth', '未': 'earth', '戌': 'earth', '丑': 'earth',
+    '申': 'metal', '酉': 'metal',
+    '亥': 'water', '子': 'water'
+  };
+
+  function describeMonthEffect(dayElement, monthElement) {
+    const elName = ELEMENT_CN[dayElement];
+    const monthName = ELEMENT_CN[monthElement];
+
+    if (dayElement === monthElement) {
+      return `本月${monthName}气与你日主同气,能量饱满但易过盛,需注意收敛。`;
+    }
+    const relation = getRelation(monthElement, dayElement);
+    const tips = {
+      '生': `本月${monthName}生${elName},是滋养你的吉月,适合学习、积累、稳步推进。`,
+      '泄': `本月你的能量被${monthName}泄秀,容易付出多收获少,做事要量力。`,
+      '克': `本月${monthName}克${elName},压力较大,易感疲惫犹豫,需主动调养。`,
+      '助': `本月你克${monthName}得财,行动有所得,但勿因急于求成而失分寸。`
+    };
+    return tips[relation] + '以下生活方式可与美甲呼应,稳住你的能量场。';
+  }
+
+  function getRelation(from, to) {
+    const generates = { wood: 'fire', fire: 'earth', earth: 'metal', metal: 'water', water: 'wood' };
+    const overcomes = { wood: 'earth', earth: 'water', water: 'fire', fire: 'metal', metal: 'wood' };
+    if (generates[from] === to) return '生';
+    if (generates[to] === from) return '泄';
+    if (overcomes[from] === to) return '克';
+    if (overcomes[to] === from) return '助';
+    return '生';
+  }
+
+  function describeRecipeReason(dayMaster, dayElement, monthBranch, monthElement, focusElement) {
+    const trait = DAY_MASTER_TRAITS[dayMaster];
+    const supportName = ELEMENT_CN[focusElement];
+    const dayName = dayMaster + ELEMENT_CN[dayElement];
+    const monthName = monthBranch + '月';
+
+    return `你的<strong>${dayName}</strong>${trait.trait},本月正逢<strong>${monthName}</strong>(${ELEMENT_CN[monthElement]}气当令),需借<strong>${supportName}</strong>调和能量。中指为视觉焦点,以核心材质聚焦${supportName}气,作为你的能量入口;两侧辅色呼应当月气场,做轻量增强不喧宾夺主。`;
+  }
+
+  function calcBestDay(result) {
+    if (typeof Solar === 'undefined') return '近日宜行';
+    try {
+      const generatesMe = { wood: 'water', fire: 'wood', earth: 'fire', metal: 'earth', water: 'metal' };
+      const targetElement = generatesMe[result.dayMasterElement];
+
+      const now = new Date();
+      for (let i = 1; i <= 30; i++) {
+        const d = new Date(now.getTime() + i * 86400000);
+        const s = Solar.fromDate(d);
+        const lunar = s.getLunar();
+        const dayGan = lunar.getDayGan();
+        if (STEM_TO_ELEMENT[dayGan] === targetElement) {
+          const dayGz = lunar.getDayInGanZhi();
+          const m = d.getMonth() + 1;
+          const dd = d.getDate();
+          return `${dayGz}日 · ${m}月${dd}日`;
+        }
+      }
+      return '近 30 日内皆宜';
+    } catch (err) {
+      return '近日宜行';
+    }
+  }
+
+  function renderScreen3(result, focus) {
+    if (!result) return;
+    const focusElement = FOCUS_TO_ELEMENT[focus] || 'metal';
+    const sol = SOLUTION_TABLE[focusElement];
+
+    document.getElementById('heroTitle').textContent = sol.title;
+    document.getElementById('heroEn').textContent = sol.en;
+    const kwEl = document.getElementById('heroKeywords');
+    kwEl.innerHTML = sol.keywords.map(k => `<span class="kw">${k}</span>`).join('');
+
+    const fullSearch = buildFullSearch(sol.title.split(' · ')[0]);
+    const moreBtn = document.getElementById('inspMoreBtn');
+    moreBtn.onclick = () => openXhsSearch(fullSearch);
+
+    const count = 200 + Math.floor(Math.random() * 300);
+    document.getElementById('inspCount').textContent = `${count} 款`;
+    document.getElementById('inspMoreCount').textContent = `${count} 款`;
+
+    const monthBranch = result.month.charAt(1);
+    const monthElement = MONTH_BRANCH_MAIN[monthBranch] || 'water';
+    document.getElementById('reasonText').innerHTML =
+      describeRecipeReason(result.dayMaster, result.dayMasterElement, monthBranch, monthElement, focusElement);
+
+    const cfgGrid = document.getElementById('recipeGrid');
+    cfgGrid.innerHTML = Object.entries(sol.recipe).map(([k, v]) => `
+      <div class="recipe-item">
+        <div class="recipe-label">${k}</div>
+        <div class="recipe-value">${v}</div>
+      </div>
+    `).join('');
+
+    document.getElementById('energyMonthBadge').textContent = result.month + '月';
+
+    const cnMonths = ['正月','二月','三月','四月','五月','六月','七月','八月','九月','十月','冬月','腊月'];
+    const today = new Date();
+    const cnMonthName = cnMonths[today.getMonth()] || '本月';
+    document.getElementById('energyTitle').textContent =
+      `${result.dayMaster}${ELEMENT_CN[result.dayMasterElement]} · ${cnMonthName}调养`;
+
+    document.getElementById('energyText').textContent =
+      describeMonthEffect(result.dayMasterElement, monthElement);
+
+    const tips = ENERGY_TIPS[result.dayMaster] || ENERGY_TIPS['丙'];
+    const listEl = document.getElementById('energyList');
+    listEl.innerHTML = tips.map(t => `
+      <div class="energy-item">
+        <div class="energy-icon">${t.icon}</div>
+        <div class="energy-body">
+          <div class="energy-name">${t.name}</div>
+          <div class="energy-desc">${t.desc}</div>
+        </div>
+      </div>
+    `).join('');
+
+    document.getElementById('bestDay').textContent = calcBestDay(result);
+    document.getElementById('bestOccasion').textContent = sol.occasion;
+  }
+
+  function buildFullSearch(coreKeyword) {
+    const parts = [coreKeyword];
+    if (window.userNailShape) parts.push(window.userNailShape);
+    if (window.userTexture && TEXTURE_KEYWORD[window.userTexture]) {
+      parts.push(TEXTURE_KEYWORD[window.userTexture]);
+    }
+    return parts.join(' ');
+  }
+
+  /* ============ 第三屏数据表 END ============ */
+
+  function goScreen2() {
+    const inputs = readInputs();
+    const bazi = calcBaZi(inputs.year, inputs.month, inputs.day, inputs.hour, inputs.minute);
+    if (bazi) {
+      renderBaZi(bazi);
+    }
+
+    document.getElementById('screen1').classList.remove('active');
+    const s2 = document.getElementById('screen2');
+    s2.classList.add('active', 'fade-in');
+    document.getElementById('dot1').classList.remove('active');
+    document.getElementById('dot2').classList.add('active');
+    document.getElementById('brandStep').textContent = '02 / 03';
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    resetScreen2Animations();
+    setTimeout(triggerScreen2Animations, 50);
+  }
+
+  function goScreen1() {
+    document.getElementById('screen2').classList.remove('active');
+    document.getElementById('screen3').classList.remove('active');
+    document.getElementById('screen1').classList.add('active');
+    document.getElementById('dot2').classList.remove('active');
+    document.getElementById('dot3').classList.remove('active');
+    document.getElementById('dot1').classList.add('active');
+    document.getElementById('brandStep').textContent = '01 / 03';
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  /* ========== 屏 3 ========== */
+  function goScreen3() {
+    const loading = document.getElementById('loadingOverlay');
+    loading.classList.add('show');
+
+    if (window.baziResult) {
+      renderScreen3(window.baziResult, window.userFocus || '财富');
+    }
+
+    setTimeout(() => {
+      document.getElementById('screen2').classList.remove('active');
+      const s3 = document.getElementById('screen3');
+      s3.classList.add('active', 'fade-in');
+      document.getElementById('dot2').classList.remove('active');
+      document.getElementById('dot3').classList.add('active');
+      document.getElementById('brandStep').textContent = '03 / 03';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+
+      resetScreen3Animations();
+      setTimeout(triggerScreen3Animations, 50);
+
+      loading.classList.remove('show');
+    }, 1600);
+  }
+
+  function goScreen2FromResult() {
+    document.getElementById('screen3').classList.remove('active');
+    document.getElementById('screen2').classList.add('active');
+    document.getElementById('dot3').classList.remove('active');
+    document.getElementById('dot2').classList.add('active');
+    document.getElementById('brandStep').textContent = '02 / 03';
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function triggerScreen3Animations() {
+    document.getElementById('nailHero').classList.add('in');
+    document.getElementById('inspirationCard').classList.add('in');
+    document.getElementById('rarityCard').classList.add('in');
+    document.getElementById('reasonCard').classList.add('in');
+    document.getElementById('energyCard').classList.add('in');
+    document.getElementById('luckyCard').classList.add('in');
+    document.getElementById('btnSaveCard').classList.add('in');
+    const sc = document.getElementById('storeCard');
+    if (sc && sc.classList.contains('show')) sc.classList.add('in');
+
+    setTimeout(() => {
+      document.getElementById('rarityFill').classList.add('in');
+      document.getElementById('rarityMarker').classList.add('in');
+    }, 1300);
+  }
+
+  function resetScreen3Animations() {
+    ['nailHero', 'inspirationCard', 'rarityCard', 'reasonCard', 'energyCard', 'luckyCard', 'btnSaveCard', 'storeCard'].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.classList.remove('in');
+    });
+    document.getElementById('rarityFill').classList.remove('in');
+    document.getElementById('rarityMarker').classList.remove('in');
+  }
+
+  /* ============ 客人模式（?store=xxx 显示店铺卡）============ */
+  (function initStoreCard() {
+    const params = new URLSearchParams(location.search);
+    const store = (params.get('store') || '').toLowerCase();
+    if (store === 'somalinga' || store === 'amber') {
+      const card = document.getElementById('storeCard');
+      if (card) card.classList.add('show');
+    }
+  })();
+
+  function copyWechat() {
+    const wechat = 'somalinga123';
+    const showToast = () => {
+      const toast = document.getElementById('copyToast');
+      if (!toast) return;
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 2400);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(wechat).then(showToast).catch(() => fallbackCopy(wechat, showToast));
+    } else {
+      fallbackCopy(wechat, showToast);
+    }
+  }
+
+  function fallbackCopy(text, cb) {
+    try {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+      cb && cb();
+    } catch (e) {
+      alert('请手动复制微信号：' + text);
+    }
+  }
+
+  function openXhsSearch(keyword) {
+    const encoded = encodeURIComponent(keyword);
+    // H5 搜索页:type=51 表示综合搜索(笔记+用户+商品),source 标记来源
+    const webUrl = `https://www.xiaohongshu.com/search_result?keyword=${encoded}&source=web_search_result_notes`;
+    // 小红书 App deep link
+    const appUrl = `xhsdiscover://search/result?keyword=${encoded}&type=51`;
+
+    const ua = navigator.userAgent;
+    const isMobile = /iPhone|iPad|iPod|Android/i.test(ua);
+
+    if (!isMobile) {
+      // 桌面:直接开新标签到 H5
+      window.open(webUrl, '_blank');
+      return;
+    }
+
+    // 移动端:先尝试唤起 App,1.4s 内若页面没切走说明没装,降级到 H5
+    let didHide = false;
+    const onHide = () => {
+      if (document.hidden) didHide = true;
+    };
+    document.addEventListener('visibilitychange', onHide);
+
+    // iOS 用 location.href,Android 部分浏览器同样支持
+    const startedAt = Date.now();
+    window.location.href = appUrl;
+
+    setTimeout(() => {
+      document.removeEventListener('visibilitychange', onHide);
+      // 若已切到 App(页面隐藏过)或离开时间已超过阈值,则不再降级
+      if (didHide || Date.now() - startedAt > 2000) return;
+      // 没装 App,降级到 H5
+      window.location.href = webUrl;
+    }, 1400);
+  }
+
+  /* ============ 保存为图片 ============ */
+  function fillDestinyCard() {
+    const result = window.baziResult;
+    if (!result) return false;
+
+    const focus = window.userFocus || '财富';
+    const focusElement = FOCUS_TO_ELEMENT[focus] || 'metal';
+    const sol = SOLUTION_TABLE[focusElement];
+
+    const city = document.getElementById('cityValue').textContent;
+    const dateStr = `${dateState.month}${pad(dateState.day)}`;
+    document.getElementById('dcThemeNo').textContent = `No.${dateStr} · ${city}`;
+
+    document.getElementById('dcThemeTitle').textContent = sol.title;
+    document.getElementById('dcThemeEn').textContent = sol.en;
+    document.getElementById('dcKeywords').innerHTML =
+      sol.keywords.map(k => `<span class="dc-kw">${k}</span>`).join('');
+
+    const pillars = [
+      { label: '年柱', value: result.year },
+      { label: '月柱', value: result.month },
+      { label: '日柱', value: result.day },
+      { label: '时柱', value: result.hour }
+    ];
+    document.getElementById('dcPillars').innerHTML = pillars.map(p => `
+      <div class="dc-pillar">
+        <div class="dc-pillar-label">${p.label}</div>
+        <div class="dc-pillar-value">${p.value}</div>
+      </div>
+    `).join('');
+
+    document.getElementById('dcDayMaster').textContent =
+      result.dayMaster + ELEMENT_CN[result.dayMasterElement];
+    document.getElementById('dcFlowMonth').textContent = result.currentFlow;
+
+    const monthBranch = result.month.charAt(1);
+    const monthElement = MONTH_BRANCH_MAIN[monthBranch] || 'water';
+    document.getElementById('dcReasonText').innerHTML =
+      describeRecipeReason(result.dayMaster, result.dayMasterElement, monthBranch, monthElement, focusElement);
+
+    document.getElementById('dcRecipeGrid').innerHTML =
+      Object.entries(sol.recipe).map(([k, v]) => `
+        <div class="dc-recipe-item">
+          <div class="dc-recipe-label">${k}</div>
+          <div class="dc-recipe-value">${v}</div>
+        </div>
+      `).join('');
+
+    document.getElementById('dcEnergyBadge').textContent = result.month + '月';
+    const cnMonths = ['正月','二月','三月','四月','五月','六月','七月','八月','九月','十月','冬月','腊月'];
+    const today = new Date();
+    document.getElementById('dcEnergyTitle').textContent =
+      `${result.dayMaster}${ELEMENT_CN[result.dayMasterElement]} · ${cnMonths[today.getMonth()] || '本月'}调养`;
+    document.getElementById('dcEnergyText').textContent =
+      describeMonthEffect(result.dayMasterElement, monthElement);
+
+    const tips = ENERGY_TIPS[result.dayMaster] || ENERGY_TIPS['丙'];
+    document.getElementById('dcTips').innerHTML = tips.map(t => `
+      <div class="dc-tip">
+        <div class="dc-tip-icon">${t.icon}</div>
+        <div>
+          <div class="dc-tip-name">${t.name}</div>
+          <div class="dc-tip-desc">${t.desc}</div>
+        </div>
+      </div>
+    `).join('');
+
+    const ymd = `${today.getFullYear()}.${pad(today.getMonth() + 1)}.${pad(today.getDate())}`;
+    document.getElementById('dcFooterDate').textContent = ymd;
+
+    return true;
+  }
+
+  async function saveAsImage() {
+    if (typeof html2canvas === 'undefined') {
+      alert('图片生成库未加载,请检查网络后重试');
+      return;
+    }
+
+    const toast = document.getElementById('saveToast');
+    const toastText = document.getElementById('saveToastText');
+    toastText.textContent = '正在生成命运卡...';
+    toast.classList.add('show');
+
+    if (!fillDestinyCard()) {
+      toast.classList.remove('show');
+      alert('数据缺失,请重新生成');
+      return;
+    }
+
+    await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
+
+    try {
+      const card = document.getElementById('destinyCard');
+      const canvas = await html2canvas(card, {
+        scale: 2,
+        backgroundColor: '#050410',
+        useCORS: true,
+        logging: false,
+        onclone: (clonedDoc) => {
+          const c = clonedDoc.getElementById('destinyCardContainer');
+          if (c) {
+            c.style.left = '0';
+            c.style.top = '0';
+            c.style.zIndex = '1';
+          }
+        }
+      });
+
+      canvas.toBlob((blob) => {
+        if (!blob) {
+          toast.classList.remove('show');
+          alert('图片生成失败');
+          return;
+        }
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        const date = new Date();
+        const stamp = `${date.getFullYear()}${pad(date.getMonth()+1)}${pad(date.getDate())}`;
+        link.href = url;
+        link.download = `Somalinga命运卡_${stamp}.png`;
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        URL.revokeObjectURL(url);
+
+        toastText.textContent = '✓ 已保存到下载';
+        setTimeout(() => toast.classList.remove('show'), 1500);
+      }, 'image/png');
+    } catch (err) {
+      console.error('保存失败:', err);
+      toast.classList.remove('show');
+      alert('图片生成失败,请重试');
+    }
+  }
+
+  /* ========== 付费 & 重新生成 ========== */
+  let regenerateCount = 0;
+  let isPaid = false;
+
+  function regenerate() {
+    if (regenerateCount >= 1 && !isPaid) {
+      openPaywall();
+      return;
+    }
+    doRegenerate();
+  }
+
+  function doRegenerate() {
+    regenerateCount++;
+    const loading = document.getElementById('loadingOverlay');
+    loading.classList.add('show');
+    setTimeout(() => {
+      resetScreen3Animations();
+      setTimeout(triggerScreen3Animations, 50);
+      loading.classList.remove('show');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }, 1400);
+  }
+
+  function openPaywall() {
+    document.getElementById('paywallOverlay').classList.add('show');
+  }
+
+  function closePaywall() {
+    document.getElementById('paywallOverlay').classList.remove('show');
+  }
+
+  function selectPlan(el, type) {
+    document.querySelectorAll('.plan').forEach(p => p.classList.remove('selected'));
+    el.classList.add('selected');
+  }
+
+  function confirmPurchase() {
+    isPaid = true;
+    closePaywall();
+    setTimeout(doRegenerate, 300);
+  }
+
+  /* ========== Picker 通用 ========== */
+  const ITEM_H = 40;
+
+  function buildWheel(wheelEl, items, currentIndex) {
+    wheelEl.innerHTML = '';
+    const padTop = document.createElement('div');
+    padTop.className = 'wheel-padding';
+    wheelEl.appendChild(padTop);
+
+    items.forEach((it, i) => {
+      const div = document.createElement('div');
+      div.className = 'wheel-item';
+      div.textContent = it;
+      div.dataset.value = it;
+      div.dataset.index = i;
+      wheelEl.appendChild(div);
+    });
+
+    const padBot = document.createElement('div');
+    padBot.className = 'wheel-padding';
+    wheelEl.appendChild(padBot);
+
+    requestAnimationFrame(() => {
+      wheelEl.scrollTop = currentIndex * ITEM_H;
+      updateActive(wheelEl);
+    });
+
+    let scrollTimer;
+    wheelEl.addEventListener('scroll', () => {
+      updateActive(wheelEl);
+      clearTimeout(scrollTimer);
+      scrollTimer = setTimeout(() => snapWheel(wheelEl), 80);
+    });
+  }
+
+  function updateActive(wheelEl) {
+    const idx = Math.round(wheelEl.scrollTop / ITEM_H);
+    wheelEl.querySelectorAll('.wheel-item').forEach((el, i) => {
+      el.classList.toggle('active', i === idx);
+    });
+  }
+
+  function snapWheel(wheelEl) {
+    const idx = Math.round(wheelEl.scrollTop / ITEM_H);
+    const target = idx * ITEM_H;
+    if (Math.abs(wheelEl.scrollTop - target) > 0.5) {
+      wheelEl.scrollTo({ top: target, behavior: 'smooth' });
+    }
+  }
+
+  function getWheelValue(wheelEl) {
+    const idx = Math.round(wheelEl.scrollTop / ITEM_H);
+    const items = wheelEl.querySelectorAll('.wheel-item');
+    return items[idx]?.dataset.value;
+  }
+
+  function pad(n) { return String(n).padStart(2, '0'); }
+
+  /* ========== 日期 ========== */
+  let dateState = { year: 1996, month: 6, day: 18 };
+
+  function daysInMonth(y, m) {
+    return new Date(y, m, 0).getDate();
+  }
+
+  function openDatePicker() {
+    const years = [];
+    for (let y = 1940; y <= 2025; y++) years.push(y);
+    const months = [];
+    for (let m = 1; m <= 12; m++) months.push(pad(m));
+
+    buildWheel(document.getElementById('yearWheel'), years, years.indexOf(dateState.year));
+    buildWheel(document.getElementById('monthWheel'), months, dateState.month - 1);
+    rebuildDayWheel();
+
+    document.getElementById('monthWheel').addEventListener('scroll', rebuildDayWheelDebounced);
+    document.getElementById('yearWheel').addEventListener('scroll', rebuildDayWheelDebounced);
+
+    document.getElementById('dateOverlay').classList.add('open');
+    document.getElementById('dateSheet').classList.add('open');
+  }
+
+  let rebuildTimer;
+  function rebuildDayWheelDebounced() {
+    clearTimeout(rebuildTimer);
+    rebuildTimer = setTimeout(rebuildDayWheel, 120);
+  }
+
+  function rebuildDayWheel() {
+    const y = parseInt(getWheelValue(document.getElementById('yearWheel')) || dateState.year);
+    const m = parseInt(getWheelValue(document.getElementById('monthWheel')) || dateState.month);
+    const max = daysInMonth(y, m);
+    const days = [];
+    for (let d = 1; d <= max; d++) days.push(pad(d));
+    const wheel = document.getElementById('dayWheel');
+    const currentDay = parseInt(getWheelValue(wheel) || dateState.day);
+    const targetDay = Math.min(currentDay, max);
+    buildWheel(wheel, days, targetDay - 1);
+  }
+
+  function closeDatePicker() {
+    document.getElementById('dateOverlay').classList.remove('open');
+    document.getElementById('dateSheet').classList.remove('open');
+  }
+
+  function confirmDate() {
+    dateState.year = parseInt(getWheelValue(document.getElementById('yearWheel')));
+    dateState.month = parseInt(getWheelValue(document.getElementById('monthWheel')));
+    dateState.day = parseInt(getWheelValue(document.getElementById('dayWheel')));
+    document.getElementById('dateValue').textContent =
+      `${dateState.year} / ${pad(dateState.month)} / ${pad(dateState.day)}`;
+    closeDatePicker();
+  }
+
+  /* ========== 时间 ========== */
+  let timeState = { hour: 14, minute: 30 };
+
+  function openTimePicker() {
+    const hours = [];
+    for (let h = 0; h < 24; h++) hours.push(pad(h));
+    const minutes = [];
+    for (let m = 0; m < 60; m++) minutes.push(pad(m));
+
+    buildWheel(document.getElementById('hourWheel'), hours, timeState.hour);
+    buildWheel(document.getElementById('minuteWheel'), minutes, timeState.minute);
+
+    document.getElementById('timeOverlay').classList.add('open');
+    document.getElementById('timeSheet').classList.add('open');
+  }
+
+  function closeTimePicker() {
+    document.getElementById('timeOverlay').classList.remove('open');
+    document.getElementById('timeSheet').classList.remove('open');
+  }
+
+  function confirmTime() {
+    timeState.hour = parseInt(getWheelValue(document.getElementById('hourWheel')));
+    timeState.minute = parseInt(getWheelValue(document.getElementById('minuteWheel')));
+    document.getElementById('timeValue').textContent =
+      `${pad(timeState.hour)} : ${pad(timeState.minute)}`;
+    closeTimePicker();
+  }
+
+  /* ========== 城市 ========== */
+  const HOT_CITIES = ['北京', '上海', '广州', '深圳', '杭州', '成都', '南京', '武汉'];
+
+  // 全国所有省/直辖市/自治区 + 主要地级市(按省份顺序展示)
+  const PROVINCES = [
+    { name: '北京', cities: ['北京'] },
+    { name: '上海', cities: ['上海'] },
+    { name: '天津', cities: ['天津'] },
+    { name: '重庆', cities: ['重庆'] },
+    { name: '河北', cities: ['石家庄', '唐山', '秦皇岛', '邯郸', '邢台', '保定', '张家口', '承德', '沧州', '廊坊', '衡水'] },
+    { name: '山西', cities: ['太原', '大同', '阳泉', '长治', '晋城', '朔州', '晋中', '运城', '忻州', '临汾', '吕梁'] },
+    { name: '辽宁', cities: ['沈阳', '大连', '鞍山', '抚顺', '本溪', '丹东', '锦州', '营口', '阜新', '辽阳', '盘锦', '铁岭', '朝阳', '葫芦岛'] },
+    { name: '吉林', cities: ['长春', '吉林', '四平', '辽源', '通化', '白山', '松原', '白城', '延边'] },
+    { name: '黑龙江', cities: ['哈尔滨', '齐齐哈尔', '鸡西', '鹤岗', '双鸭山', '大庆', '伊春', '佳木斯', '七台河', '牡丹江', '黑河', '绥化', '大兴安岭'] },
+    { name: '江苏', cities: ['南京', '无锡', '徐州', '常州', '苏州', '南通', '连云港', '淮安', '盐城', '扬州', '镇江', '泰州', '宿迁'] },
+    { name: '浙江', cities: ['杭州', '宁波', '温州', '嘉兴', '湖州', '绍兴', '金华', '衢州', '舟山', '台州', '丽水'] },
+    { name: '安徽', cities: ['合肥', '芜湖', '蚌埠', '淮南', '马鞍山', '淮北', '铜陵', '安庆', '黄山', '阜阳', '宿州', '滁州', '六安', '宣城', '池州', '亳州'] },
+    { name: '福建', cities: ['福州', '厦门', '莆田', '三明', '泉州', '漳州', '南平', '龙岩', '宁德'] },
+    { name: '江西', cities: ['南昌', '景德镇', '萍乡', '九江', '新余', '鹰潭', '赣州', '吉安', '宜春', '抚州', '上饶'] },
+    { name: '山东', cities: ['济南', '青岛', '淄博', '枣庄', '东营', '烟台', '潍坊', '济宁', '泰安', '威海', '日照', '临沂', '德州', '聊城', '滨州', '菏泽'] },
+    { name: '河南', cities: ['郑州', '开封', '洛阳', '平顶山', '安阳', '鹤壁', '新乡', '焦作', '濮阳', '许昌', '漯河', '三门峡', '南阳', '商丘', '信阳', '周口', '驻马店', '济源'] },
+    { name: '湖北', cities: ['武汉', '黄石', '十堰', '宜昌', '襄阳', '鄂州', '荆门', '孝感', '荆州', '黄冈', '咸宁', '随州', '恩施', '仙桃', '潜江', '天门'] },
+    { name: '湖南', cities: ['长沙', '株洲', '湘潭', '衡阳', '邵阳', '岳阳', '常德', '张家界', '益阳', '郴州', '永州', '怀化', '娄底', '湘西'] },
+    { name: '广东', cities: ['广州', '深圳', '珠海', '汕头', '佛山', '韶关', '湛江', '肇庆', '江门', '茂名', '惠州', '梅州', '汕尾', '河源', '阳江', '清远', '东莞', '中山', '潮州', '揭阳', '云浮'] },
+    { name: '广西', cities: ['南宁', '柳州', '桂林', '梧州', '北海', '防城港', '钦州', '贵港', '玉林', '百色', '贺州', '河池', '来宾', '崇左'] },
+    { name: '海南', cities: ['海口', '三亚', '三沙', '儋州'] },
+    { name: '四川', cities: ['成都', '自贡', '攀枝花', '泸州', '德阳', '绵阳', '广元', '遂宁', '内江', '乐山', '南充', '眉山', '宜宾', '广安', '达州', '雅安', '巴中', '资阳', '阿坝', '甘孜', '凉山'] },
+    { name: '贵州', cities: ['贵阳', '六盘水', '遵义', '安顺', '毕节', '铜仁', '黔西南', '黔东南', '黔南'] },
+    { name: '云南', cities: ['昆明', '曲靖', '玉溪', '保山', '昭通', '丽江', '普洱', '临沧', '楚雄', '红河', '文山', '西双版纳', '大理', '德宏', '怒江', '迪庆'] },
+    { name: '陕西', cities: ['西安', '铜川', '宝鸡', '咸阳', '渭南', '延安', '汉中', '榆林', '安康', '商洛'] },
+    { name: '甘肃', cities: ['兰州', '嘉峪关', '金昌', '白银', '天水', '武威', '张掖', '平凉', '酒泉', '庆阳', '定西', '陇南', '临夏', '甘南'] },
+    { name: '青海', cities: ['西宁', '海东', '海北', '黄南', '海南州', '果洛', '玉树', '海西'] },
+    { name: '内蒙古', cities: ['呼和浩特', '包头', '乌海', '赤峰', '通辽', '鄂尔多斯', '呼伦贝尔', '巴彦淖尔', '乌兰察布', '兴安盟', '锡林郭勒', '阿拉善'] },
+    { name: '宁夏', cities: ['银川', '石嘴山', '吴忠', '固原', '中卫'] },
+    { name: '新疆', cities: ['乌鲁木齐', '克拉玛依', '吐鲁番', '哈密', '昌吉', '博尔塔拉', '巴音郭楞', '阿克苏', '克孜勒苏', '喀什', '和田', '伊犁', '塔城', '阿勒泰', '石河子', '阿拉尔', '图木舒克', '五家渠'] },
+    { name: '西藏', cities: ['拉萨', '日喀则', '昌都', '林芝', '山南', '那曲', '阿里'] },
+    { name: '香港', cities: ['香港'] },
+    { name: '澳门', cities: ['澳门'] },
+    { name: '台湾', cities: ['台北', '新北', '桃园', '台中', '台南', '高雄', '基隆', '新竹', '嘉义'] },
+
+    // ===== 海外 · 亚洲 =====
+    { name: '日本', cities: ['东京', '大阪', '京都', '横滨', '名古屋', '神户', '福冈', '札幌', '冲绳'] },
+    { name: '韩国', cities: ['首尔', '釜山', '仁川', '大邱', '济州'] },
+    { name: '朝鲜', cities: ['平壤'] },
+    { name: '蒙古', cities: ['乌兰巴托'] },
+    { name: '新加坡', cities: ['新加坡'] },
+    { name: '马来西亚', cities: ['吉隆坡', '槟城', '新山', '沙巴'] },
+    { name: '泰国', cities: ['曼谷', '清迈', '普吉', '芭提雅'] },
+    { name: '越南', cities: ['河内', '胡志明市', '岘港'] },
+    { name: '老挝', cities: ['万象'] },
+    { name: '柬埔寨', cities: ['金边', '暹粒'] },
+    { name: '缅甸', cities: ['仰光', '内比都'] },
+    { name: '菲律宾', cities: ['马尼拉', '宿务'] },
+    { name: '印度尼西亚', cities: ['雅加达', '巴厘岛', '泗水'] },
+    { name: '印度', cities: ['新德里', '孟买', '班加罗尔', '加尔各答', '钦奈'] },
+    { name: '巴基斯坦', cities: ['伊斯兰堡', '卡拉奇', '拉合尔'] },
+    { name: '孟加拉国', cities: ['达卡'] },
+    { name: '斯里兰卡', cities: ['科伦坡'] },
+    { name: '尼泊尔', cities: ['加德满都'] },
+    { name: '哈萨克斯坦', cities: ['阿斯塔纳', '阿拉木图'] },
+    { name: '乌兹别克斯坦', cities: ['塔什干'] },
+    { name: '阿联酋', cities: ['迪拜', '阿布扎比'] },
+    { name: '沙特阿拉伯', cities: ['利雅得', '麦加', '吉达'] },
+    { name: '卡塔尔', cities: ['多哈'] },
+    { name: '科威特', cities: ['科威特城'] },
+    { name: '土耳其', cities: ['伊斯坦布尔', '安卡拉', '伊兹密尔'] },
+    { name: '以色列', cities: ['特拉维夫', '耶路撒冷'] },
+    { name: '伊朗', cities: ['德黑兰'] },
+
+    // ===== 海外 · 欧洲 =====
+    { name: '英国', cities: ['伦敦', '曼彻斯特', '爱丁堡', '利物浦', '伯明翰', '格拉斯哥'] },
+    { name: '法国', cities: ['巴黎', '里昂', '马赛', '尼斯', '波尔多'] },
+    { name: '德国', cities: ['柏林', '慕尼黑', '法兰克福', '汉堡', '科隆', '斯图加特'] },
+    { name: '意大利', cities: ['罗马', '米兰', '威尼斯', '佛罗伦萨', '那不勒斯', '都灵'] },
+    { name: '西班牙', cities: ['马德里', '巴塞罗那', '塞维利亚', '瓦伦西亚'] },
+    { name: '葡萄牙', cities: ['里斯本', '波尔图'] },
+    { name: '荷兰', cities: ['阿姆斯特丹', '鹿特丹', '海牙'] },
+    { name: '比利时', cities: ['布鲁塞尔', '安特卫普'] },
+    { name: '瑞士', cities: ['苏黎世', '日内瓦', '伯尔尼', '巴塞尔'] },
+    { name: '奥地利', cities: ['维也纳', '萨尔茨堡'] },
+    { name: '捷克', cities: ['布拉格'] },
+    { name: '波兰', cities: ['华沙', '克拉科夫'] },
+    { name: '匈牙利', cities: ['布达佩斯'] },
+    { name: '希腊', cities: ['雅典'] },
+    { name: '瑞典', cities: ['斯德哥尔摩', '哥德堡'] },
+    { name: '挪威', cities: ['奥斯陆'] },
+    { name: '丹麦', cities: ['哥本哈根'] },
+    { name: '芬兰', cities: ['赫尔辛基'] },
+    { name: '冰岛', cities: ['雷克雅未克'] },
+    { name: '爱尔兰', cities: ['都柏林'] },
+    { name: '俄罗斯', cities: ['莫斯科', '圣彼得堡', '新西伯利亚', '喀山', '叶卡捷琳堡'] },
+    { name: '乌克兰', cities: ['基辅'] },
+
+    // ===== 海外 · 北美洲 =====
+    { name: '美国', cities: ['纽约', '洛杉矶', '芝加哥', '旧金山', '西雅图', '波士顿', '休斯顿', '华盛顿', '迈阿密', '拉斯维加斯', '费城', '圣地亚哥', '达拉斯', '亚特兰大', '凤凰城', '丹佛', '檀香山', '波特兰', '奥斯汀'] },
+    { name: '加拿大', cities: ['多伦多', '温哥华', '蒙特利尔', '渥太华', '卡尔加里', '埃德蒙顿'] },
+    { name: '墨西哥', cities: ['墨西哥城', '坎昆', '瓜达拉哈拉'] },
+
+    // ===== 海外 · 南美洲 =====
+    { name: '巴西', cities: ['圣保罗', '里约热内卢', '巴西利亚'] },
+    { name: '阿根廷', cities: ['布宜诺斯艾利斯'] },
+    { name: '智利', cities: ['圣地亚哥(智利)'] },
+    { name: '秘鲁', cities: ['利马'] },
+    { name: '哥伦比亚', cities: ['波哥大', '麦德林'] },
+
+    // ===== 海外 · 大洋洲 =====
+    { name: '澳大利亚', cities: ['悉尼', '墨尔本', '布里斯班', '珀斯', '阿德莱德', '堪培拉', '黄金海岸'] },
+    { name: '新西兰', cities: ['奥克兰', '惠灵顿', '基督城'] },
+
+    // ===== 海外 · 非洲 =====
+    { name: '埃及', cities: ['开罗', '亚历山大'] },
+    { name: '南非', cities: ['开普敦', '约翰内斯堡', '比勒陀利亚'] },
+    { name: '摩洛哥', cities: ['卡萨布兰卡', '拉巴特'] },
+    { name: '肯尼亚', cities: ['内罗毕'] },
+    { name: '尼日利亚', cities: ['拉各斯', '阿布贾'] },
+    { name: '埃塞俄比亚', cities: ['亚的斯亚贝巴'] }
+  ];
+
+  // 扁平化用于搜索
+  const ALL_CITIES = PROVINCES.flatMap(p => p.cities);
+
+  function buildCityList(filter = '') {
+    const hotEl = document.getElementById('cityHot');
+    const listEl = document.getElementById('cityList');
+    const hotSection = document.getElementById('cityHotSection');
+
+    if (!filter) {
+      hotSection.style.display = '';
+      hotEl.innerHTML = HOT_CITIES.map(c =>
+        `<div class="city-hot-chip" onclick="selectCity('${c}')">${c}</div>`
+      ).join('');
+
+      let html = '';
+      PROVINCES.forEach(p => {
+        html += `<div class="city-letter-group">
+          <div class="city-letter">${p.name}</div>
+          ${p.cities.map(c => `<div class="city-item" onclick="selectCity('${c}')">${c}</div>`).join('')}
+        </div>`;
+      });
+      listEl.innerHTML = html;
+    } else {
+      hotSection.style.display = 'none';
+      const matched = ALL_CITIES.filter(c => c.includes(filter));
+      if (matched.length === 0) {
+        listEl.innerHTML = `<div class="city-empty">未找到匹配的城市</div>`;
+      } else {
+        listEl.innerHTML = matched.map(c =>
+          `<div class="city-item" onclick="selectCity('${c}')">${c}</div>`
+        ).join('');
+      }
+    }
+  }
+
+  function filterCities() {
+    const v = document.getElementById('citySearchInput').value.trim();
+    buildCityList(v);
+  }
+
+  function selectCity(city) {
+    document.getElementById('cityValue').textContent = city;
+    closeCityPicker();
+  }
+
+  function openCityPicker() {
+    document.getElementById('citySearchInput').value = '';
+    buildCityList();
+    document.getElementById('cityOverlay').classList.add('open');
+    document.getElementById('citySheet').classList.add('open');
+  }
+
+  function closeCityPicker() {
+    document.getElementById('cityOverlay').classList.remove('open');
+    document.getElementById('citySheet').classList.remove('open');
+  }
+</script>
+
+</body>
+</html>
